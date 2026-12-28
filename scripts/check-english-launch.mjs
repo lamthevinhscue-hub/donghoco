@@ -47,6 +47,7 @@ const PROPER_NOUNS = [
   // TXN-20260926-215: CHỈ cụm đầy đủ là tên pháp lý hãng (nhãn nguồn
   // isochronism EN); 'Chronométrie' đứng riêng KHÔNG được phép.
   'Chronométrie Ferdinand Berthoud',
+  'Léon Breitling',        // tên đầy đủ của nhà sáng lập, có trong nhãn nguồn EN
 ];
 
 function walk(dir) {
@@ -253,6 +254,11 @@ function stripInvisible(html) {
   const cumCanhPhaTrang = viCharRe.test(stripProperNouns('Chronométrie Ferdinand Berthoud — Pha trăng'));
   if (!xmlThat || !xmlSaiBiTuChoi || !phapDuocPhep || !phapVanBatVi || !phaTrangVanBat || !cumDayDuDuocPhep || !tuRiengVanBat || !cumCanhPhaTrang) {
     errors.push(`Tự kiểm K3 sai: xmlThat=${xmlThat}, xmlSaiBiTuChoi=${xmlSaiBiTuChoi}, phapDuocPhep=${phapDuocPhep}, phapVanBatVi=${phapVanBatVi}, phaTrangVanBat=${phaTrangVanBat}, cumDayDuDuocPhep=${cumDayDuDuocPhep}, tuRiengVanBat=${tuRiengVanBat}, cumCanhPhaTrang=${cumCanhPhaTrang}`);
+  }
+  const tenBreitlingDuocPhep = !viCharRe.test(stripProperNouns('Breitling — Léon Breitling and the early years'));
+  const chuVietCanhTenVanBat = viCharRe.test(stripProperNouns('Léon Breitling và những năm đầu'));
+  if (!tenBreitlingDuocPhep || !chuVietCanhTenVanBat) {
+    errors.push('Tự kiểm ngoại lệ Léon Breitling sai: chỉ tên đầy đủ được miễn kiểm dấu.');
   }
 }
 const viLeak = [];

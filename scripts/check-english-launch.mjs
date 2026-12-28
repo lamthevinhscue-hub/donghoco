@@ -51,6 +51,7 @@ const PROPER_NOUNS = [
   'Chronomètre Bleu',
   'Chronomètre à Résonance',
   'Frédérique Constant',
+  'Gérald Genta',
 ];
 
 function walk(dir) {
@@ -264,9 +265,9 @@ function stripInvisible(html) {
     errors.push('Tự kiểm ngoại lệ Léon Breitling sai: chỉ tên đầy đủ được miễn kiểm dấu.');
   }
 }
-// D4 đợt 4: chỉ miễn tên mẫu và tên hãng đầy đủ.
+// D4: chỉ miễn tên riêng đầy đủ.
 {
-  for (const name of ['Chronomètre Bleu', 'Chronomètre à Résonance', 'Frédérique Constant']) {
+  for (const name of ['Chronomètre Bleu', 'Chronomètre à Résonance', 'Frédérique Constant', 'Gérald Genta']) {
     const fullNameAllowed = !viCharRe.test(stripProperNouns(`Official source — ${name}`));
     const adjacentVietnameseDetected = viCharRe.test(stripProperNouns(`${name} — Pha trăng`));
     const partialNameDetected = viCharRe.test(stripProperNouns(name.split(' ')[0]));

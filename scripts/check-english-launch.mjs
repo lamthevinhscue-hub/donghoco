@@ -48,6 +48,9 @@ const PROPER_NOUNS = [
   // isochronism EN); 'Chronométrie' đứng riêng KHÔNG được phép.
   'Chronométrie Ferdinand Berthoud',
   'Léon Breitling',        // tên đầy đủ của nhà sáng lập, có trong nhãn nguồn EN
+  'Chronomètre Bleu',
+  'Chronomètre à Résonance',
+  'Frédérique Constant',
 ];
 
 function walk(dir) {
@@ -259,6 +262,17 @@ function stripInvisible(html) {
   const chuVietCanhTenVanBat = viCharRe.test(stripProperNouns('Léon Breitling và những năm đầu'));
   if (!tenBreitlingDuocPhep || !chuVietCanhTenVanBat) {
     errors.push('Tự kiểm ngoại lệ Léon Breitling sai: chỉ tên đầy đủ được miễn kiểm dấu.');
+  }
+}
+// D4 đợt 4: chỉ miễn tên mẫu và tên hãng đầy đủ.
+{
+  for (const name of ['Chronomètre Bleu', 'Chronomètre à Résonance', 'Frédérique Constant']) {
+    const fullNameAllowed = !viCharRe.test(stripProperNouns(`Official source — ${name}`));
+    const adjacentVietnameseDetected = viCharRe.test(stripProperNouns(`${name} — Pha trăng`));
+    const partialNameDetected = viCharRe.test(stripProperNouns(name.split(' ')[0]));
+    if (!fullNameAllowed || !adjacentVietnameseDetected || !partialNameDetected) {
+      errors.push(`Tự kiểm ngoại lệ tên riêng D4 sai: ${name}`);
+    }
   }
 }
 const viLeak = [];

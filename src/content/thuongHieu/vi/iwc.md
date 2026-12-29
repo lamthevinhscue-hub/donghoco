@@ -20,7 +20,7 @@ lineHistory:
     title: "Special Pilot's Watch — chiếc đồng hồ phi công chuyên dụng đầu tiên của hãng"
     detail: "Khai sinh dòng Pilot's Watch, tuyến sản phẩm quan trọng nhất của IWC đến nay (xem mốc 1936 trong trang Lịch sử)."
   - year: 1939
-    title: "Portugieser ra đời từ yêu cầu của các nhà nhập lý Bồ Đào Nha"
+    title: "Portugieser ra đời từ yêu cầu của các nhà nhập khẩu Bồ Đào Nha"
     detail: "Họ muốn một chiếc đồng hồ đeo tay có độ chính xác của đồng hồ bỏ túi. Giải pháp là lắp bộ máy đồng hồ bỏ túi vào vỏ đeo tay — lý do Portugieser có mặt số lớn và bố cục thoáng đặc trưng."
   - year: 1948
     title: "Mark 11 — đồng hồ phi công chống từ rất cao"

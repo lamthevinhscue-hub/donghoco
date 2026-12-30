@@ -30,3 +30,5 @@ On a watch dial, the name Glashütte denotes a **protected designation of origin
 **NOMOS designs and makes all its calibres in-house.** The brand had already made eleven in-house calibres when **DUW 4601 became its twelfth**.
 
 The next level of in-house work is the **escapement, which the company makes itself and calls the NOMOS swing system**. Assembling a proprietary escapement takes experience and skill, and **very few brands at this price level can make their own escapements**. This capability marks the distinction between a manufacture and an assembler.
+
+The [escapement explainer](/en/mechanisms/escapement/) traces the job this part does in a mechanical watch.

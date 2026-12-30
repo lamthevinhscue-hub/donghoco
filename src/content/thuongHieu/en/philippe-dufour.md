@@ -33,3 +33,5 @@ Philippe Dufour was born in 1948 in the village of Le Sentier, in the Vallée de
 ## Market segment
 
 Philippe Dufour works at the highest level of **haute horlogerie**. His three creations are the Grande et Petite Sonnerie, Duality and Simplicity.
+
+The [anglage glossary entry](/en/glossary/anglage/) explains the bevelled edges mentioned in this profile.

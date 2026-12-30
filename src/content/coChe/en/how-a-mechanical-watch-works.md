@@ -1,7 +1,7 @@
 ---
-title: "How a mechanical watch works: from mainspring to balance"
+title: "How Does a Mechanical Watch Work? From Mainspring to Hands"
 custom_slug: "how-a-mechanical-watch-works"
-excerpt: "The path energy takes from the mainspring to the hands — the core of every mechanical watch, however humble or expensive."
+excerpt: "Follow the energy from the mainspring through the gears. See how the escapement and balance regulate the motion that drives the hands."
 category: "nền tảng"
 difficulty: "trung bình"
 has_infographic: false
@@ -17,9 +17,11 @@ sources:
     url: "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/calibre"
 ---
 
+A wound mainspring stores energy. As it unwinds, the gear train carries that energy through the movement. The escapement releases it in steps paced by the oscillating balance, and the motion work turns the hands at the right speeds. The animation follows that sequence.
+
 ## The four core components
 
-Every mechanical watch — however cheap or expensive — contains a **going train** of four main components, in sequence:
+Follow the flow of energy through four parts of the movement:
 
 1. **Mainspring** — the energy source.
 2. **Gear train** — transmits the energy.
@@ -57,6 +59,7 @@ The oscillation rate — measured in **vph** (vibrations per hour) — shapes ho
 
 Remember this flow:
 
-**Mainspring** (energy) → **Gear train** (transmission) → **Escapement** (beats) → **Balance wheel** (pace) → **Hands**.
+- **Power:** The mainspring drives the gear train, which also drives the hands through the motion work.
+- **Timing:** The escapement releases the gear train in steps paced by the balance wheel.
 
 Understanding this flow is the key to every more complex mechanism — from chronographs to tourbillons.

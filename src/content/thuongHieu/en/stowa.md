@@ -22,3 +22,5 @@ sources:
 Stowa is **one of the few, and one of the oldest, German watchmakers still making pilot's watches to the original 1940 design**. That design has changed very little in more than eighty years.
 
 The same enduring design language appears in the brand's dress watches. The **Antea** collection carries forward the Bauhaus designs Stowa began making in 1937, a tradition that stretches back nearly ninety years.
+
+The [first-watch guide](/en/guides/first-mechanical-watch/) explains how to compare fit and intended use after settling on a design.

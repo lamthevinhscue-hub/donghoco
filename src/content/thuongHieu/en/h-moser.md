@@ -28,3 +28,5 @@ This is what the brand is best known for, and what is hardest to describe in wor
 The **translucent Grand Feu dial** is **fired at least 12 times at temperatures above 800 degrees**, then **carefully polished**. The color grades from light at the center to progressively darker at the edge, which gives fumé (“smoke”) its name.
 
 The brand keeps pushing the technique with **bold, unusual color palettes**. They make an H. Moser dial recognizable even without a logo, and many models omit the brand name from the dial.
+
+Read [what in-house means](/en/mechanisms/in-house-movements/) for distinctions to keep in mind when comparing calibres.

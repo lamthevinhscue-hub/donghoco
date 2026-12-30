@@ -10,6 +10,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import SearchInline from '../../components/SearchInline.astro';
 import { HISTORY_CHAPTERS } from '../../data/historyChapters';
+import timelineData from '../../data/timeline.json';
 import { t } from '../../i18n/ui';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../lib/content';
 
@@ -156,7 +157,7 @@ const pathDeep = {
         Five centuries of mechanical watchmaking
       </h2>
       <p class="mt-2 max-w-3xl text-base leading-relaxed text-ink-soft dark:text-dark-text-soft">
-        From a Nuremberg pocket movement to the silicon era — 28 milestones that shaped the
+        From a Nuremberg pocket movement to the silicon era — {timelineData.length} milestones that shaped the
         industry, organised into six chapters and told the way a collector would walk you
         down the corridor of history.
       </p>

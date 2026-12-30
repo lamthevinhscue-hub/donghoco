@@ -15,6 +15,8 @@
 //   - Không giá, đầu tư, độ hiếm, biệt danh sưu tầm.
 // =============================================================================
 
+import timelineData from './timeline.json';
+
 export interface LearningPathStep {
   /** Đường dẫn nội bộ tuyệt đối (chưa có tiền tố ngôn ngữ) */
   href: string;
@@ -128,7 +130,7 @@ export const learningPaths: LearningPath[] = [
     steps: [
       {
         href: '/lich-su',
-        label: 'Lịch sử đồng hồ — 28 mốc',
+        label: 'Lịch sử đồng hồ — ' + timelineData.length + ' mốc',
         why: 'Khung thời gian chung trước tiên: một mẫu chỉ có nghĩa khi đặt đúng thập niên của nó.',
       },
       {

@@ -29,3 +29,5 @@ For a newcomer, this is a clear example of how a complication can change **the w
 ## Position in the collection
 
 Cintrée Curvex is the more classic choice. Vanguard gives those same design cues a sportier treatment. The brand's higher complications can be very intricate, but when choosing a first watch, case shape, size and legibility should matter more than the number of functions.
+
+Crazy Hours uses a jumping hand. The [jumping hour glossary entry](/en/glossary/jumping-hour/) describes a related display that advances in steps using a disc and a window.

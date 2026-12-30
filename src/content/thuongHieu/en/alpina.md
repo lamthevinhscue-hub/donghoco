@@ -24,3 +24,5 @@ Alpina grew out of Alpina Union Horlogère S.A., founded by Gottlieb Hauser in 1
 In 1938, Alpina introduced **Alpina 4**, a concept built around four requirements for a true sports watch. Alpina 4 models went on to find users among climbers, military pilots, divers, sailors and soldiers.
 
 The idea mattered because it defined a category of watch as well as introducing a model. Alpina groups its modern dive watches in the **Seastrong** collection.
+
+Read the [guide to water resistance](/en/guides/water-resistance/) to see what a rating means in use.

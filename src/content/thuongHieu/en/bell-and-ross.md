@@ -22,3 +22,5 @@ Bell & Ross was founded in **1994** by two friends, Carlos-A. Rosillo and Bruno 
 The brand's signature design is **a circle inside a square**. Inspired directly by aircraft cockpit instruments, it appeared with the **BR-01** in **2005**.
 
 Many of the industry's most familiar designs have been around for decades. The Bell & Ross case is an unusual example of a design introduced after 2000 that became immediately recognisable.
+
+The [guide to lume](/en/mechanisms/lume/) explores another aspect of readability: seeing the hands and markers in the dark.

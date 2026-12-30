@@ -1,6 +1,6 @@
 ---
 title: "Zenith"
-excerpt: "Cha đẻ của El Primero (1969) — bộ máy chronograph tự động tích hợp đầu tiên thế giới, tần số 36.000 vph."
+excerpt: "Zenith ra mắt El Primero năm 1969, một trong những bộ máy chronograph tự động tích hợp đầu tiên thế giới, với tần số 36.000 nhịp mỗi giờ."
 country: "Thụy Sĩ"
 tier: "high-end luxury"
 founded: 1865
@@ -97,7 +97,7 @@ Zenith là **nhà chế tác của một bộ máy**: gần như toàn bộ danh
 
 ## Triết lý chế tác
 
-- **Tần số cao là bản sắc.** El Primero dao động 36.000 nhịp mỗi giờ (5 Hz) từ năm 1969 — nhanh gấp rưỡi chuẩn phổ biến, cho phép chia nhỏ thời gian tới 1/10 giây và cho kim giây trôi mượt gần như liên tục.
+- **Tần số cao là bản sắc.** El Primero dao động 36.000 nhịp mỗi giờ (5 Hz) từ năm 1969, cho phép chia nhỏ thời gian tới 1/10 giây và cho kim giây trôi mượt gần như liên tục.
 - **Chronograph tích hợp, không phải module gắn thêm.** Bộ đếm giờ là một phần trong thiết kế gốc của bộ máy, không phải tầng lắp chồng lên — khác biệt cốt lõi về kỹ thuật.
 - **Kỹ thuật hơn hào nhoáng.** Zenith là hãng được giới kỹ thuật nể trọng hơn là được công chúng biết đến, và bản thân điều đó tạo nên tệp khách riêng.
 

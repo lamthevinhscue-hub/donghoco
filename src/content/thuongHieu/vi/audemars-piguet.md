@@ -14,8 +14,8 @@ lineHistory:
     title: "Jules Audemars & Edward Piguet lập hãng tại Le Brassus"
     detail: "Hai thợ đồng hồ trẻ (Audemars 23, Piguet 21) mở xưởng tại Le Brassus, Vallée de Joux — thung lũng 'cái nôi' của haute horlogerie Thụy Sĩ. Phân công: Audemars sản xuất, Piguet bán/regulate."
   - year: 1882
-    title: "Đồng hồ đeo tay phức tạp đầu tiên thế giới (grand complication)"
-    detail: "AP chế tạo chiếc wristwatch đầu tiên có perpetual calendar + minute repeater — mở đầu kỷ nguyên đưa complication cao cấp từ pocket watch lên cổ tay."
+    title: "Hợp đồng giữa hai nhà sáng lập có hiệu lực"
+    detail: "Hợp đồng giữa Jules Louis Audemars và Edward Auguste Piguet được ký tháng 12 năm 1881 và có hiệu lực ngày 1 tháng 1 năm 1882."
   - year: 1899
     title: "Universelle — pocket watch 7 complications"
     detail: "Sản xuất 'Universelle' — pocket watch phức tạp nhất hãng lúc bấy giờ (7 complication: minute repeater, perpetual calendar, split-seconds chronograph...)."
@@ -89,6 +89,8 @@ collectorNote: "Chọn Audemars Piguet khi bạn muốn **Royal Oak** — sport-
 sources:
   - label: "AP Chronicles — kho tư liệu lịch sử chính hãng"
     url: "https://apchronicles.audemarspiguet.com/en/"
+  - label: "AP Chronicles — lịch sử hãng, hợp đồng năm 1882 và đồng hồ điểm chuông phút năm 1892"
+    url: "https://apchronicles.audemarspiguet.com/en/article/lepopee-ap"
   - label: "AP Chronicles — Royal Oak, khai sinh một biểu tượng"
     url: "https://apchronicles.audemarspiguet.com/en/article/birth-of-an-icon"
   - label: "Audemars Piguet — Các phát kiến qua từng thời kỳ"
@@ -103,7 +105,7 @@ Audemars Piguet (AP) thành lập năm 1875 tại Vallée de Joux (Thụy Sĩ) b
 
 ## Triết lý chế tác
 
-AP tự định vị là **bậc thầy đồng hồ phức tạp**. Hãng tiên phong trong minute repeater (điểm chuông), perpetual calendar (lịch vạn niên) và skeleton (lộ máy). AP cũng là hãng đầu tiên đưa phức tạp vào đồng hồ đeo tay (năm 1882).
+AP tự định vị là **bậc thầy đồng hồ phức tạp**. Hãng tiên phong trong minute repeater (điểm chuông), perpetual calendar (lịch vạn niên) và skeleton (lộ máy). Theo AP Chronicles, năm 1892 hãng cùng Louis Brandt & Frère chế tạo một trong những đồng hồ đeo tay điểm chuông phút đầu tiên.
 
 ## Dòng sản phẩm chủ lực
 

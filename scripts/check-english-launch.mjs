@@ -9,7 +9,7 @@
 //   5. Trang tiếng Việt vẫn giữ canonical/URL cũ (canonical == URL trang).
 //   6. Không có văn bản tiếng Việt còn lại trong Header/Footer/H1/title của
 //      trang EN, ngoại trừ tên riêng/thương hiệu trong danh sách cho phép.
-//   7. Không có hreflang "giả" — mọi hreflang target phải tồn tại trong dist.
+//   7. Hreflang hai chiều khớp canonical, sitemap và x-default ở bản VI.
 //   8. Bộ chuyển ngôn ngữ không tạo link 404 (mọi <a hreflang> target tồn tại).
 //   9. Pagefind được gắn bộ lọc ngôn ngữ trên trang và trong mã tìm kiếm.
 // Exit 1 nếu có lỗi.
@@ -297,22 +297,41 @@ for (const file of enHtml) {
 if (viLeak.length > 0) errors.push(`Còn văn bản tiếng Việt trong trang EN (Header/Footer/title/H1/CTA): ${viLeak.join(' | ')}`);
 else report.push('Không còn văn bản tiếng Việt trong Header/Footer/title/H1/CTA của trang EN (trừ tên riêng cho phép)');
 
-// ===== 7. Không hreflang giả — mọi target hreflang tồn tại trong dist =====
+// ===== 7. Hreflang hai chiều theo canonical và sitemap =====
+const sitemapUrls = new Set(
+  readdirSync(DIST)
+    .filter((name) => /^sitemap-\d+\.xml$/.test(name))
+    .flatMap((name) => [...readFileSync(join(DIST, name), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])),
+);
+const alternatesByCanonical = new Map();
 for (const file of allHtml) {
-  const html = readFileSync(file, 'utf8');
-  for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)) {
-    const [, hl, href] = m;
-    const path = href.replace(/^https?:\/\/[^/]+/, '');
-    if (hl !== 'x-default' && !routeExistsInDist(path)) {
-      errors.push(`hreflang giả (${hl} → ${href}) trên ${file.replace(/\\/g, '/')}`);
-    }
-    if (hl === 'x-default' && !path.startsWith('https://www.kienthucdonghoco.vn/') === false && !routeExistsInDist(path)) {
-      errors.push(`hreflang x-default trỏ tới trang không tồn tại: ${href}`);
-    }
+  const head = readFileSync(file, 'utf8').split('</head>', 1)[0];
+  const links = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+  if (!links.length) continue;
+  const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (!sitemapUrls.has(canonical) || alternatesByCanonical.has(canonical)) {
+    errors.push(`hreflang trên ${relOf(file)} có canonical thiếu, trùng hoặc ngoài sitemap: ${canonical}`);
   }
+  const alternates = new Map(links.map(([, lang, href]) => [lang, href]));
+  const vi = alternates.get('vi');
+  const en = alternates.get('en');
+  if (links.length !== 3 || !vi || !en || vi === en || alternates.get('x-default') !== vi ||
+      !sitemapUrls.has(vi) || !sitemapUrls.has(en) || (canonical !== vi && canonical !== en)) {
+    errors.push(`hreflang sai canonical, sitemap hoặc x-default trên ${relOf(file)}`);
+  }
+  alternatesByCanonical.set(canonical, { vi, en });
+}
+for (const [canonical, { vi, en }] of alternatesByCanonical) {
+  const other = alternatesByCanonical.get(canonical === vi ? en : vi);
+  if (other?.vi !== vi || other?.en !== en) errors.push(`hreflang thiếu cặp đối ứng: ${canonical}`);
+}
+const englishSitemapUrls = [...sitemapUrls].filter((url) => new URL(url).pathname.startsWith('/en/'));
+if (!englishSitemapUrls.length) errors.push('hreflang: sitemap thiếu URL tiếng Anh');
+for (const url of englishSitemapUrls) {
+  if (alternatesByCanonical.get(url)?.en !== url) errors.push(`hreflang thiếu cặp chính tắc cho ${url}`);
 }
 if (!errors.some((e) => e.includes('hreflang'))) {
-  report.push('Mọi hreflang (vi/en/x-default) đều trỏ tới trang tồn tại thật');
+  report.push(`Hreflang: ${englishSitemapUrls.length} cặp VI/EN khớp canonical, sitemap và x-default`);
 }
 
 // ===== 8. Bộ chuyển ngôn ngữ không tạo link 404 (marker: <a ... hreflang=...) =====

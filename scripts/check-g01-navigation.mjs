@@ -300,13 +300,10 @@ if (has('/en/history/index.html')) {
   const mobile = mobileOf(html);
   const swCount = (html.match(/data-lang-switch="untranslated"/g) ?? []).length;
   kiemDauRa('Cặp lịch sử /en/history: bộ chuyển ngôn ngữ là link thẳng về "/lich-su"', swCount === 0 && /href="\/lich-su"/.test(html), `count=${swCount}`);
-  // Khuôn hreflang hiện hành: chiều VI phát vi theo pathname thực ("/lich-su/"),
-  // chiều EN phát vi theo giá trị bảng ("/lich-su" không slash) — không nhất quán
-  // dấu slash cuối là tiền tồn tại toàn site, không phải lỗi G05-B.
-  kiemDauRa('Cặp lịch sử /en/history: hreflang đủ vi "/lich-su" + en "/en/history/" + x-default → "/lich-su" (khuôn getAlternates hiện hành)', () => {
-    const vi = /<link rel="alternate" hreflang="vi" href="https:\/\/www\.kienthucdonghoco\.vn\/lich-su">/.test(html);
+  kiemDauRa('Cặp lịch sử /en/history: hreflang đủ vi "/lich-su/" + en "/en/history/" + x-default → "/lich-su/"', () => {
+    const vi = /<link rel="alternate" hreflang="vi" href="https:\/\/www\.kienthucdonghoco\.vn\/lich-su\/">/.test(html);
     const en = /<link rel="alternate" hreflang="en" href="https:\/\/www\.kienthucdonghoco\.vn\/en\/history\/">/.test(html);
-    const xd = /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.kienthucdonghoco\.vn\/lich-su">/.test(html);
+    const xd = /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.kienthucdonghoco\.vn\/lich-su\/">/.test(html);
     return vi && en && xd;
   }, 'cần 3 thẻ link alternate đúng URL');
   kiemDauRa('Cặp lịch sử /en/history: không noscript trang chưa dịch (tiếng Việt hoặc tiếng Anh)', !/<noscript>[\s\S]*?(chưa có bản tiếng Anh|not translated yet)[\s\S]*?<\/noscript>/.test(html), 'vẫn còn noscript trang chưa dịch');
@@ -338,12 +335,10 @@ if (has('/en/anatomy/index.html')) {
   const mobile = mobileOf(html);
   const swCount = (html.match(/data-lang-switch="untranslated"/g) ?? []).length;
   kiemDauRa('Cặp giải phẫu /en/anatomy: bộ chuyển ngôn ngữ là link thẳng về "/giai-phau"', swCount === 0 && /href="\/giai-phau"/.test(html), `count=${swCount}`);
-  // Khuôn hreflang hiện hành: chiều VI phát vi theo pathname ("/giai-phau/"),
-  // chiều EN phát vi theo giá trị bảng ("/giai-phau" không slash) — tiền tồn tại toàn site.
-  kiemDauRa('Cặp giải phẫu /en/anatomy: hreflang đủ vi "/giai-phau" + en "/en/anatomy/" + x-default → "/giai-phau" (khuôn getAlternates hiện hành)', () => {
-    const vi = /<link rel="alternate" hreflang="vi" href="https:\/\/www\.kienthucdonghoco\.vn\/giai-phau">/.test(html);
+  kiemDauRa('Cặp giải phẫu /en/anatomy: hreflang đủ vi "/giai-phau/" + en "/en/anatomy/" + x-default → "/giai-phau/"', () => {
+    const vi = /<link rel="alternate" hreflang="vi" href="https:\/\/www\.kienthucdonghoco\.vn\/giai-phau\/">/.test(html);
     const en = /<link rel="alternate" hreflang="en" href="https:\/\/www\.kienthucdonghoco\.vn\/en\/anatomy\/">/.test(html);
-    const xd = /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.kienthucdonghoco\.vn\/giai-phau">/.test(html);
+    const xd = /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.kienthucdonghoco\.vn\/giai-phau\/">/.test(html);
     return vi && en && xd;
   }, 'cần 3 thẻ link alternate đúng URL');
   kiemDauRa('Cặp giải phẫu /en/anatomy: không noscript trang chưa dịch (tiếng Việt hoặc tiếng Anh)', !/<noscript>[\s\S]*?(chưa có bản tiếng Anh|not translated yet)[\s\S]*?<\/noscript>/.test(html), 'vẫn còn noscript trang chưa dịch');
@@ -387,10 +382,10 @@ if (has('/en/compare/index.html')) {
   const swCount = (html.match(/data-lang-switch="untranslated"/g) ?? []).length;
   // Khuôn hiện hành: chiều EN switcher về VI dùng giá trị bảng không slash cuối
   kiemDauRa('Cặp so sánh /en/compare: bộ chuyển ngôn ngữ là link thẳng về "/so-sanh"', swCount === 0 && /href="\/so-sanh"/.test(html), `count=${swCount}`);
-  kiemDauRa('Cặp so sánh /en/compare: hreflang đủ vi "/so-sanh" + en "/en/compare/" + x-default → "/so-sanh" (khuôn getAlternates hiện hành)', () => {
-    const vi = /<link rel="alternate" hreflang="vi" href="https:\/\/www\.kienthucdonghoco\.vn\/so-sanh">/.test(html);
+  kiemDauRa('Cặp so sánh /en/compare: hreflang đủ vi "/so-sanh/" + en "/en/compare/" + x-default → "/so-sanh/"', () => {
+    const vi = /<link rel="alternate" hreflang="vi" href="https:\/\/www\.kienthucdonghoco\.vn\/so-sanh\/">/.test(html);
     const en = /<link rel="alternate" hreflang="en" href="https:\/\/www\.kienthucdonghoco\.vn\/en\/compare\/">/.test(html);
-    const xd = /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.kienthucdonghoco\.vn\/so-sanh">/.test(html);
+    const xd = /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.kienthucdonghoco\.vn\/so-sanh\/">/.test(html);
     return vi && en && xd;
   }, 'cần 3 thẻ link alternate đúng URL');
   kiemDauRa('Cặp so sánh /en/compare: mục Compare desktop aria-current="page" (1)', countCurrent(desktop, '/en/compare/', 'page') === 1, `count=${countCurrent(desktop, '/en/compare/', 'page')}`);

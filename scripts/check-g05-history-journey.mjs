@@ -280,22 +280,16 @@ if (!sourceOnly) {
       `thẻ=${enCards}, chương=${enChuong}, nguồn=${enNguon}, Limit=${enLimit}, noArticle=${enNoArticle}, viOnly=${enViOnly}, linkEN=${enLinkEnDoc}, linkVI=${enLinkViDoc}, 2013=${enTimeLabel2013}, ròVI=${roViet}`);
 
     // G5-D3: hreflang + switcher + trang chủ EN lối vào
-    // Khuôn getAlternates hiện hành: trang VI phát vi theo pathname ("/lich-su/"),
-    // trang EN phát vi theo giá trị bảng ("/lich-su" không slash) — tiền tồn tại toàn site.
-    const hrefOkViSide = (html) =>
+    const hrefOk = (html) =>
       html.includes('<link rel="alternate" hreflang="vi" href="https://www.kienthucdonghoco.vn/lich-su/">')
       && html.includes('<link rel="alternate" hreflang="en" href="https://www.kienthucdonghoco.vn/en/history/">')
       && html.includes('<link rel="alternate" hreflang="x-default" href="https://www.kienthucdonghoco.vn/lich-su/">');
-    const hrefOkEnSide = (html) =>
-      html.includes('<link rel="alternate" hreflang="vi" href="https://www.kienthucdonghoco.vn/lich-su">')
-      && html.includes('<link rel="alternate" hreflang="en" href="https://www.kienthucdonghoco.vn/en/history/">')
-      && html.includes('<link rel="alternate" hreflang="x-default" href="https://www.kienthucdonghoco.vn/lich-su">');
     const swOk = (html, otherHref) => !html.includes('data-lang-switch="untranslated"') && html.includes(`href="${otherHref}"`);
     const homeEntry = enHome.includes('href="/en/history/"') && enHome.includes('Open the history journey');
     kiemD('G5-D3', 'hreflang hai trang + switcher hai chiều + lối vào trang chủ EN',
-      hrefOkViSide(viHtml) && hrefOkEnSide(enHtml)
+      hrefOk(viHtml) && hrefOk(enHtml)
       && swOk(viHtml, '/en/history/') && swOk(enHtml, '/lich-su') && homeEntry,
-      `hreflangVI=${hrefOkViSide(viHtml)}, hreflangEN=${hrefOkEnSide(enHtml)}, homeEntry=${homeEntry}`);
+      `hreflangVI=${hrefOk(viHtml)}, hreflangEN=${hrefOk(enHtml)}, homeEntry=${homeEntry}`);
 
     // G5-D4: link nội bộ trong hai trang không hỏng (bỏ asset tĩnh)
     const STATIC_EXT = /\.(css|js|mjs|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|xml|txt|json|webmanifest)$/i;

@@ -69,11 +69,14 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 // Các bản ngôn ngữ thay thế (hreflang) — chỉ sinh khi cặp thật sự tồn tại
 // (bảng trung tâm contentRoutes.ts). x-default luôn trỏ về bản tiếng Việt.
 const alternates = getAlternates(Astro.url.pathname);
+// Các trang HTML tĩnh trong sitemap dùng dấu slash cuối, kể cả URL bản dịch.
+// Bảng định tuyến còn phục vụ nút đổi ngôn ngữ nên chuẩn hóa riêng tại đây.
+const alternateUrl = (path: string) => new URL(path.replace(/\/*$/, '/'), siteUrl).href;
 const hreflangUrls = alternates.en
   ? [
-      { lang: 'vi', href: new URL(alternates.vi, siteUrl).href },
-      { lang: 'en', href: new URL(alternates.en, siteUrl).href },
-      { lang: 'x-default', href: new URL(alternates.vi, siteUrl).href },
+      { lang: 'vi', href: alternateUrl(alternates.vi) },
+      { lang: 'en', href: alternateUrl(alternates.en) },
+      { lang: 'x-default', href: alternateUrl(alternates.vi) },
     ]
   : [];
 

@@ -344,7 +344,8 @@ if (KIEM_DIST) {
     const hlVi = htmlEn.match(/<link rel="alternate" hreflang="vi" href="([^"]+)"/)?.[1];
     const hlViSangEn = htmlVi.match(/<link rel="alternate" hreflang="en" href="([^"]+)"/)?.[1];
     if (hlEn !== SITE + vEn) loi.push(`hreflang en=${hlEn}`);
-    if (hlVi !== SITE + vVi) loi.push(`hreflang vi=${hlVi}`);
+    const canonicalVi = htmlVi.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (!canonicalVi || hlVi !== canonicalVi) loi.push(`hreflang vi=${hlVi}, canonical VI=${canonicalVi}`);
     if (hlViSangEn !== SITE + vEn) loi.push(`hreflang VI→EN=${hlViSangEn}`);
 
     // Mọi nút chuyển ngôn ngữ trên trang (header, footer, panel) cùng trỏ đúng cặp

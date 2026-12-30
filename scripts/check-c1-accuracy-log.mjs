@@ -231,7 +231,7 @@ if (distDir) {
     if (!html.includes(`href="${guideHref}"`)) fail('C1-6', `${ten}: thiếu lối vào bài hướng dẫn ${guideHref}`);
     const can = (html.match(/rel="canonical" href="([^"]*)"/) ?? [])[1] ?? '';
     if (!can.endsWith(canh)) fail('C1-6', `${ten}: canonical sai — ${can}`);
-    const hreflangKhac = ten === 'VI' ? /hreflang="en" href="[^"]*\/en\/accuracy-log\/"/ : /hreflang="vi" href="[^"]*\/nhat-ky-sai-so"/;
+    const hreflangKhac = ten === 'VI' ? /hreflang="en" href="[^"]*\/en\/accuracy-log\/"/ : /hreflang="vi" href="[^"]*\/nhat-ky-sai-so\/"/;
     if (!hreflangKhac.test(html)) fail('C1-6', `${ten}: thiếu hreflang đối ứng`);
     const switcherHref = ten === 'VI' ? 'href="/en/accuracy-log/"' : 'href="/nhat-ky-sai-so"';
     if (!html.includes(switcherHref)) fail('C1-6', `${ten}: thiếu switcher ${switcherHref}`);

@@ -218,7 +218,7 @@ if (distDir) {
     const canonical = (html.match(/rel="canonical" href="([^"]*)"/) ?? [])[1] ?? '';
     const dungCanonical = /\/en\/glossary\/$/.test(canonical);
     const coHreflangEn = /rel="alternate" hreflang="en" href="[^"]*\/en\/glossary\/"/.test(html);
-    const coHreflangVi = /rel="alternate" hreflang="vi" href="[^"]*\/tu-dien"/.test(html);
+    const coHreflangVi = /rel="alternate" hreflang="vi" href="[^"]*\/tu-dien\/"/.test(html);
     const coSwitcher = /<a[^>]*href="\/tu-dien"/.test(html);
     if (dungCanonical && coHreflangEn && coHreflangVi && coSwitcher) {
       pass('K4-6', 'Dist: canonical /en/glossary/ + hreflang en/vi + link về /tu-dien (switcher) còn nguyên');

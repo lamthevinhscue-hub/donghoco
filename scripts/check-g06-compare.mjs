@@ -165,7 +165,7 @@ function kiemDist(dirDist) {
   }, 'tìm thấy href="/en/so-sanh');
   kiem('D8', 'Cặp route: switcher thẳng + hreflang + og-image (VI và EN)', () => {
     const viOk = chua(trangVi, ['href="/en/compare/"', 'og-mau-iconic.jpg']) && !trangVi.includes('data-lang-switch="untranslated"') && /hreflang="vi" href="[^"]*\/so-sanh\/"/.test(trangVi) && /hreflang="en" href="[^"]*\/en\/compare\/"/.test(trangVi);
-    const enOk = chua(trangEn, ['href="/so-sanh"', 'og-mau-iconic-en.jpg']) && !trangEn.includes('href="/so-sanh/"') && !trangEn.includes('data-lang-switch="untranslated"') && /hreflang="vi" href="[^"]*\/so-sanh"/.test(trangEn) && /hreflang="en" href="[^"]*\/en\/compare\/"/.test(trangEn);
+    const enOk = chua(trangEn, ['href="/so-sanh"', 'og-mau-iconic-en.jpg']) && !trangEn.includes('href="/so-sanh/"') && !trangEn.includes('data-lang-switch="untranslated"') && /hreflang="vi" href="[^"]*\/so-sanh\/"/.test(trangEn) && /hreflang="en" href="[^"]*\/en\/compare\/"/.test(trangEn);
     return viOk && enOk;
   }, 'thiếu link thẳng/hreflang/og');
   kiem('D9', 'Vùng cuộn bảng: tabindex + role="region" + aria-label trong HTML tĩnh (cả hai trang)', () => {

@@ -287,7 +287,7 @@ if (canonicalOf(jewelEnHtml) !== `${CANON_BASE}/en/glossary/jewel/`) {
   fail('R6', DIST.jewelEn, `canonical sai: ${canonicalOf(jewelEnHtml)}`);
 }
 const hfEn = hreflangMap(jewelEnHtml);
-if (hfEn.vi !== `${CANON_BASE}/tu-dien/chan-kinh`) fail('R6', DIST.jewelEn, `hreflang vi sai: ${hfEn.vi}`);
+if (hfEn.vi !== `${CANON_BASE}/tu-dien/chan-kinh/`) fail('R6', DIST.jewelEn, `hreflang vi sai: ${hfEn.vi}`);
 if (hfEn.en !== `${CANON_BASE}/en/glossary/jewel/`) fail('R6', DIST.jewelEn, `hreflang en sai: ${hfEn.en}`);
 if (!/<a href="\/tu-dien\/chan-kinh"/.test(jewelEnHtml)) {
   fail('R6', DIST.jewelEn, 'thiếu switcher EN→VI (a href="/tu-dien/chan-kinh")');

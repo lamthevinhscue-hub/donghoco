@@ -15,7 +15,10 @@ const hasEndpoint = formspreeId.trim() !== '';
 const formAction = `https://formspree.io/f/${formspreeId}`;
 ---
 
-<BaseLayout title={tr.nav_contact}>
+<BaseLayout
+  title={tr.nav_contact}
+  description={isVi ? 'Liên hệ với Đồng Hồ Cơ để gửi câu hỏi, góp ý về nội dung hoặc đề xuất chủ đề cho thư viện kiến thức đồng hồ cơ.' : undefined}
+>
   <section class="mx-auto max-w-2xl px-4 py-16">
     <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
     <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">{tr.nav_contact}</h1>

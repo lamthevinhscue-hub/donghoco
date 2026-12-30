@@ -46,8 +46,8 @@
 
 ## So sánh — Comparisons
 
-- [So sánh](https://www.kienthucdonghoco.vn/so-sanh/): đối chiếu cấu tạo giữa các bộ máy
-- [Comparisons (EN)](https://www.kienthucdonghoco.vn/en/compare/): movement comparisons in English
+- [So sánh](https://www.kienthucdonghoco.vn/so-sanh/): đối chiếu thông số của các mẫu đồng hồ tiêu biểu
+- [Comparisons (EN)](https://www.kienthucdonghoco.vn/en/compare/): compare specifications for iconic watch models
 
 ## Theo dõi — Feeds
 

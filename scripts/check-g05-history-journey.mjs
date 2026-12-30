@@ -315,6 +315,13 @@ if (!sourceOnly) {
       smOk = locs.includes('https://www.kienthucdonghoco.vn/lich-su/') && locs.includes('https://www.kienthucdonghoco.vn/en/history/');
     }
     kiemD('G5-D5', 'Sitemap chứa /lich-su/ và /en/history/', smOk, 'kiểm sitemap-0.xml');
+
+    const learningPathVi = readFileSync(join(DIST, 'lo-trinh-hoc-dong-ho', 'index.html'), 'utf8');
+    const homeMilestones = enHome.includes(`${data.length} milestones that shaped the`);
+    const learningPathMilestones = learningPathVi.includes(`Lịch sử đồng hồ — ${data.length} mốc`);
+    kiemD('G5-D6', 'Trang chủ EN và lộ trình VI hiện số mốc theo dữ liệu',
+      homeMilestones && learningPathMilestones,
+      `homeEN=${homeMilestones}, learningPathVI=${learningPathMilestones}, số mốc=${data.length}`);
   } else if (DIST) {
     errors.push('[G5-DIST] Thiếu dist/lich-su/index.html hoặc dist/en/history/index.html — cần build trước khi kiểm lớp dist.');
   }

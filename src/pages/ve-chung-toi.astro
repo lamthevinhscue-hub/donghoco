@@ -7,7 +7,10 @@ const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
 const isVi = lang === 'vi';
 ---
 
-<BaseLayout title={isVi ? 'Về chúng tôi' : 'About'}>
+<BaseLayout
+  title={isVi ? 'Về chúng tôi' : 'About'}
+  description={isVi ? 'Tìm hiểu sứ mệnh của Đồng Hồ Cơ và cách chúng tôi xây dựng thư viện kiến thức về bộ máy, lịch sử và mẫu đồng hồ bằng tiếng Việt.' : undefined}
+>
   <section class="mx-auto max-w-3xl px-4 py-16">
     <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
     <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">{isVi ? 'Về chúng tôi' : 'About'}</h1>

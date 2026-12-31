@@ -3,6 +3,12 @@ title: "Urwerk UR-105 — Giờ chạy bằng vệ tinh"
 excerpt: "Bỏ hẳn kim chỉ giờ để thay bằng các vệ tinh quay — cách hiển thị mà hãng theo đuổi suốt gần ba mươi năm và không ai nhầm lẫn được."
 brand: "Urwerk"
 category: "chế tác độc lập"
+referenceSpec:
+  reference: "UR-105 CT Streamliner, titan và thép đánh bóng"
+  year: 2017
+  movement: "UR 5.03"
+  powerReserve: "48 giờ"
+  waterResistance: "3 ATM (30 m)"
 date: "2026-08-11"
 draft: false
 
@@ -14,6 +20,8 @@ relatedModels:
 updated: "2026-08-31"
 
 sources:
+  - label: "Urwerk — Hồ sơ ra mắt và thông số UR-105 CT Streamliner"
+    url: "https://www.urwerk.com/sites/default/files/press/docs/ur105ct_fr.pdf"
   - label: "Urwerk — Lịch sử hãng"
     url: "https://www.urwerk.com/story"
   - label: "Urwerk — Tiểu sử Felix Baumgartner"

@@ -3,6 +3,12 @@ title: "Chopard L.U.C — Ba chữ cái của người sáng lập"
 excerpt: "Dòng chế tác nghiêm túc nhất của một hãng mà phần lớn người ta biết qua trang sức — xưởng làm bộ máy riêng ra đời từ ý muốn tri ân người sáng lập."
 brand: "Chopard"
 category: "dress"
+referenceSpec:
+  reference: "168860-3003"
+  year: 2023
+  movement: "L.U.C 96.40-L"
+  powerReserve: "65 giờ"
+  waterResistance: "30 m"
 date: "2026-08-11"
 draft: false
 
@@ -12,6 +18,10 @@ relatedModels:
 updated: "2026-08-31"
 
 sources:
+  - label: "Chopard — Thông số L.U.C 1860 ref. 168860-3003"
+    url: "https://www.chopard.com/de-at/watch/168860-3003.html"
+  - label: "Phillips — Hồ sơ ref. 168860-3003 và năm phát hành"
+    url: "https://www.phillips.com/detail/chopard/215953"
   - label: "Chopard — Bộ sưu tập L.U.C"
     url: "https://www.chopard.com/en-us/watches-luc"
   - label: "Chopard — Lịch sử Maison"

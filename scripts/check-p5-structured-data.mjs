@@ -51,11 +51,12 @@ for (const slug of ['iwc', 'zenith']) {
 assert.ok(!page('/thuong-hieu/rolex/').schemas.some((schema) => schema['@type'] === 'Article'));
 assert.equal(page('/en/brands/iwc/').schemas.filter((schema) => schema['@type'] === 'Article').length, 1);
 
-for (const [route, asset] of [
-  ['/co-che/chuyen-dong-co/', 'chuyen-dong-co-nguyen-ly-vi'],
-  ['/en/mechanisms/how-a-mechanical-watch-works/', 'chuyen-dong-co-nguyen-ly-en'],
-  ['/co-che/tru-cot/', 'tru-cot-nguyen-ly-vi'],
-  ['/en/mechanisms/power-reserve/', 'tru-cot-nguyen-ly-en'],
+const videoNames = new Set();
+for (const [route, asset, lang, duration] of [
+  ['/co-che/chuyen-dong-co/', 'chuyen-dong-co-nguyen-ly-vi', 'vi', 'PT1M21S'],
+  ['/en/mechanisms/how-a-mechanical-watch-works/', 'chuyen-dong-co-nguyen-ly-en', 'en', 'PT1M21S'],
+  ['/co-che/tru-cot/', 'tru-cot-nguyen-ly-vi', 'vi', 'PT1M36S'],
+  ['/en/mechanisms/power-reserve/', 'tru-cot-nguyen-ly-en', 'en', 'PT1M36S'],
 ]) {
   const { dom, schemas } = page(route);
   const src = `/videos/${asset}.mp4`;
@@ -64,6 +65,23 @@ for (const [route, asset] of [
   assert.equal(attr(video, 'poster'), poster, route);
   assert.ok(existsSync(new URL(`../dist${src}`, import.meta.url)), src);
   assert.ok(existsSync(new URL(`../dist${poster}`, import.meta.url)), poster);
-  assert.ok(!schemas.some((schema) => schema['@type'] === 'VideoObject'), route);
-  console.log(`${route} MP4 và poster khớp; đang chờ ngày công bố video`);
+  const videoSchemas = schemas.filter((schema) => schema['@type'] === 'VideoObject');
+  assert.equal(videoSchemas.length, 1, route);
+  const [schema] = videoSchemas;
+  const caption = [...elements(video.parentNode, 'figcaption')][0];
+  assert.ok(schema.name && text(caption).trim().endsWith(`· ${schema.name}`), route);
+  assert.ok(!videoNames.has(schema.name), route);
+  videoNames.add(schema.name);
+  const site = 'https://www.kienthucdonghoco.vn';
+  assert.equal(schema['@context'], 'https://schema.org', route);
+  assert.equal(schema.uploadDate, '2026-10-03', route);
+  assert.equal(schema.inLanguage, lang, route);
+  assert.equal(schema.duration, duration, route);
+  assert.equal(schema.contentUrl, new URL(src, site).href, route);
+  assert.deepEqual(schema.thumbnailUrl, [new URL(poster, site).href], route);
+  console.log(`${route} VideoObject khớp tên, ngày phát hành, ngôn ngữ và tài sản`);
+}
+
+for (const route of ['/co-che/bo-thoat/', '/en/mechanisms/escapement/']) {
+  assert.ok(!page(route).schemas.some((schema) => schema['@type'] === 'VideoObject'), route);
 }

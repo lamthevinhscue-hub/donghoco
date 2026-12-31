@@ -3,6 +3,10 @@ title: "De Bethune DB28 — Càng nối lơ lửng"
 excerpt: "Hệ càng nối được cấp bằng sáng chế năm 2006, tự điều chỉnh theo cỡ cổ tay và cử động của người đeo — cộng với titan làm xanh bằng nhiệt thay vì phủ màu."
 brand: "De Bethune"
 category: "chế tác độc lập"
+referenceSpec:
+  reference: "DB28TIS5C3PN/S, cấu hình DB2115V4"
+  movement: "DB2115V4"
+  powerReserve: "6 ngày"
 date: "2026-08-11"
 draft: false
 
@@ -16,6 +20,8 @@ relatedModels:
 updated: "2026-08-31"
 
 sources:
+  - label: "De Bethune — Thông số DB28 ref. DB28TIS5C3PN/S"
+    url: "https://www.debethune.ch/collections/db28/db28-db28tis5c3pns/"
   - label: "De Bethune — DB28"
     url: "https://www.debethune.ch/en/collections/db28-collection/db28-1"
   - label: "De Bethune — DB28XP kỷ niệm mười năm dòng DB28"

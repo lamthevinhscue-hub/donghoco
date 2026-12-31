@@ -3,6 +3,12 @@ title: "Royal Oak Perpetual Calendar — Nhánh phức tạp của biểu tượ
 excerpt: "Khi Royal Oak – biểu tượng thể thao sang trọng của Gérald Genta – tiếp nhận lịch vạn niên, hai thế giới vốn tách biệt là thiết kế thể thao và phức tạp cao cấp bắt đầu giao thoa."
 brand: "Audemars Piguet"
 category: "phức tạp cao cấp"
+referenceSpec:
+  reference: "26674ST.OO.1320ST.01"
+  year: 2025
+  movement: "Calibre 7138"
+  powerReserve: "55 giờ"
+  waterResistance: "50 m"
 date: "2026-09-01"
 draft: false
 
@@ -19,6 +25,8 @@ updated: "2026-09-01"
 sources:
   - label: "Audemars Piguet — Royal Oak Perpetual Calendar"
     url: "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/26674ST.OO.1320ST.01"
+  - label: "Watch I Love — Giới thiệu Calibre 7138 và mã 26674ST.OO.1320ST.01 (2025)"
+    url: "https://watchilove.com/2025/02/audemars-piguet-launches-a-new-generation-of-perpetual-calendar-movement-in-41mm/"
   - label: "Audemars Piguet Chronicles — Royal Oak Calendar Watches 1983–1996"
     url: "https://apchronicles.audemarspiguet.com/en/article/royal-oak-calendar-watches-1983-1996"
 

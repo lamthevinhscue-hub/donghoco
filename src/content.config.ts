@@ -119,6 +119,14 @@ const mauIconic = defineCollection({
     movement: z.string().optional(),                // Bộ máy (VD: "Calibre 3235")
     power_reserve: z.string().optional(),           // Trữ cót (VD: "70 giờ")
     water_resistance: z.string().optional(),        // Chống nước (VD: "300m")
+    // Tất cả trường trong khối này thuộc cùng một phiên bản đã đối chiếu nguồn.
+    referenceSpec: z.object({
+      reference: z.string().trim().min(1),
+      year: z.number().int().positive().optional(),
+      movement: z.string().trim().min(1).optional(),
+      powerReserve: z.string().trim().min(1).optional(),
+      waterResistance: z.string().trim().min(1).optional(),
+    }).optional(),
     featured_rank: z.number().optional(),           // Ưu tiên lên trang chủ (số nhỏ đứng trước) — do biên tập tự chọn
     // Liên kết biên tập (tùy chọn): dẫn tới mẫu iconic / cơ chế liên quan kèm nhãn quan hệ.
     // Trống = bài không có liên kết biên tập, khối "Kết nối cùng chủ đề" không hiện.

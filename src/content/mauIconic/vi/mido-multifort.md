@@ -3,6 +3,11 @@ title: "Mido Multifort — Chống từ, chống nước, chống sốc trong m�
 excerpt: "Một trong những đồng hồ chống từ đầu tiên có bộ máy tự lên dây, đồng thời tích hợp chống nước và chống sốc ngay trong thiết kế."
 brand: "Mido"
 category: "dress"
+referenceSpec:
+  reference: "M038.430.11.031.00"
+  movement: "Mido Caliber 80"
+  powerReserve: "Tối đa 80 giờ"
+  waterResistance: "10 bar (100 m)"
 date: "2026-08-11"
 draft: false
 
@@ -14,6 +19,8 @@ relatedModels:
 updated: "2026-08-31"
 
 sources:
+  - label: "Mido — Thông số Multifort M ref. M038.430.11.031.00"
+    url: "https://www.midowatches.com/en/multifort-m-m0384301103100.html"
   - label: "Mido — Bộ sưu tập Multifort"
     url: "https://www.midowatches.com/en/watches/collections/multifort.html"
   - label: "Mido — Lịch sử thương hiệu"

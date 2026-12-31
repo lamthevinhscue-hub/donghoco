@@ -43,7 +43,18 @@ const meta = [
 
 // ====== Khối "Thông số kỹ thuật" — SpecTable tự bỏ dòng rỗng ======
 const tr = t(lang);
-const specRows = [
+const version = data.referenceSpec;
+const missingSpec = lang === 'vi' ? 'Chưa đủ dữ liệu' : 'Not yet verified';
+const specRows = version ? [
+  { label: tr.spec_brand, value: data.brand },
+  { label: lang === 'vi' ? 'Năm ra mắt dòng' : 'Collection launch year', value: data.year ? String(data.year) : '' },
+  { label: tr.spec_category, value: data.category ? getIconicCategoryLabel(data.category, lang) : '' },
+  { label: lang === 'vi' ? 'Phiên bản đối chiếu' : 'Reference shown', value: version.reference },
+  { label: lang === 'vi' ? 'Năm phiên bản' : 'Reference year', value: version.year ? String(version.year) : missingSpec },
+  { label: tr.spec_movement, value: version.movement ?? missingSpec },
+  { label: tr.spec_power_reserve, value: version.powerReserve ?? missingSpec },
+  { label: tr.spec_water_resistance, value: version.waterResistance ?? missingSpec },
+] : [
   { label: tr.spec_brand, value: data.brand || '' },
   { label: tr.spec_year, value: data.year ? String(data.year) : '' },
   { label: tr.spec_category, value: data.category ? getIconicCategoryLabel(data.category, lang) : '' },

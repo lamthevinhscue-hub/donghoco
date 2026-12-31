@@ -73,6 +73,7 @@ const models = entries.map((e) => {
     movement: laTank ? '' : (d.movement ?? ''),
     power_reserve: laTank ? '' : (d.power_reserve ?? ''),
     water_resistance: laTank ? '' : (d.water_resistance ?? ''),
+    referenceSpec: d.referenceSpec,
     daCheThongSo: laTank,
   };
 });
@@ -161,6 +162,9 @@ const chuoiUi =
         nutBo: 'Remove',
         chiaSe: 'Share link:',
         chuaDuLieu: 'Not enough data to compare',
+        referenceLabel: 'Reference shown',
+        referenceYearLabel: 'Reference year',
+        unverifiedSpec: 'Not yet verified',
         gachNgang: '—',
         chuThichGachNgang: "— = not stated in the model's article; it does not mean zero or that the feature is absent.",
         vungCuonAria: 'Data table — use the left and right arrow keys to see more columns',
@@ -188,6 +192,9 @@ const chuoiUi =
         nutBo: 'Bỏ',
         chiaSe: 'Link chia sẻ:',
         chuaDuLieu: 'Chưa đủ dữ liệu để đối chiếu',
+        referenceLabel: 'Phiên bản đối chiếu',
+        referenceYearLabel: 'Năm phiên bản',
+        unverifiedSpec: 'Chưa đủ dữ liệu',
         gachNgang: '—',
         chuThichGachNgang: '— = bài chưa ghi thông số này; không phải 0 và không có nghĩa là tính năng không tồn tại.',
         vungCuonAria: 'Bảng dữ liệu — dùng phím mũi tên trái và phải để xem thêm cột',
@@ -419,6 +426,12 @@ const khoSlug = { vi: [...khoXuatBan.vi], en: [...khoXuatBan.en] };
       const span = document.createElement('span');
       span.className = 'font-serif text-base text-navy dark:text-dark-text';
       span.textContent = m.title;
+      if (m.referenceSpec) {
+        const reference = document.createElement('small');
+        reference.className = 'mt-1 block font-sans text-xs font-normal text-ink-soft dark:text-dark-text-soft';
+        reference.textContent = ui.referenceLabel + ' · ' + m.referenceSpec.reference;
+        span.appendChild(reference);
+      }
       const btn = document.createElement('button');
       btn.className = 'shrink-0 text-xs text-ink-soft dark:text-dark-text-soft hover:text-brass dark:hover:text-dark-brass';
       btn.setAttribute('data-remove', slug);
@@ -433,12 +446,14 @@ const khoSlug = { vi: [...khoXuatBan.vi], en: [...khoXuatBan.en] };
 
     // Body — 7 hàng; hàng chẵn/lẻ có biến dark: (dark mode đọc được cả hai theme)
     const rows = [
-      { key: 'year', label: ui.hang[0], val: (m) => (m.year ? (m.yearNote ? m.year + ' — ' + m.yearNote : m.year) : ui.gachNgang) },
+      { key: 'year', label: ui.hang[0], val: (m) => m.referenceSpec
+        ? (m.referenceSpec.year ? m.referenceSpec.year + ' — ' + ui.referenceYearLabel : ui.unverifiedSpec)
+        : (m.year ? (m.yearNote ? m.year + ' — ' + m.yearNote : m.year) : ui.gachNgang) },
       { key: 'brand', label: ui.hang[1], val: (m) => m.brand || ui.gachNgang },
       { key: 'category', label: ui.hang[2], val: (m) => m.categoryLabel || ui.gachNgang },
-      { key: 'movement', label: ui.hang[3], val: (m) => m.movement || ui.gachNgang },
-      { key: 'power', label: ui.hang[4], val: (m) => m.power_reserve || ui.gachNgang },
-      { key: 'water', label: ui.hang[5], val: (m) => m.water_resistance || ui.gachNgang },
+      { key: 'movement', label: ui.hang[3], val: (m) => m.referenceSpec ? m.referenceSpec.movement ?? ui.unverifiedSpec : m.movement || ui.gachNgang },
+      { key: 'power', label: ui.hang[4], val: (m) => m.referenceSpec ? m.referenceSpec.powerReserve ?? ui.unverifiedSpec : m.power_reserve || ui.gachNgang },
+      { key: 'water', label: ui.hang[5], val: (m) => m.referenceSpec ? m.referenceSpec.waterResistance ?? ui.unverifiedSpec : m.water_resistance || ui.gachNgang },
       { key: 'excerpt', label: ui.hang[6], val: (m) => m.excerpt || ui.gachNgang },
     ];
 

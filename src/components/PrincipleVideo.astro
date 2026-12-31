@@ -12,6 +12,15 @@
 // cả khi tắt JavaScript) và hình tĩnh tóm tắt nguyên lý (tải lười).
 import c2DuLieu from '../data/c2-video-learning.json';
 
+// P5: hai cặp được phát hành lên main ngày 2026-10-03. Bản điện ảnh
+// được đưa lên cùng ngày ở 55a57ca (chuỗi truyền động) và a7fd324 (trữ cót).
+const videoPilot: Partial<Record<string, { title: string; duration: string }>> = {
+  '/videos/chuyen-dong-co-nguyen-ly-vi.mp4': { title: 'Chuỗi truyền động từ dây cót đến bánh lắc', duration: 'PT1M21S' },
+  '/videos/chuyen-dong-co-nguyen-ly-en.mp4': { title: 'The gear train from mainspring to balance wheel', duration: 'PT1M21S' },
+  '/videos/tru-cot-nguyen-ly-vi.mp4': { title: 'Nguyên lý trữ cót của đồng hồ cơ', duration: 'PT1M36S' },
+  '/videos/tru-cot-nguyen-ly-en.mp4': { title: 'How a mechanical watch stores power', duration: 'PT1M36S' },
+};
+
 interface Props {
   lang: 'vi' | 'en';
   src: string;
@@ -19,6 +28,19 @@ interface Props {
 }
 const { lang, src, title } = Astro.props;
 const poster = src.replace(/\.mp4$/, '.jpg');
+const pilot = videoPilot[src];
+const videoTitle = pilot?.title ?? title;
+const siteUrl = Astro.site ?? new URL('https://www.kienthucdonghoco.vn');
+const videoSchema = pilot && {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: videoTitle,
+  uploadDate: '2026-10-03',
+  inLanguage: lang,
+  duration: pilot.duration,
+  thumbnailUrl: [new URL(poster, siteUrl).href],
+  contentUrl: new URL(src, siteUrl).href,
+};
 const la =
   lang === 'en'
     ? {
@@ -50,6 +72,9 @@ const c2LoDoc = c2?.lo_doc ?? null;
 const c2Hinh = c2?.hinh_tom_tat ?? null;
 ---
 
+{videoSchema && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(videoSchema).replace(/</g, '\\u003c')} />
+)}
 <figure
   class="my-8 overflow-hidden rounded-lg border border-cream-dark bg-white dark:border-dark-border dark:bg-dark-surface"
 >
@@ -57,7 +82,7 @@ const c2Hinh = c2?.hinh_tom_tat ?? null;
     class="flex flex-wrap items-baseline gap-2 border-b border-cream-dark px-4 py-3 text-sm font-semibold text-navy sm:px-6 dark:border-dark-border dark:text-dark-text"
   >
     <span>{la.label}</span>
-    <span class="text-xs font-normal text-ink-soft dark:text-dark-text-soft">· {title}</span>
+    <span class="text-xs font-normal text-ink-soft dark:text-dark-text-soft">· {videoTitle}</span>
   </figcaption>
   <video controls playsinline preload="none" poster={poster} width="1280" height="720" class="block h-auto w-full">
     <source src={src} type="video/mp4" />

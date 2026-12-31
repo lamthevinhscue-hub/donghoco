@@ -12,13 +12,40 @@
 // cả khi tắt JavaScript) và hình tĩnh tóm tắt nguyên lý (tải lười).
 import c2DuLieu from '../data/c2-video-learning.json';
 
-// P5: hai cặp được phát hành lên main ngày 2026-10-03. Bản điện ảnh
-// được đưa lên cùng ngày ở 55a57ca (chuỗi truyền động) và a7fd324 (trữ cót).
-const videoPilot: Partial<Record<string, { title: string; duration: string }>> = {
-  '/videos/chuyen-dong-co-nguyen-ly-vi.mp4': { title: 'Chuỗi truyền động từ dây cót đến bánh lắc', duration: 'PT1M21S' },
-  '/videos/chuyen-dong-co-nguyen-ly-en.mp4': { title: 'The gear train from mainspring to balance wheel', duration: 'PT1M21S' },
-  '/videos/tru-cot-nguyen-ly-vi.mp4': { title: 'Nguyên lý trữ cót của đồng hồ cơ', duration: 'PT1M36S' },
-  '/videos/tru-cot-nguyen-ly-en.mp4': { title: 'How a mechanical watch stores power', duration: 'PT1M36S' },
+// P5: dùng thời điểm GitHub ghi nhận push phát hành bản điện ảnh ở 55a57ca
+// (chuỗi truyền động) và a7fd324 (trữ cót). Đợt nén 15/10 chỉ đổi mã hóa.
+interface PilotVideo {
+  title: string;
+  description: string;
+  duration: string;
+  uploadDate: string;
+}
+
+const videoPilot: Partial<Record<string, PilotVideo>> = {
+  '/videos/chuyen-dong-co-nguyen-ly-vi.mp4': {
+    title: 'Chuỗi truyền động từ dây cót đến bánh lắc',
+    description: 'Sơ đồ có thuyết minh tiếng Việt minh họa đường truyền năng lượng từ hộp cót qua chuỗi bánh răng và bộ thoát đến bánh lắc, đồng thời cho thấy cách bộ máy dẫn động các kim.',
+    duration: 'PT1M21S',
+    uploadDate: '2026-10-03T16:05:19Z',
+  },
+  '/videos/chuyen-dong-co-nguyen-ly-en.mp4': {
+    title: 'The gear train from mainspring to balance wheel',
+    description: 'An English-narrated diagram follows energy from the barrel through the going train and escapement to the balance wheel, and shows how the movement drives the hands.',
+    duration: 'PT1M21S',
+    uploadDate: '2026-10-03T16:05:19Z',
+  },
+  '/videos/tru-cot-nguyen-ly-vi.mp4': {
+    title: 'Nguyên lý trữ cót của đồng hồ cơ',
+    description: 'Sơ đồ có thuyết minh tiếng Việt cho thấy dây cót tích năng lượng khi lên dây, nhả dần để dẫn động bộ máy và làm thay đổi chỉ báo trữ cót.',
+    duration: 'PT1M36S',
+    uploadDate: '2026-10-03T15:38:59Z',
+  },
+  '/videos/tru-cot-nguyen-ly-en.mp4': {
+    title: 'How a mechanical watch stores power',
+    description: 'An English-narrated diagram shows how winding stores energy in the mainspring, how the barrel drives the movement as the spring unwinds, and how the power reserve indicator changes.',
+    duration: 'PT1M36S',
+    uploadDate: '2026-10-03T15:38:59Z',
+  },
 };
 
 interface Props {
@@ -35,7 +62,8 @@ const videoSchema = pilot && {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: videoTitle,
-  uploadDate: '2026-10-03',
+  description: pilot.description,
+  uploadDate: pilot.uploadDate,
   inLanguage: lang,
   duration: pilot.duration,
   thumbnailUrl: [new URL(poster, siteUrl).href],

@@ -30,3 +30,4 @@ The two sources agree on three points: the display window, the rotating numbered
 
 - A hand spread across an arc → [Retrograde](/en/glossary/retrograde/)
 - The calendar that counts for itself → [Perpetual Calendar](/en/glossary/perpetual-calendar/)
+- Another display that uses hour numerals → [Urwerk’s satellite hours](/en/brands/urwerk/)

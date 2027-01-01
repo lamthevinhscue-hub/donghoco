@@ -32,3 +32,5 @@ On a watch dial, the name Glashütte denotes a **protected designation of origin
 The next level of in-house work is the **escapement, which the company makes itself and calls the NOMOS swing system**. Assembling a proprietary escapement takes experience and skill, and **very few brands at this price level can make their own escapements**. This capability marks the distinction between a manufacture and an assembler.
 
 The [escapement explainer](/en/mechanisms/escapement/) traces the job this part does in a mechanical watch.
+
+For a different strand of the town’s watchmaking history, read about [Mühle-Glashütte](/en/brands/muehle-glashuette/) and its roots in precision instruments.

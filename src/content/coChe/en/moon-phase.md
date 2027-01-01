@@ -12,6 +12,8 @@ draft: false
 updated: "2026-09-04"
 
 sources:
+  - label: "Blancpain — Moon phase display with a 59-tooth wheel"
+    url: "https://www.blancpain.com/en/watchmaking-technicity/our-complications"
   - label: "FHH — Moon phases (definition, length of a lunation, the four phases)"
     url: "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/moon-phases"
   - label: "FHH — Complication (what a complication is)"
@@ -30,7 +32,11 @@ FHH's entry states:
 - A complete **lunation** takes **29 days, 12 hours, 44 minutes and 2.8 seconds** (per FHH);
 - It is divided into **four phases**: **new moon**, **first quarter**, **full moon** and **last quarter** (per FHH).
 
-These are the source's own facts within its entry — this article does not extend them into counting mechanisms, accuracy claims, or comparisons between implementations.
+## Why the display drifts over time
+
+Blancpain describes a **59-tooth** wheel that covers two cycles of **29.5 days** each. The image repeats after half a turn. An opening in the dial exposes the part of the image representing the displayed phase.
+
+Compared with the average lunation given by FHH, the wheel runs ahead by about 44 minutes per cycle. A continuously running display of this design would be about one day ahead after roughly 965 days. A different gear ratio will produce a different amount of drift.
 
 ## Related reading
 

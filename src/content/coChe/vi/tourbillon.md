@@ -19,6 +19,8 @@ relatedModels:
 updated: "2026-09-04"
 
 sources:
+  - label: "Breguet — Bằng sáng chế và nguyên lý phân bố sai lệch theo tư thế"
+    url: "https://www.breguet.com/en/tourbillon"
   - label: "FHH — Tourbillon (định nghĩa, Breguet 1801, lồng xoay, một vòng mỗi phút)"
     url: "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/tourbillon"
   - label: "FHH — Complication (định nghĩa phức tạp)"
@@ -37,6 +39,12 @@ Tourbillon là một **complication** theo nghĩa FHH — một chức năng ngo
 - Bánh pignon bánh thoát quay quanh **bánh thứ tư cố định**; lồng **thông thường quay một vòng mỗi phút** (theo FHH).
 - Theo FHH, việc xoay này **bù sai số chạy gây ra bởi vị trí thẳng đứng** — vị trí mà **đồng hồ bỏ túi** dành phần lớn thời gian của nó. Nguồn nêu mục đích của cơ chế trong phạm vi lịch sử đó; bài này không suy rộng hiệu quả của nó trên các cách đeo khác.
 - Một tourbillon có thể dùng bộ thoát **lever hoặc detent**.
+
+## Hãy hình dung đồng hồ bỏ túi đặt đứng
+
+Theo Breguet và FHH, khi vỏ đồng hồ giữ nguyên một hướng, lồng vẫn xoay bộ điều tiết qua các hướng khác nhau. Với bộ điều tiết đặt cố định, đồng hồ có thể chạy hơi nhanh ở một hướng và hơi chậm ở hướng khác. Cho cơ cấu lần lượt đi qua những hướng đó giúp phân bố các sai lệch theo tư thế trong một chu kỳ lồng xoay.
+
+Đó là mục tiêu thiết kế. Sai số của một chiếc cụ thể vẫn cần được đo qua nhiều tư thế và điều kiện lên cót. Một mình lồng xoay không cho biết chiếc đó chạy nhanh hay chậm bao nhiêu.
 
 ## Karussel — phương án thay thế theo FHH
 

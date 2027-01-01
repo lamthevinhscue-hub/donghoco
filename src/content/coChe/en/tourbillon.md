@@ -12,6 +12,8 @@ draft: false
 updated: "2026-09-04"
 
 sources:
+  - label: "Breguet — The patent and positional rate differences"
+    url: "https://www.breguet.com/en/tourbillon"
   - label: "FHH — Tourbillon (definition, Breguet 1801, revolving cage, once a minute)"
     url: "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/tourbillon"
   - label: "FHH — Complication (what a complication is)"
@@ -30,6 +32,12 @@ The tourbillon is a **complication** in FHH's sense: a function beyond the hours
 - The escape-wheel pinion turns about the **fixed fourth wheel**; the cage **generally revolves once a minute** (per FHH).
 - Per FHH, this rotation **compensates for errors of rate caused by the vertical position in which pocket watches spend most of their time**. The source frames the mechanism's purpose within that historical context; this article does not extend it to other ways of wearing a watch.
 - A tourbillon can contain a **lever or a detent escapement**.
+
+## Picture a pocket watch held upright
+
+As Breguet and FHH explain, the case can stay upright while the cage rotates the regulating assembly through different orientations. A fixed regulating assembly may run a little fast in one orientation and a little slow in another. Passing through several orientations distributes these positional variations over a turn of the cage.
+
+That is the design aim. The rate of an individual watch still needs to be measured in more than one position and at different levels of wind. Seeing a rotating cage alone does not tell you how much time a watch gains or loses.
 
 ## The karussel — the alternative, per FHH
 

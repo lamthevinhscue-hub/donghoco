@@ -24,3 +24,5 @@ The Mühle family started out making measuring instruments. **Robert Mühle trai
 On 22 April 1869, he opened a precision engineering workshop in Glashütte. It initially made measuring instruments for the town's watchmakers and later added speedometers and tachometers. His workshop went on to become **the sole supplier of measuring instruments to Glashütte's watchmaking companies and the German School of Watchmaking**.
 
 The family had already **supplied Glashütte's entire watchmaking community** before it had a watch brand of its own, a position unique among firms in the area. In 1994, Hans-Jürgen Mühle founded Mühle-Glashütte as a specialist in nautical instruments. It made marine chronometers and ships' clocks before bringing that approach to wristwatches.
+
+The [chronometer glossary](/en/glossary/chronometer/) explains the distinction between a precision timekeeper and a modern wristwatch certification.

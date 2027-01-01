@@ -32,7 +32,7 @@ collections:
 segmentComparison:
   - brand: "Junghans"
     slug: "junghans"
-    strength: "Thiết kế Max Bill sản xuất liên tục từ 1956"
+    strength: "Đồng hồ đeo tay max bill từ 1961"
     movement: "Chủ yếu nền mua ngoài"
     value_retention: "Bauhaus qua Max Bill"
     philosophy: "Thiết kế nguyên bản, không phục dựng"

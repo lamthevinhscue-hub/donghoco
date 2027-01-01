@@ -64,3 +64,5 @@ Một điểm cần biết về cái tên trên mặt số: đồng hồ mang t�
 Tangente **139** trong danh mục NOMOS có đường kính 35 mm và khoảng cách từ đầu càng này tới đầu càng kia 45 mm. Nếu chỉ nhìn đường kính, người đọc có thể bỏ qua phần càng chiếm chỗ trên cổ tay. Khi thử, hãy xem hai đầu càng có nằm gọn trong bề ngang cổ tay và dây có ôm xuống được không.
 
 Trang hãng ghi mã 139 dùng **DUW 4001** lên dây tay, có NOMOS swing system và trữ cót tối đa 53 giờ. Hãy kiểm tra tài liệu của đúng chiếc khi xem Tangente đời trước. Đọc [lịch sử thiết kế Tangente](/mau-iconic/nomos-tangente) để đặt phiên bản đang xem vào bối cảnh.
+
+Đọc [lịch sử Mühle-Glashütte](/thuong-hieu/muehle-glashuette/) để thấy nghề làm dụng cụ đo chính xác phát triển song song với nghề chế tác đồng hồ trong thị trấn.

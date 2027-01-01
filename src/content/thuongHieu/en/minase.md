@@ -8,6 +8,8 @@ date: "2026-08-11"
 draft: false
 
 sources:
+  - label: "Minase — Horizon VM12-M01NBL-SSB"
+    url: "https://minase-watches.com/world/product/vm12-m01nbl-ssb"
   - label: "Minase — Our story"
     url: "https://minase-watches.com/world/our-story"
   - label: "Minase — Sallaz polishing"
@@ -31,3 +33,5 @@ Minase began when a cutting-tool company moved into watchmaking. In 2005, cuttin
 What sets Minase apart is how extensively it uses the technique. It **applies Sallaz polishing to every surface**, including parts of the case structure, the hour markers and the bracelet.
 
 Polishing surfaces the wearer can scarcely see reflects **an approach that values completeness over cost efficiency**. Minase polishes the hidden surfaces even though customers pay no extra for that work.
+
+The Horizon VM12-M01NBL-SSB illustrates how case work and movement sourcing can coexist. Minase lists the automatic KT7002 with an ETA 2892 base for this reference. The [ébauche supply chain](/en/mechanisms/ebauche-supply-chain/) explains how a base movement fits into a finished watch.

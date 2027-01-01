@@ -9,6 +9,8 @@ date: "2026-08-11"
 draft: false
 
 sources:
+  - label: "Junghans catalogue — the 1956 kitchen clock and the 1961 wristwatches"
+    url: "https://junghansarchiv.de/uploads/2016_01_full_acec03f88a.pdf#page=46"
   - label: "Junghans — Official website"
     url: "https://junghans.de/en/"
   - label: "Junghans — max bill collection"
@@ -25,6 +27,6 @@ Today the brand is best remembered for **Max Bill's designs**, the result of a c
 
 **The Meister collection has been in production since the 1930s** and remains part of the catalog today.
 
-The Max Bill design makes Junghans a rare example of a watchmaker still producing **a nearly 70-year-old design in almost its original form**. Production has continued since the design's original release.
+Junghans and Max Bill introduced a kitchen clock in 1956. Bill began designing wristwatches for the company in 1961. The current max bill collection continues that design language across several sizes and movements.
 
 If you are choosing a watch with a similarly simple dial, the [first-watch guide](/en/guides/first-mechanical-watch/) covers how to weigh everyday use and fit.

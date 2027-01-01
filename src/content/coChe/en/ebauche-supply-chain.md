@@ -48,3 +48,4 @@ As for where the trade came from, the official ETA history page (in French, quot
 
 - The assembler's role → [Manufacture and établisseur](/en/mechanisms/manufacture-etablisseur/)
 - From ébauche workshops to ETA → [ETA and Sellita](/en/mechanisms/eta-sellita/)
+- A finished watch with a documented base calibre → [Minase and the Horizon case](/en/brands/minase/)

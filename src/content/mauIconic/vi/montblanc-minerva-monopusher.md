@@ -3,6 +3,12 @@ title: "Montblanc 1858 Minerva Monopusher — Chronograph một nút bấm"
 excerpt: "Dựa trên di sản Minerva, xưởng chế tác từ năm 1858 nơi mọi chi tiết bộ máy vẫn được làm và trang trí bằng tay, kể cả dây tóc."
 brand: "Montblanc"
 category: "chronograph"
+referenceSpec:
+  reference: "MB129614 Red Arrow LE88"
+  year: 2022
+  movement: "MB M13.21 lên dây tay"
+  powerReserve: "60 giờ"
+  waterResistance: "3 bar (30 m)"
 date: "2026-08-11"
 draft: false
 
@@ -14,6 +20,10 @@ relatedModels:
 updated: "2026-08-31"
 
 sources:
+  - label: "Montblanc — Red Arrow Limited Edition MB129614"
+    url: "https://www.montblanc.com/en-jo/montblanc-1858--minerva-monopusher-chronograph-red-arrow-limited-edition---88-pieces-MB129614.html"
+  - label: "Monochrome — Giới thiệu Red Arrow LE88 năm 2022"
+    url: "https://monochrome-watches.com/montblanc-1858-minerva-monopusher-chronograph-red-arrow-le88-introducing/"
   - label: "Montblanc — Di sản Minerva và Haute Horlogerie"
     url: "https://www.montblanc.com/en-gb/discover/learn/haute-horlogerie.html"
   - label: "Montblanc — Nhà chế tác Thụy Sĩ từ 1858"

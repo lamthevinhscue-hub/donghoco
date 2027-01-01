@@ -208,6 +208,40 @@ function kiemDist(dirDist) {
     }
     return true;
   }, 'dist còn dữ liệu giả của tự kiểm');
+
+  const cacTruong = [
+    ['reference', 'Phiên bản đối chiếu'],
+    ['year', 'Năm phiên bản'],
+    ['movement', 'Bộ máy'],
+    ['powerReserve', 'Trữ cót'],
+    ['waterResistance', 'Chống nước'],
+  ];
+  const cacMau = [
+    ['chopard-luc', '168860-3003', 2023, 'L.U.C 96.40-L', '65 giờ', '30 m'],
+    ['de-bethune-db28', 'DB28TIS5C3PN/S, cấu hình DB2115V4', undefined, 'DB2115V4', '6 ngày', undefined],
+    ['mido-multifort', 'M038.430.11.031.00', undefined, 'Mido Caliber 80', 'Tối đa 80 giờ', '10 bar (100 m)'],
+    ['urwerk-ur-105', 'UR-105 CT Streamliner, titan và thép đánh bóng', 2017, 'UR 5.03', '48 giờ', '3 ATM (30 m)'],
+    ['audemars-piguet-royal-oak-perpetual-calendar', '26674ST.OO.1320ST.01', 2025, 'Calibre 7138', '55 giờ', '50 m'],
+    ['hajime-asaoka-project-t', 'Project T Tourbillon', 2014, 'Tourbillon lên dây tay', 'Khoảng 42 giờ', undefined],
+    ['minase-horizon', 'VM12-M01NBL-SSB', undefined, 'KT7002 tự động, nền ETA 2892', undefined, '5 ATM'],
+    ['montblanc-minerva-monopusher', 'MB129614 Red Arrow LE88', 2022, 'MB M13.21 lên dây tay', '60 giờ', '3 bar (30 m)'],
+    ['roger-dubuis-excalibur', 'RDDBEX0956 Monobalancier Titanium', 2023, 'RD720SQ tự động', '72 giờ', '10 bar (100 m)'],
+  ];
+  for (const [slug, ...mongDoi] of cacMau) {
+    const khoiMau = layKhoiMau(trangVi, slug);
+    const phienBan = khoiMau && JSON.parse(khoiMau).referenceSpec;
+    const bai = html(join('mau-iconic', slug, 'index.html'));
+    const bang = bai?.match(/<section\b[^>]*class="spec-table\b[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+    const cacDong = new Map([...bang.matchAll(/<dt\b[^>]*>([^<]+)<\/dt>\s*<dd\b[^>]*>\s*<span\b[^>]*>([^<]+)<\/span>\s*<\/dd>/g)]
+      .map(([, nhan, giaTri]) => [nhan.trim(), giaTri.trim()]));
+    kiem('D15', slug + ': phiên bản và thông số khớp giữa bài và bảng so sánh', Boolean(phienBan) &&
+      cacTruong.every(([khoa, nhan], i) =>
+        phienBan[khoa] === mongDoi[i] &&
+        cacDong.get(nhan) === String(mongDoi[i] ?? 'Chưa đủ dữ liệu')),
+    'thiếu hoặc sai thông số theo phiên bản trong một trong hai trang');
+  }
+  kiem('D16', 'Bảng EN không nhận hồ sơ phiên bản chỉ có trong bài VI',
+    typeof trangEn === 'string' && !trangEn.includes('"referenceSpec":'));
 }
 
 // Trích khối object JSON của một mẫu trong blob define:vars của trang (dạng "slug":"x",...)

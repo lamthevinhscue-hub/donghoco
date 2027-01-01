@@ -3,6 +3,12 @@ title: "Roger Dubuis Excalibur — Toàn bộ bộ máy đạt Poinçon de Genè
 excerpt: "Chỉ bốn nhà chế tác Thụy Sĩ giữ được chứng nhận Dấu Genève, và Roger Dubuis áp chuẩn đó cho toàn bộ bộ máy của mình."
 brand: "Roger Dubuis"
 category: "sport-luxury"
+referenceSpec:
+  reference: "RDDBEX0956 Monobalancier Titanium"
+  year: 2023
+  movement: "RD720SQ tự động"
+  powerReserve: "72 giờ"
+  waterResistance: "10 bar (100 m)"
 date: "2026-08-11"
 draft: false
 
@@ -12,6 +18,10 @@ relatedModels:
 updated: "2026-08-31"
 
 sources:
+  - label: "Roger Dubuis — Excalibur Monobalancier Titanium RDDBEX0956"
+    url: "https://www.rogerdubuis.com/eu-en/watches/excalibur/monobalancier-titanium-42mm-rddbex0956"
+  - label: "Monochrome — Giới thiệu Excalibur Monobalancier Titanium năm 2023"
+    url: "https://monochrome-watches.com/introducing-roger-dubuis-excalibur-monobalancier-titanium-specs-price/"
   - label: "Roger Dubuis — Chứng nhận Poinçon de Genève"
     url: "https://www.rogerdubuis.com/en/roger-dubuis-the-poincon-de-geneve"
   - label: "Roger Dubuis — Lịch sử hãng"

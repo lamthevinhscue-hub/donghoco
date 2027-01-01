@@ -3,6 +3,10 @@ title: "Minase Horizon — Đánh bóng cả những bề mặt không ai nhìn 
 excerpt: "Kỹ thuật Sallaz áp lên toàn bộ các bề mặt, kể cả chi tiết kết cấu của vỏ và những chỗ khuất — dấu hiệu của cách làm coi trọng sự trọn vẹn hơn hiệu quả kinh tế."
 brand: "Minase"
 category: "chế tác độc lập"
+referenceSpec:
+  reference: "VM12-M01NBL-SSB"
+  movement: "KT7002 tự động, nền ETA 2892"
+  waterResistance: "5 ATM"
 date: "2026-08-11"
 draft: false
 
@@ -14,6 +18,8 @@ relatedModels:
 updated: "2026-08-31"
 
 sources:
+  - label: "Minase — Horizon dây thép VM12-M01NBL-SSB"
+    url: "https://minase-watches.com/world/product/vm12-m01nbl-ssb"
   - label: "Minase — Dòng Horizon"
     url: "https://minase-watches.com/world/horizon"
   - label: "Minase — Kỹ thuật đánh bóng Sallaz"

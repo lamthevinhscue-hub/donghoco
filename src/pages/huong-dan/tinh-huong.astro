@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+
+const title = 'Tra cứu theo tình huống';
+const description = 'Chọn tình huống để mở đúng phần hướng dẫn cho chiếc đồng hồ cơ của bạn.';
+const items = [
+  {
+    label: 'Đồng hồ dừng sau vài ngày không đeo',
+    hint: 'Đối chiếu thời gian để yên với trữ cót của bộ máy.',
+    href: '/huong-dan/dong-ho-dung-va-dap-vao-nuoc/#dừng-sau-một-thời-gian-không-đeo',
+  },
+  {
+    label: 'Có hơi nước hoặc giọt nước dưới kính',
+    hint: 'Xem việc cần làm ngay và giới hạn tự xử lý.',
+    href: '/huong-dan/dong-ho-dung-va-dap-vao-nuoc/#nghi-nước-đã-lọt-vào',
+  },
+  {
+    label: 'Đồng hồ chạy nhanh hoặc chậm hơn trước',
+    hint: 'Ghi chênh lệch khi đeo so với một mốc giờ tham chiếu.',
+    href: '/nhat-ky-sai-so/',
+    secondary: { label: 'Xem cách đo sai số', href: '/huong-dan/do-sai-so/' },
+  },
+  {
+    label: 'Tôi muốn đọc số trên máy đo nhịp',
+    hint: 'Đọc tốc độ, biên độ và độ lệch nhịp của một lần đo.',
+    href: '/huong-dan/doc-may-do-nhip/',
+  },
+  {
+    label: 'Tôi muốn chỉnh ngày an toàn',
+    hint: 'Tìm khung giờ cần tránh trong hướng dẫn của đúng bộ máy.',
+    href: '/huong-dan/chinh-lich-an-toan/#nguyên-tắc-duy-nhất-manual-của-đúng-calibre',
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="mx-auto max-w-3xl px-4 py-16">
+    <SectionHeading title={title} level={1} subtitle={description} />
+    <ul class="space-y-4">
+      {items.map((item) => (
+        <li class="card-bordered px-5 py-4">
+          <h2 class="font-serif text-xl text-navy dark:text-dark-text">
+            <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={item.href}>
+              {item.label}
+            </a>
+          </h2>
+          <p class="text-ink-soft dark:text-dark-text-soft">{item.hint}</p>
+          {item.secondary && (
+            <a class="inline-flex min-h-11 items-center text-navy underline dark:text-dark-text" href={item.secondary.href}>
+              {item.secondary.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+    <a class="mt-8 inline-flex min-h-11 items-center text-navy underline dark:text-dark-text" href="/huong-dan/">
+      Xem tất cả bài hướng dẫn
+    </a>
+  </section>
+</BaseLayout>

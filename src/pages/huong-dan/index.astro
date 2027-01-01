@@ -20,4 +20,10 @@ const entries = (await getEntriesByLang('huongDan', lang)).filter(isEntryOf('huo
     : { href: '/en/myths/', label: tr.hieudung_entry }}
   entries={entries}
   getBadge={(e) => ('difficulty' in e.data ? e.data.difficulty : undefined)}
-/>
+>
+  <p slot="intro" class="mb-8">
+    <a class="inline-flex min-h-11 items-center text-navy underline dark:text-dark-text" href="/huong-dan/tinh-huong/">
+      Tra cứu theo tình huống
+    </a>
+  </p>
+</CollectionListLayout>

@@ -18,8 +18,8 @@
 //           (48 tháng/months, 2100, 2400)
 //         - số moon phase có nguồn chỉ trong cửa sổ FHH cùng dòng
 //           (29 ngày/days, 12 giờ/hours, 44 phút/minutes, 2,8/2.8 giây/seconds);
-//           mọi số moon phase khác bị cấm tuyệt đối (59, 135, 29,5/29,53,
-//           hai mặt trăng)
+//           ví dụ đĩa 59 răng, 29,5 ngày chỉ có trong bài pha trăng VI/EN
+//           khi dẫn Blancpain cùng dòng. Các số và cách nói khác vẫn bị cấm.
 //         - "mãi mãi/không cần chỉnh/tự đúng hoàn toàn/forever/never needs"
 //         - bảng so sánh, giá, phân khúc, "đắt nhất/tốt nhất/ultra luxury/
 //           haute horlogerie"
@@ -148,8 +148,12 @@ const BANNED = [
   { re: /29 days|29 ngày|12 hours|12 giờ|44 minutes|44 phút|2[.,]8 seconds|2[.,]8 giây|four phases|bốn pha/i,
     why: 'số moon phase có nguồn ngoài cửa sổ attribution FHH cùng dòng',
     allow: /FHH/i },
-  { re: /\b59\b|\b135\b|29[.,]5\b|29[.,]53|two moons|hai mặt trăng|one tooth per day|một nấc mỗi ngày/i,
-    why: 'số moon phase không nguồn (59/135 răng, 29,5/29,53, đĩa hai mặt)' },
+  { re: /\b59\b|29[.,]5\b/i,
+    why: 'ví dụ 59 răng hoặc 29,5 ngày thiếu dẫn nguồn Blancpain trong bài pha trăng',
+    allow: /^Blancpain (mô tả|describes)\s/i,
+    articles: ['src/content/coChe/vi/pha-trang.md', 'src/content/coChe/en/moon-phase.md'] },
+  { re: /\b135\b|29[.,]53|two moons|hai mặt trăng|one tooth per day|một nấc mỗi ngày/i,
+    why: 'số hoặc cấu hình moon phase chưa có nguồn trong phạm vi này' },
   { re: /mãi mãi|không cần chỉnh|tự đúng hoàn toàn|forever|never needs?|no need to (set|adjust)|tự động tính đúng/i,
     why: 'lời hứa "mãi mãi/không cần chỉnh" (đã loại)' },
   { re: /đắt nhất|tốt nhất|đắt đỏ|ultra luxury|haute horlogerie|giá tham khảo|more expensive|most expensive|phân khúc/i,
@@ -271,9 +275,10 @@ for (const f of [...FILES.vi, ...FILES.en]) {
         }
       }
     }
-    for (const { re, why, allow } of BANNED) {
+    for (const { re, why, allow, articles } of BANNED) {
       const m = re.exec(line);
-      if (m && !(allow && allow.test(line))) {
+      const attributed = allow?.test(line) && (!articles || articles.includes(f));
+      if (m && !attributed) {
         fail('R5', f, i + 1, `${why}: "${m[0]}"`);
       }
     }
@@ -284,7 +289,7 @@ for (const f of [...FILES.vi, ...FILES.en]) {
   }
 }
 if (!errors.some((e) => e.includes('[R4]'))) report.push('R4: 3 bài EN không có link nội bộ về route tiếng Việt');
-if (!errors.some((e) => e.includes('[R5]'))) report.push('R5: sạch các khẳng định cấm (tên người/hãng/năm, số perpetual/moon ngoài cửa sổ FHH, bảng, "mãi mãi/không cần chỉnh", giá/phân khúc, hướng dẫn chỉnh, lịch sử công dụng, thẩm mỹ chủ quan, nhận biết bằng mắt)');
+if (!errors.some((e) => e.includes('[R5]'))) report.push('R5: sạch các khẳng định cấm (tên người/hãng/năm, số lịch và pha trăng thiếu dẫn nguồn theo phạm vi, bảng, "mãi mãi/không cần chỉnh", giá/phân khúc, hướng dẫn chỉnh, lịch sử công dụng, thẩm mỹ chủ quan, nhận biết bằng mắt)');
 
 // ===== R8: component PerpetualCalendar.astro — nội dung hiển thị trung tính =====
 // Quét toàn bộ tệp component (kể cả comment). Ranh giới từ dùng lớp chữ

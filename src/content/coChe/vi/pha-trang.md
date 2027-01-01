@@ -15,6 +15,8 @@ relatedModels:
 updated: "2026-09-04"
 
 sources:
+  - label: "Blancpain — Cơ cấu pha trăng với đĩa 59 răng"
+    url: "https://www.blancpain.com/en/watchmaking-technicity/our-complications"
   - label: "FHH — Moon phases (định nghĩa, độ dài lunation, bốn pha)"
     url: "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-knowledge/encyclopedia/moon-phases"
   - label: "FHH — Complication (định nghĩa phức tạp)"
@@ -33,7 +35,11 @@ FHH nêu trong mục từ:
 - Một **lunation** (tuần trăng đầy đủ) dài **29 ngày, 12 giờ, 44 phút và 2,8 giây** (theo FHH);
 - Chuỗi này chia thành **bốn pha**: **trăng non (new moon)**, **trăng thượng huyền (first quarter)**, **trăng tròn (full moon)** và **trăng hạ huyền (last quarter)** (theo FHH).
 
-Đây là các dữ kiện của nguồn trong phạm vi mục từ — bài này không mở rộng thành cơ chế đếm ngày, độ chính xác hay so sánh giữa các cơ cấu.
+## Vì sao hình trăng lệch sau một thời gian?
+
+Blancpain mô tả một cơ cấu dùng đĩa **59 răng**, chia thành hai chu kỳ **29,5 ngày**. Khi quay hết nửa vòng, hình trăng trên đĩa lặp lại. Cửa sổ chỉ cho thấy phần hình tương ứng với pha đang hiển thị.
+
+Lấy độ dài trung bình do FHH công bố so với một chu kỳ trên đĩa, chênh lệch khoảng 44 phút mỗi kỳ. Nếu máy chạy liên tục, sau khoảng 965 ngày thì chỉ báo sẽ đi trước gần một ngày. Phép tính minh họa riêng cơ cấu trên. Bộ truyền có tỉ số khác sẽ có sai biệt khác.
 
 ## Đọc thêm
 

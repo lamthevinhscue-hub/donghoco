@@ -5,7 +5,7 @@ country: "Thụy Sĩ"
 tier: "high-end luxury"
 founded: 1833
 parent_company: "Richemont"
-signature_calibres: ["899", "925", "381", "770", "145"]
+signature_calibres: ["899", "925", "770", "145"]
 date: "2026-07-31"
 draft: false
 # --- Bước 2.1: 5 khối dữ liệu ---
@@ -93,6 +93,14 @@ segmentComparison:
     philosophy: "Đổi mới có trách nhiệm — Co-Axial giảm ma sát, METAS tiêu chuẩn cao."
 collectorNote: "Chọn Jaeger-LeCoultre khi bạn trân trọng **chế tác 'thợ của thợ'** — hơn 1.200 caliber lịch sử, từng sản xuất movement cho Patek, AP, Vacheron, Cartier. JLC là **'bộ óc kỹ thuật'** của ngành — tự làm dây tóc, lò xo, công cụ riêng, không phụ thuộc ai. **Reverso** vỏ lật 180° là biểu tượng art-deco không thể nhầm, **Atmos** chạy bằng không khí gần như vĩnh viễn là kỳ quan kỹ thuật. Hợp với người yêu **chế tác sâu + tính độc đáo** — JLC ít 'show-off' hơn Rolex nhưng được giới sành đánh giá cao hơn về chất lượng. Nếu ưu tiên **thiết kế đẹp + di sản trang sức**, chọn Cartier (Tank). Nếu thích **di sản pilot watch**, chọn IWC (Mark XI). Nếu muốn **danh tiếng toàn cầu + Moonwatch**, chọn Omega (Speedmaster). JLC hợp với người yêu kỹ thuật, ghét 'thương hiệu chỉ để khoe', và ai muốn một chiếc đồng hồ 'chỉ người sành mới hiểu' — đặc biệt hợp với kiến trúc sư, kỹ sư, bác sĩ, và ai yêu sự hoàn hảo thầm lặng."
 sources:
+  - label: "Jaeger-LeCoultre — Master Control Chronometre Date Q4158120, calibre 899"
+    url: "https://www.jaeger-lecoultre.com/ch-en/watches/master-control/master-control-chronometre-date-q4158120"
+  - label: "Jaeger-LeCoultre — Calibre 145 trong đồng hồ bỏ túi Couteau năm 1907"
+    url: "https://press.jaeger-lecoultre.com/the-mastery-of-precision/"
+  - label: "Jaeger-LeCoultre — Master Ultra Thin Moon Q1368460, calibre 925"
+    url: "https://www.jaeger-lecoultre.com/gb-en/watches/master-ultra-thin/master-ultra-thin-moon-steel-q1368460"
+  - label: "FHH — Geophysic True Second, calibre 770"
+    url: "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-scene/watches-and-novelties/geophysic-true-second"
   - label: "Jaeger-LeCoultre — Lịch sử chính hãng"
     url: "https://www.jaeger-lecoultre.com/eu-en/our-maison/manufacture-since-1833/history-of-jaeger-lecoultre"
   - label: "Jaeger-LeCoultre — Nhà chế tác từ năm 1833"
@@ -124,7 +132,10 @@ JLC kết hợp **lịch sử lâu đời với kỹ thuật đổi mới**. Hã
 
 ## Calibre in-house tiêu biểu
 
-JLC tự làm bộ máy với hơn 1.200 calibre lịch sử. Nổi bật: **calibre 899** (automatic hiện đại), **calibre 925** (chronograph), **calibre 381** (Reverso chống sốc), và **calibre 770** (Gyrotourbillon).
+Danh mục lịch sử của JLC có hơn 1.200 calibre. Có thể phân biệt hai bộ máy qua tính năng hiển thị.
+
+- **Calibre 925** trong Master Ultra Thin Moon Q1368460 là máy tự động có ngày và [pha trăng](/co-che/pha-trang). Hai chỉ báo nằm chung ở vị trí 6 giờ. Hãng công bố 70 giờ trữ cót cho phiên bản này.
+- **Calibre 770** trong Geophysic True Second là máy tự động có kim giây tiến theo từng giây. Chuyển động nhìn giống kim giây đồng hồ quartz, dù năng lượng đến từ dây cót.
 
 ## Phân khúc giá
 

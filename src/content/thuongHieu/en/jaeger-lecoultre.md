@@ -6,11 +6,19 @@ country: "Switzerland"
 tier: "high-end luxury"
 founded: 1833
 parent_company: "Richemont"
-signature_calibres: ["899", "925", "381", "770", "145"]
+signature_calibres: ["899", "925", "770", "145"]
 date: "2026-07-31"
 draft: false
 
 sources:
+  - label: "Jaeger-LeCoultre — Master Control Chronometre Date Q4158120, calibre 899"
+    url: "https://www.jaeger-lecoultre.com/ch-en/watches/master-control/master-control-chronometre-date-q4158120"
+  - label: "Jaeger-LeCoultre — Calibre 145 in the 1907 Couteau pocket watch"
+    url: "https://press.jaeger-lecoultre.com/the-mastery-of-precision/"
+  - label: "Jaeger-LeCoultre — Master Ultra Thin Moon Q1368460, calibre 925"
+    url: "https://www.jaeger-lecoultre.com/gb-en/watches/master-ultra-thin/master-ultra-thin-moon-steel-q1368460"
+  - label: "FHH — Geophysic True Second, calibre 770"
+    url: "https://www.hautehorlogerie.org/en/watches-and-culture/watchmaking-scene/watches-and-novelties/geophysic-true-second"
   - label: "Jaeger-LeCoultre — Official history"
     url: "https://www.jaeger-lecoultre.com/eu-en/our-maison/manufacture-since-1833/history-of-jaeger-lecoultre"
   - label: "Jaeger-LeCoultre — The manufacture since 1833"
@@ -43,7 +51,10 @@ JLC combines a long manufacturing tradition with experimentation in mechanics an
 
 ## Notable in-house calibres
 
-JLC's historical catalogue contains more than 1,200 calibres. Examples include the modern automatic **899** and calibres **925**, **381** and **770**. The range of work extends from compact movements to highly complicated watches.
+JLC's historical catalogue contains more than 1,200 calibres. Two automatic movements illustrate different approaches to the display.
+
+- **Calibre 925** powers the Master Ultra Thin Moon Q1368460. Its date and [moon phase](/en/mechanisms/moon-phase/) share the display at six o'clock. Jaeger-LeCoultre lists 70 hours of power reserve for this reference.
+- **Calibre 770** powers the Geophysic True Second. A mechanical jumping seconds display advances its seconds hand in one-second steps.
 
 ## Market position
 

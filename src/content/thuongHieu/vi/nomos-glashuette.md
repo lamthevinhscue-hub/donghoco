@@ -37,6 +37,8 @@ segmentComparison:
     philosophy: "Đồng hồ Thụy Sĩ ai cũng mua được"
 collectorNote: "Chọn NOMOS Glashütte khi bạn muốn thiết kế tối giản có kỷ luật và một bộ máy hãng tự làm từ đầu tới cả bộ thoát. Nói thẳng mặt hạn chế: thẩm mỹ Bauhaus rất kén người — mặt số mảnh và tối giản không hợp với ai thích đồng hồ có sự hiện diện mạnh; và danh mục ít thay đổi qua các năm."
 sources:
+  - label: "NOMOS — Tangente 139, kích thước và calibre DUW 4001"
+    url: "https://nomos-glashuette.com/en/tangente/tangente-139"
   - label: "NOMOS Glashütte — Hãng chế tác độc lập của Đức"
     url: "https://nomos-glashuette.com/en/watchmaking/nomos-and-glashutte"
   - label: "NOMOS Glashütte — Dòng Tangente"
@@ -56,3 +58,9 @@ Một điểm cần biết về cái tên trên mặt số: đồng hồ mang t�
 **Toàn bộ calibre của NOMOS đều do hãng tự thiết kế và chế tạo.** Hãng đã có mười một calibre in-house, và **DUW 4601 là calibre thứ mười hai**.
 
 Điểm kỹ thuật đáng nói nhất nằm sâu hơn một cấp: **bộ thoát tự làm, gọi là NOMOS swing system**. Việc lắp bộ thoát riêng đòi hỏi kinh nghiệm và tay nghề vững — và **rất ít hãng ở tầm giá này tự làm được bộ thoát**. Đây là ranh giới thật sự giữa một hãng chế tác và một hãng lắp ráp.
+
+## Đọc một mã Tangente cụ thể
+
+Tangente **139** trong danh mục NOMOS có đường kính 35 mm và khoảng cách từ đầu càng này tới đầu càng kia 45 mm. Nếu chỉ nhìn đường kính, người đọc có thể bỏ qua phần càng chiếm chỗ trên cổ tay. Khi thử, hãy xem hai đầu càng có nằm gọn trong bề ngang cổ tay và dây có ôm xuống được không.
+
+Trang hãng ghi mã 139 dùng **DUW 4001** lên dây tay, có NOMOS swing system và trữ cót tối đa 53 giờ. Hãy kiểm tra tài liệu của đúng chiếc khi xem Tangente đời trước. Đọc [lịch sử thiết kế Tangente](/mau-iconic/nomos-tangente) để đặt phiên bản đang xem vào bối cảnh.

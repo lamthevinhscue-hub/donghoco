@@ -62,6 +62,7 @@ const route = getCollectionRoute(collection);
 <BaseLayout title={title} description={description}>
   <section class="mx-auto max-w-6xl px-4 py-16">
     <SectionHeading title={title} level={1} subtitle={description} subtitleLink={descriptionLink} />
+    <slot name="intro" />
 
     {entries.length === 0 ? (
       <p class="py-12 text-center text-ink-soft dark:text-dark-text-soft">

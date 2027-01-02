@@ -67,6 +67,7 @@ export const ARTICLE_PAIRS: RoutePair[] = [
   { vi: '/huong-dan/nam-cham-lam-dong-ho-chay-sai', en: '/en/guides/can-magnets-affect-watch-accuracy/' },
   { vi: '/huong-dan/hop-xoay-dong-ho', en: '/en/guides/watch-winders/' },
   { vi: '/huong-dan/do-sai-so', en: '/en/guides/accuracy-tracking/' },
+  { vi: '/huong-dan/bao-duong-dong-ho', en: '/en/guides/mechanical-watch-servicing/' },
   // Cơ chế
   { vi: '/co-che/chuyen-dong-co', en: '/en/mechanisms/how-a-mechanical-watch-works/' },
   { vi: '/co-che/tru-cot', en: '/en/mechanisms/power-reserve/' },

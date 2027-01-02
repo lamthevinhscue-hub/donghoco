@@ -1,7 +1,8 @@
 // =============================================================================
 // ẢNH DỰNG LẠI MẪU ICONIC — tệp /images/mau-3d/<slug mẫu>.jpg
 // =============================================================================
-// Dự án tự dựng 3D sau khi quan sát ảnh thật có giấy phép mở: giữ tỷ lệ và
+// Dự án tự dựng 3D sau khi quan sát ảnh thật (ảnh giấy phép mở, ảnh
+// báo chuyên ngành và ảnh hãng chỉ dùng để tham khảo): giữ tỷ lệ và
 // chi tiết nhận dạng, không sao chép ảnh, không đặt tên hay logo hãng.
 // Nơi hiển thị PHẢI kèm nhãn NHAN_MAU_3D. Mẫu chưa có ảnh thì không khai báo.
 // =============================================================================
@@ -134,6 +135,162 @@ const MO_TA: Record<string, Record<Lang, string>> = {
     vi: 'Đồng hồ lộ cơ kiểu Excalibur: cầu hình ngôi sao, bánh răng rỗng nan, vành khía màu than, kim mũi viền đỏ',
     en: 'Excalibur-style skeleton watch: star-shaped bridge, spoked wheels, notched carbon-coloured bezel, red-edged hand tips',
   },
+  'credor-eichi-2': {
+    vi: 'Đồng hồ kiểu Eichi II: mặt trắng như sứ, cọc và kim xanh mảnh, kim giây giữa, vỏ tròn mỏng, dây da',
+    en: 'Eichi II-style watch: porcelain-white dial, slim blue markers and hands, centre seconds, thin round case, leather strap',
+  },
+  'dufour-simplicity': {
+    vi: 'Đồng hồ kiểu Simplicity: mặt trắng số La Mã, kim có vòng tròn gần mũi, giây phụ ở 6 giờ, vỏ vàng, dây da',
+    en: 'Simplicity-style watch: white dial with Roman numerals, hands with a ring near the tip, small seconds at 6 o’clock, gold-coloured case, leather strap',
+  },
+  'fpjourne-chronometre-bleu': {
+    vi: 'Đồng hồ kiểu Chronomètre Bleu: mặt xanh bóng như gương, số Ả Rập màu kem, giây phụ lệch phía 7 và 8 giờ',
+    en: 'Chronomètre Bleu-style watch: mirror-polished blue dial, cream Arabic numerals, off-centre small seconds towards 7 and 8 o’clock',
+  },
+  'iwc-mark-xi': {
+    vi: 'Đồng hồ phi công kiểu Mark XI: mặt đen, số Ả Rập trắng, tam giác ở 12 giờ, vỏ thép đơn giản',
+    en: 'Mark XI-style pilot’s watch: black dial, white Arabic numerals, triangle at 12 o’clock, plain steel case',
+  },
+  'voutilainen-vingt-8': {
+    vi: 'Đồng hồ kiểu Vingt-8: mặt khắc vân máy, kim có vòng tròn gần mũi, giây phụ ở 6 giờ, dây da',
+    en: 'Vingt-8-style watch: engine-turned dial, hands with a ring near the tip, small seconds at 6 o’clock, leather strap',
+  },
+  'laurent-ferrier-galet-classic': {
+    vi: 'Đồng hồ kiểu Galet Classic: vỏ bo tròn như viên sỏi, mặt xanh nhạt tia nắng, cọc mảnh hình giọt, giây phụ ở 6 giờ',
+    en: 'Galet Classic-style watch: pebble-smooth round case, pale blue sunray dial, slender drop-shaped markers, small seconds at 6 o’clock',
+  },
+  'universal-geneve-polerouter': {
+    vi: 'Đồng hồ kiểu Polerouter: vòng ngoài mặt số khía vân tròn, cọc nổi, kim nhọn, càng xoắn, dây da',
+    en: 'Polerouter-style watch: grooved outer dial ring, applied markers, tapering hands, twisted lugs, leather strap',
+  },
+  'piaget-altiplano': {
+    vi: 'Đồng hồ siêu mỏng kiểu Altiplano: mặt nâu sẫm tia nắng, cọc và kim rất mảnh, không kim giây, vành mỏng',
+    en: 'Altiplano-style ultra-thin watch: dark brown sunray dial, very slim markers and hands, no seconds hand, narrow bezel',
+  },
+  'timex-marlin': {
+    vi: 'Đồng hồ kiểu Marlin: mặt bạc tia nắng, số 12, 3, 6, 9 xen cọc mảnh, vỏ thép gọn, dây da',
+    en: 'Marlin-style watch: silver sunray dial, 12, 3, 6 and 9 alternating with slim markers, compact steel case, leather strap',
+  },
+  'mido-multifort': {
+    vi: 'Đồng hồ kiểu Multifort: mặt xanh sẫm dần ra mép, số 12, 3, 6, 9, thang đo ở vòng ngoài, ô ngày phía 6 giờ, dây da',
+    en: 'Multifort-style watch: blue dial darkening to the edge, 12, 3, 6 and 9, outer measuring scale, date towards 6 o’clock, leather strap',
+  },
+  'swatch-sistem51': {
+    vi: 'Đồng hồ kiểu Sistem51: vỏ và dây nhựa xanh, mặt đen với các chấm tròn nối nhau như chòm sao',
+    en: 'Sistem51-style watch: blue plastic strap, black dial with dots joined like a constellation',
+  },
+  'h-moser-streamliner': {
+    vi: 'Đồng hồ kiểu Streamliner: vỏ dáng gối bo mềm, mặt xanh lá sẫm dần ra mép, giây phụ ở 6 giờ, dây kim loại liền vỏ',
+    en: 'Streamliner-style watch: softly rounded cushion case, green dial darkening to the edge, small seconds at 6 o’clock, integrated metal bracelet',
+  },
+  'seagull-1963': {
+    vi: 'Đồng hồ bấm giờ kiểu 1963: mặt màu kem, số và cọc nổi xen kẽ, ngôi sao đỏ dưới số 12, hai mặt số phụ, kim xanh',
+    en: '1963-style chronograph: cream dial, raised numerals alternating with markers, red star below 12, two sub-dials, blued hands',
+  },
+  'seiko-62mas': {
+    vi: 'Đồng hồ lặn kiểu 62MAS: mặt xám đậm, cọc chữ nhật phát quang, vành xoay đen mảnh, ô ngày ở 3 giờ',
+    en: '62MAS-style diver: dark grey dial, rectangular luminous markers, slim black rotating bezel, date at 3 o’clock',
+  },
+  'panerai-luminor': {
+    vi: 'Đồng hồ kiểu Luminor: vỏ dáng gối, cầu khóa núm ở bên phải, mặt đen số 12, 3, 6, 9 lớn phát quang',
+    en: 'Luminor-style watch: cushion case, crown-locking bridge on the right, black dial with large luminous 12, 3, 6 and 9',
+  },
+  'bell-ross-br-01': {
+    vi: 'Đồng hồ kiểu BR 01: vỏ vuông đen với bốn vít góc, mặt tròn, số 12, 3, 6, 9 lớn như đồng hồ buồng lái',
+    en: 'BR 01-style watch: square black case with four corner screws, round dial, large 12, 3, 6 and 9 like a cockpit instrument',
+  },
+  'franck-muller-crazy-hours': {
+    vi: 'Đồng hồ kiểu Crazy Hours: vỏ cong hình thùng rượu, mười hai chữ số lớn xếp không theo thứ tự trên nền khắc vân',
+    en: 'Crazy Hours-style watch: curved barrel-shaped case, twelve large numerals placed out of order on an engraved background',
+  },
+  'bvlgari-octo-finissimo': {
+    vi: 'Đồng hồ kiểu Octo Finissimo: vỏ góc cạnh mờ, mặt đen bát giác với số 12 và 6, giây phụ lệch phía 7 và 8 giờ, dây kim loại',
+    en: 'Octo Finissimo-style watch: matte faceted case, black octagonal dial with 12 and 6, off-centre small seconds towards 7 and 8 o’clock, metal bracelet',
+  },
+  'vc-overseas': {
+    vi: 'Đồng hồ kiểu Overseas: vành thép sáu khấc, mặt xanh tia nắng, cọc nổi, ô ngày ở 3 giờ, dây kim loại liền vỏ',
+    en: 'Overseas-style watch: six-notched steel bezel, blue sunray dial, applied markers, date at 3 o’clock, integrated metal bracelet',
+  },
+  'chanel-j12': {
+    vi: 'Đồng hồ kiểu J12 bằng gốm trắng bóng: số Ả Rập đen, vòng phút bên trong, vành xoay lượn khấc, dây gốm',
+    en: 'J12-style watch in glossy white ceramic: black Arabic numerals, inner minute track, scalloped rotating bezel, ceramic bracelet',
+  },
+  'doxa-sub-300': {
+    vi: 'Đồng hồ lặn kiểu SUB 300: mặt cam, kim phút to và kim giờ nhỏ, vành hai thang đo độ sâu và phút, vỏ hình thùng',
+    en: 'SUB 300-style diver: orange dial, large minute hand and small hour hand, bezel with depth and minute scales, barrel-shaped case',
+  },
+  'minase-horizon': {
+    vi: 'Đồng hồ kiểu Horizon: vỏ vuông cạnh cong, mặt xanh với lòng tròn lõm, cọc nổi dài, ba ngày xếp dọc ở 3 giờ',
+    en: 'Horizon-style watch: square case with curved sides, blue dial with a sunken circular centre, long applied markers, three stacked dates at 3 o’clock',
+  },
+  'longines-lindbergh': {
+    vi: 'Đồng hồ đo góc giờ kiểu Lindbergh: mặt trắng số La Mã, thang độ màu xanh, đĩa giữa xoay, vành khắc 15 độ, núm lớn',
+    en: 'Lindbergh-style hour angle watch: white dial with Roman numerals, blue degree scale, rotating centre disc, 15-degree engraved bezel, large crown',
+  },
+  'arnold-and-son-perpetual-moon': {
+    vi: 'Đồng hồ kiểu Perpetual Moon: mặt trăng lớn trong cửa sổ rộng phía trên, nền xanh khắc vân sóng, vỏ vàng hồng',
+    en: 'Perpetual Moon-style watch: large moon in a wide upper aperture, wave-engraved blue dial, rose-gold-coloured case',
+  },
+  'fc-heart-beat': {
+    vi: 'Đồng hồ kiểu Heart Beat: mặt trắng số La Mã, cửa tròn ở 6 giờ lộ bánh lắc đang làm việc, kim xanh',
+    en: 'Heart Beat-style watch: white dial with Roman numerals, round opening at 6 o’clock revealing the balance wheel, blued hands',
+  },
+  'montblanc-minerva-monopusher': {
+    vi: 'Đồng hồ bấm giờ một nút kiểu Minerva: nút bấm nằm trong núm, mặt đỏ rượu, hai mặt số phụ, thang đo tốc độ, vành khía',
+    en: 'Minerva-style monopusher chronograph: pusher set in the crown, burgundy dial, two sub-dials, tachymeter scale, fluted bezel',
+  },
+  'parmigiani-toric': {
+    vi: 'Đồng hồ kiểu Toric: vành khía mịn nhiều lớp, mặt màu cát hồng mịn hạt, cọc nhỏ, giây phụ ở 6 giờ',
+    en: 'Toric-style watch: finely knurled stepped bezel, grained sand-pink dial, small markers, small seconds at 6 o’clock',
+  },
+  'eterna-matic-1948': {
+    vi: 'Đồng hồ kiểu Eterna-Matic cuối thập niên 1940: mặt bạc tia nắng, cọc mảnh, kim lá, kim giây giữa, càng cong',
+    en: 'Late-1940s Eterna-Matic-style watch: silver sunray dial, slim markers, tapering hands, centre seconds, curved lugs',
+  },
+  'corum-golden-bridge': {
+    vi: 'Đồng hồ kiểu Golden Bridge: bộ máy thanh dài màu vàng chạy dọc giữa vỏ chữ nhật trong suốt, bánh lắc ở phía trên',
+    en: 'Golden Bridge-style watch: gold-coloured baguette movement running down the centre of a see-through rectangular case, balance wheel at the top',
+  },
+  'de-bethune-db28': {
+    vi: 'Đồng hồ kiểu DB28: tấm tam giác xanh giữa mặt số, hai hộp cót lộ, tourbillon ở 6 giờ, càng rời ôm cổ tay',
+    en: 'DB28-style watch: blue triangular plate at the centre, two exposed barrels, tourbillon at 6 o’clock, floating lugs',
+  },
+  'hublot-big-bang': {
+    vi: 'Đồng hồ bấm giờ kiểu Big Bang: vành gốm đen với sáu vít, mặt khung lộ bánh răng, vỏ titan nhiều lớp, dây cao su',
+    en: 'Big Bang-style chronograph: black ceramic bezel with six screws, openworked dial showing the wheels, layered titanium case, rubber strap',
+  },
+  'girard-perregaux-tourbillon-ba-cau': {
+    vi: 'Đồng hồ kiểu Tourbillon Ba Cầu: ba cầu vàng mũi tên song song, hộp cót ở trên, tourbillon ở 6 giờ, vỏ vàng hồng',
+    en: 'Three Bridges tourbillon-style watch: three parallel arrow-shaped gold bridges, barrel at the top, tourbillon at 6 o’clock, rose-gold-coloured case',
+  },
+  'greubel-double-tourbillon': {
+    vi: 'Đồng hồ kiểu Double Tourbillon 30°: mặt than chì, lồng tourbillon nghiêng nằm trong lồng lớn ở 6 giờ, chỉ báo cót hình quạt',
+    en: 'Double Tourbillon 30°-style watch: anthracite dial, inclined tourbillon cage inside a larger cage at 6 o’clock, fan-shaped power reserve',
+  },
+  freak: {
+    vi: 'Đồng hồ kiểu Freak: cụm máy bay quay trên nền xanh và tự chỉ phút bằng mũi tên trắng, mũi chỉ giờ gắn trên đĩa, không có núm',
+    en: 'Freak-style watch: flying movement turning over a blue dial and pointing to the minutes with a white arrow, hour pointer on the disc, no crown',
+  },
+  'mbf-horological-machine-1': {
+    vi: 'Đồng hồ kiểu HM1: vỏ hai vòng tròn giao nhau, mặt giờ bên trái, mặt phút bên phải, tourbillon nổi ở giữa',
+    en: 'HM1-style watch: case of two overlapping circles, hours on the left, minutes on the right, raised tourbillon in the centre',
+  },
+  'richard-mille-rm-001': {
+    vi: 'Đồng hồ kiểu RM 001: vỏ hình thùng rượu với vít chìm trên vành, bộ máy khung trên nền đen, tourbillon ở 6 giờ',
+    en: 'RM 001-style watch: barrel-shaped case with recessed bezel screws, skeletonised movement on a black plate, tourbillon at 6 o’clock',
+  },
+  'urwerk-ur-105': {
+    vi: 'Đồng hồ kiểu UR-105: bốn khối vệ tinh mang số giờ quay quanh trục, khối đang ở dưới chỉ vào cung phút từ 0 đến 60',
+    en: 'UR-105-style watch: four satellites carrying the hour numerals around a central axis, the lowest one pointing to a 0 to 60 minute arc',
+  },
+  'hajime-asaoka-project-t': {
+    vi: 'Đồng hồ kiểu Project T: mặt đen bóng nhiều bậc, vòng phút màu bạc, tourbillon ở 6 giờ dưới cầu thẳng có ổ bi',
+    en: 'Project T-style watch: stepped glossy black dial, silver minute ring, tourbillon at 6 o’clock under a straight bridge with a ball bearing',
+  },
+  'patek-philippe-grandmaster-chime': {
+    vi: 'Đồng hồ kiểu Grandmaster Chime: mặt giờ màu đen với mặt số phụ ở 12 giờ, vòng ngày và tuần trăng ở 6 giờ, hai thang trữ cót, thân vỏ khắc vân',
+    en: 'Grandmaster Chime-style watch: black time-side dial with a sub-dial at 12 o’clock, date ring and moon phase at 6 o’clock, two power gauges, engraved case band',
+  },
 };
 
 // Trang thương hiệu mượn ảnh mẫu tiêu biểu của chính hãng đó
@@ -166,6 +323,44 @@ const THUONG_HIEU: Record<string, string> = {
   chopard: 'chopard-luc',
   'baume-et-mercier': 'baume-mercier-riviera',
   'roger-dubuis': 'roger-dubuis-excalibur',
+  credor: 'credor-eichi-2',
+  'philippe-dufour': 'dufour-simplicity',
+  'fp-journe': 'fpjourne-chronometre-bleu',
+  iwc: 'iwc-mark-xi',
+  voutilainen: 'voutilainen-vingt-8',
+  'laurent-ferrier': 'laurent-ferrier-galet-classic',
+  'universal-geneve': 'universal-geneve-polerouter',
+  piaget: 'piaget-altiplano',
+  timex: 'timex-marlin',
+  mido: 'mido-multifort',
+  swatch: 'swatch-sistem51',
+  'h-moser': 'h-moser-streamliner',
+  seagull: 'seagull-1963',
+  seiko: 'seiko-62mas',
+  panerai: 'panerai-luminor',
+  'bell-and-ross': 'bell-ross-br-01',
+  'franck-muller': 'franck-muller-crazy-hours',
+  bvlgari: 'bvlgari-octo-finissimo',
+  'vacheron-constantin': 'vc-overseas',
+  chanel: 'chanel-j12',
+  doxa: 'doxa-sub-300',
+  minase: 'minase-horizon',
+  longines: 'longines-lindbergh',
+  'arnold-and-son': 'arnold-and-son-perpetual-moon',
+  'frederique-constant': 'fc-heart-beat',
+  montblanc: 'montblanc-minerva-monopusher',
+  'parmigiani-fleurier': 'parmigiani-toric',
+  eterna: 'eterna-matic-1948',
+  corum: 'corum-golden-bridge',
+  'de-bethune': 'de-bethune-db28',
+  hublot: 'hublot-big-bang',
+  'girard-perregaux': 'girard-perregaux-tourbillon-ba-cau',
+  'greubel-forsey': 'greubel-double-tourbillon',
+  'ulysse-nardin': 'freak',
+  'mb-and-f': 'mbf-horological-machine-1',
+  'richard-mille': 'richard-mille-rm-001',
+  urwerk: 'urwerk-ur-105',
+  'hajime-asaoka': 'hajime-asaoka-project-t',
 };
 
 export const anhMau3d = (slug: string, lang: Lang): AnhMoDau | undefined =>

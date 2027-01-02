@@ -9,6 +9,7 @@
 // từ trang chủ dẫn về đây). Lọc chạy ở trình duyệt, không tải lại trang.
 // =============================================================================
 
+import { anh3d } from '../../data/anhCoChe';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Card from '../../components/Card.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../lib/content';
@@ -56,7 +57,7 @@ const groups = TIER_ORDER.map((tier) => ({
     ? 'Toàn bộ thương hiệu đồng hồ cơ, phân hạng từ Haute Horlogerie đến Entry-Level Luxury.'
     : 'All mechanical watch brands, tiered from Haute Horlogerie to Entry-Level Luxury.'}
 >
-  <MoDauTrang>
+  <MoDauTrang anh={anh3d('bo-may', lang)}>
     <h1>
       {isVi ? 'Thư viện thương hiệu' : 'Brand library'}
     </h1>

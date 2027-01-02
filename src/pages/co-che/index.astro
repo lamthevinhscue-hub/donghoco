@@ -68,11 +68,10 @@ let globalIndex = 0;
     <h1>Cơ chế hoạt động</h1>
     <p>Lộ trình đọc 3 chặng: từ những bộ phận cơ bản nhất đến các phức tạp cao cấp. Mỗi bài kèm infographic động.</p>
   </MoDauTrang>
-  <section class="khung-trang pb-14">
-
+  <section class="khung-trang py-10 sm:py-14">
     {stageEntries.map((stage) => (
       stage.items.length > 0 && (
-        <div class="mt-14">
+        <div class="mt-14 first:mt-0">
           <div class="mb-6">
             <h2 class="text-2xl font-semibold sm:text-3xl">{stage.label}</h2>
             <p class="mt-1 text-base text-secondary">{stage.desc}</p>

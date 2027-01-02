@@ -8,6 +8,7 @@
 // =============================================================================
 
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { anhHuongDan } from '../../data/anhCoChe';
 import BezelDiver from '../../components/interactive/BezelDiver.astro';
 import GmtReader from '../../components/interactive/GmtReader.astro';
 import TachymeterTool from '../../components/interactive/TachymeterTool.astro';
@@ -93,6 +94,7 @@ const backHref = lang === 'vi' ? '/huong-dan' : '/en/guides';
   updated={data.updated}
   cover_image={data.cover_image}
   backHref={backHref}
+  moDau={{ anh: anhHuongDan(slug, lang) }}
   meta={meta}
   relatedArticles={related}
   sources={data.sources}

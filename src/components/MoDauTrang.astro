@@ -35,7 +35,7 @@ const { anh } = Astro.props;
       <div class:list={['absolute inset-0', anh.kieu === 'phai' ? 'phu-phai' : 'phu-nen']}></div>
     </>
   )}
-  <div class="relative mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
+  <div class:list={['relative mx-auto w-full max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10', anh?.kieu === 'phai' ? 'pt-44 lg:pt-10' : 'pt-8 sm:pt-10']}>
     <slot />
     {anh && <p class="nhan-anh" data-pagefind-ignore>{anh.nhan}</p>}
   </div>
@@ -81,7 +81,7 @@ const { anh } = Astro.props;
     background: linear-gradient(to top, rgb(12 20 26 / 0.95), rgb(12 20 26 / 0.72) 55%, rgb(12 20 26 / 0.3) 92%);
   }
   .phu-phai {
-    background: linear-gradient(to top, rgb(18 22 26 / 0.96), rgb(18 22 26 / 0.8) 55%, rgb(18 22 26 / 0.15) 95%);
+    background: linear-gradient(to bottom, rgb(18 22 26 / 0.1), rgb(18 22 26 / 0.15) 6rem, rgb(18 22 26 / 0.84) 11.5rem, rgb(18 22 26 / 0.96));
   }
   @media (min-width: 1024px) {
     .mo-dau :global(.phu-phai ~ div :is(h1, p)) {

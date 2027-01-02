@@ -13,6 +13,7 @@
 // không animation, không chuyển động tự phát.
 // =============================================================================
 
+import { anh3d } from '../data/anhCoChe';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, localizedPath } from '../i18n/ui';
 import { learningPaths } from '../data/learningPaths';
@@ -25,7 +26,7 @@ const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
   title="Lộ trình học đồng hồ cơ"
   description="Ba lộ trình đọc cho ba cách tiếp cận đồng hồ cơ: bắt đầu chơi, hiểu bộ máy, và tư duy người sưu tầm — mỗi bước dẫn tới một bài viết có nguồn trên trang."
 >
-  <MoDauTrang>
+  <MoDauTrang anh={anh3d('len-day-tu-dong', 'vi')}>
     <h1>Lộ trình học đồng hồ cơ</h1>
     <p>
       Dưới đây là <strong>ba cách đọc khác nhau</strong> về đồng hồ cơ —

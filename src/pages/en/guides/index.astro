@@ -1,5 +1,6 @@
 ---
 // EN index — Guides: /en/guides/
+import { anh3d } from '../../../data/anhCoChe';
 import EnCollectionIndex from '../../../components/templates/EnCollectionIndex.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../../lib/content';
 import { getGuideDifficultyLabel } from '../../../i18n/ui';
@@ -18,5 +19,6 @@ const items = entries.map((e) => ({
   description="Practical guides from Mechanical Watch Knowledge — decision frameworks, not shopping lists."
   intro="Reader-first guides: frameworks of questions to work out what you need — no 'best of' lists, no investment advice."
   items={items}
+  anh={anh3d('hien-thi-ngay', 'en')}
   footerLink={{ href: '/en/myths/', label: 'Explore the "Mechanical Watch Myths" series' }}
 />

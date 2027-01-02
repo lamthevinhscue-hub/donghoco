@@ -239,12 +239,13 @@ const lienKet = 'inline-flex min-h-11 items-center font-medium text-steel underl
       {coChe.map((c) => (
         <li>
           <a href={href(c.path)} class="group block text-white hover:text-dark-brass">
-            <img src={`/images/giao-dien/co-che-${c.anh}.jpg`} alt="" width="560" height="560" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
+            <img src={`/images/giao-dien/co-che-${c.anh}.jpg`} alt="" width="720" height="720" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
             <span class="block pt-2.5 font-medium">{isVi ? c.vi : c.en}</span>
           </a>
         </li>
       ))}
     </ul>
+    <p class="mt-5 text-sm text-dark-text-soft">{isVi ? 'Ảnh dựng 3D để minh họa, không phải ảnh chụp và không mô phỏng một mẫu cụ thể.' : '3D renders for illustration, not photographs; no specific model is depicted.'}</p>
   </div>
 </section>
 

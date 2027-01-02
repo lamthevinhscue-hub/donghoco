@@ -38,7 +38,7 @@ const tenLop = (i: number) => (lang === 'vi' ? `Lớp ${i} · ${ANATOMY_LAYERS[i
   <!-- ====== Thanh điều khiển trên ====== -->
   <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-cream-dark dark:border-dark-border bg-cream-dark/20 dark:bg-dark-border/20 p-4">
     <div class="flex items-center gap-2">
-      <span class="text-sm font-medium text-navy dark:text-dark-text">{lang === 'vi' ? '🔧 Trạng thái:' : '🔧 Status:'}</span>
+      <span class="text-sm font-medium text-navy dark:text-dark-text">{lang === 'vi' ? 'Trạng thái:' : 'Status:'}</span>
       <span id="mode-label" class="text-sm font-bold text-brass dark:text-dark-brass">{ui.mode2d.assembled}</span>
     </div>
     <div class="flex flex-wrap items-center gap-2">
@@ -354,8 +354,8 @@ const tenLop = (i: number) => (lang === 'vi' ? `Lớp ${i} · ${ANATOMY_LAYERS[i
   <!-- Hướng dẫn -->
   <p class="mt-4 text-center text-xs text-ink-soft/90 dark:text-dark-text-soft/70">
     {lang === 'vi'
-      ? '💡 Mẹo: Bấm "Tách lớp" để xem đồng hồ phân rã thành các lớp • Chạm hoặc bấm bộ phận để xem chi tiết • Mũi tên ↓ chỉ hướng trọng lực'
-      : '💡 Tip: Press "Explode" to spread the watch into its layers • Tap a part for details • The ↓ arrow marks gravity'}
+      ? 'Mẹo: Bấm "Tách lớp" để xem đồng hồ phân rã thành các lớp • Chạm hoặc bấm bộ phận để xem chi tiết • Mũi tên ↓ chỉ hướng trọng lực'
+      : 'Tip: Press "Explode" to spread the watch into its layers • Tap a part for details • The ↓ arrow marks gravity'}
   </p>
 </section>
 

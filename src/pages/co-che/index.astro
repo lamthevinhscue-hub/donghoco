@@ -8,7 +8,8 @@
 // =============================================================================
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
+import MoDauTrang from '../../components/MoDauTrang.astro';
+import { anh3d } from '../../data/anhCoChe';
 import { getEntriesByLang, getSlug, getCollectionRoute, isEntryOf } from '../../lib/content';
 import { getLangFromUrl } from '../../i18n/ui';
 
@@ -63,45 +64,33 @@ let globalIndex = 0;
   title="Cơ chế hoạt động"
   description="Hiểu sâu về cách đồng hồ cơ đập, lên dây và đo thời gian — theo lộ trình 3 chặng."
 >
-  <section class="mx-auto max-w-6xl px-4 py-16">
-    <SectionHeading
-  level={1}
-      title="Cơ chế hoạt động"
-      subtitle="Lộ trình đọc 3 chặng: từ những bộ phận cơ bản nhất đến các phức tạp cao cấp. Mỗi bài kèm infographic động."
-    />
+  <MoDauTrang anh={anh3d('tourbillon', 'vi')}>
+    <h1>Cơ chế hoạt động</h1>
+    <p>Lộ trình đọc 3 chặng: từ những bộ phận cơ bản nhất đến các phức tạp cao cấp. Mỗi bài kèm infographic động.</p>
+  </MoDauTrang>
+  <section class="khung-trang pb-14">
 
     {stageEntries.map((stage) => (
       stage.items.length > 0 && (
         <div class="mt-14">
-          <div class="mb-6 border-l-4 border-brass pl-4">
-            <h2 class="font-serif text-2xl text-navy dark:text-dark-text">{stage.label}</h2>
-            <p class="mt-1 text-sm text-ink-soft dark:text-dark-text-soft">{stage.desc}</p>
+          <div class="mb-6">
+            <h2 class="text-2xl font-semibold sm:text-3xl">{stage.label}</h2>
+            <p class="mt-1 text-base text-secondary">{stage.desc}</p>
           </div>
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {stage.items.map((entry) => {
               const slug = getSlug(entry);
               globalIndex++;
               return (
-                <a
-                  href={`${getCollectionRoute('coChe')}/${slug}`}
-                  class="group relative flex h-full flex-col rounded-lg border border-cream-dark bg-white p-5 transition-all hover:border-brass hover:shadow-lg dark:border-dark-border dark:bg-dark-surface dark:hover:border-dark-brass"
-                >
-                  <!-- Số thứ tự đọc đề nghị (góc trên-phải) -->
-                  <span class="pointer-events-none absolute right-4 top-4 font-serif text-2xl leading-none text-brass/40 dark:text-dark-brass/40" style="font-variant-numeric: lining-nums;">
-                    {String(globalIndex).padStart(2, '0')}
-                  </span>
-                  <h3 class="mb-2 pr-10 font-serif text-lg text-navy transition-colors group-hover:text-brass dark:text-dark-text dark:group-hover:text-dark-brass">
-                    {entry.data.title}
-                  </h3>
-                  <p class="mb-2 text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">
-                    {difficultyLabel[entry.data.difficulty] ?? entry.data.difficulty}
-                    {entry.data.interactive ? ' • Tương tác' : ''}
+                <article class="the-bai">
+                  <p class="text-sm text-secondary">
+                    Bài {globalIndex} · {difficultyLabel[entry.data.difficulty] ?? entry.data.difficulty}{entry.data.interactive ? ' · Tương tác' : ''}
                   </p>
-                  <p class="mb-4 flex-1 text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">{entry.data.excerpt}</p>
-                  <span class="text-sm font-medium text-brass transition-colors group-hover:text-navy dark:text-dark-brass dark:group-hover:text-brass-light">
-                    Đọc tiếp →
-                  </span>
-                </a>
+                  <h3 class="mt-1 text-xl font-semibold leading-snug">
+                    <a href={`${getCollectionRoute('coChe')}/${slug}`} class="lien-ket-the transition-colors">{entry.data.title}</a>
+                  </h3>
+                  <p class="mt-2.5 text-base leading-relaxed text-secondary">{entry.data.excerpt}</p>
+                </article>
               );
             })}
           </div>

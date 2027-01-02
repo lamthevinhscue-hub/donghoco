@@ -34,12 +34,6 @@ if (!entry) {
 const { Content } = await render(entry);
 const { data } = entry;
 
-const meta = [
-  data.country,
-  data.founded ? `${data.founded}` : null,
-  getTierLabel(data.tier, lang),
-].filter(Boolean).join(' • ');
-
 // ====== Mẫu iconic liên quan (brand khớp) — dùng cho cả hai ngôn ngữ ======
 const collator = new Intl.Collator(lang === 'vi' ? 'vi' : 'en', { sensitivity: 'accent', numeric: true });
 const iconicEntries = (await getEntriesByLang('mauIconic', lang)).filter(isEntryOf('mauIconic'));
@@ -105,7 +99,6 @@ const sameTierBrands =
   <BrandLayout
     title={data.title}
     excerpt={data.excerpt}
-    meta={meta}
     slug={slug}
     data={data}
     iconicModels={iconicModels}
@@ -123,7 +116,14 @@ const sameTierBrands =
     updated={data.updated}
     cover_image={data.cover_image}
     backHref="/en/brands"
-    meta={meta}
+    moDau={{
+      thongSo: [
+        { label: 'Country', value: data.country ?? '' },
+        { label: 'Founded', value: data.founded ? String(data.founded) : '' },
+        { label: 'Parent company', value: data.parent_company ?? '' },
+        { label: 'Tier', value: getTierLabel(data.tier, lang) },
+      ].filter((m) => m.value !== ''),
+    }}
     relatedArticles={relatedEn}
     sources={data.sources}
   >

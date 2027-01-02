@@ -3,6 +3,7 @@
 import EnCollectionIndex from '../../../components/templates/EnCollectionIndex.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../../lib/content';
 import { getIconicCategoryLabel } from '../../../i18n/ui';
+import { anh3d } from '../../../data/anhCoChe';
 
 const entries = (await getEntriesByLang('mauIconic', 'en')).filter(isEntryOf('mauIconic'));
 const items = entries.map((e) => ({
@@ -16,6 +17,7 @@ const items = entries.map((e) => ({
 ---
 
 <EnCollectionIndex
+  anh={anh3d('chronograph', 'en')}
   title="Iconic Watches"
   description="Profiles of the watches that defined entire categories — divers, chronographs and dress watches worth knowing."
   intro="The stories of watches that set the template for their category — sourced, dated, and told without hype."

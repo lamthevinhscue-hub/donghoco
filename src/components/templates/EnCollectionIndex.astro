@@ -7,6 +7,7 @@
 // =============================================================================
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import MoDauTrang, { type AnhMoDau } from '../MoDauTrang.astro';
 
 interface IndexItem {
   href: string;
@@ -22,38 +23,29 @@ interface Props {
   items: IndexItem[];
   /** Liên kết tùy chọn dưới lưới bài (G06-B chặng 2: lối vào công cụ so sánh).
    *  Chỉ render khi wrapper truyền; các danh sách khác không truyền thì không đổi. */
+  /** Ảnh nền khối mở đầu */
+  anh?: AnhMoDau;
   footerLink?: { href: string; label: string };
 }
 
-const { title, description, intro, items, footerLink } = Astro.props;
+const { title, description, intro, items, footerLink, anh } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="mx-auto max-w-6xl px-4 py-16">
-    <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
-    <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">{title}</h1>
-    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft dark:text-dark-text-soft">{intro}</p>
-
+  <MoDauTrang anh={anh}>
+    <h1>{title}</h1>
+    <p>{intro}</p>
+  </MoDauTrang>
+  <section class="khung-trang py-10 sm:py-14">
     {items.length > 0 ? (
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
-          <article class="flex flex-col rounded-xl border border-line bg-surface-raised p-6 transition-colors hover:border-brass/40 dark:border-dark-border dark:bg-dark-surface dark:hover:border-dark-brass/40">
-            <h2 class="font-serif text-xl leading-tight text-navy dark:text-dark-text">
-              <a href={item.href} class="transition-colors hover:text-brass dark:hover:text-dark-brass">
-                {item.title}
-              </a>
+          <article class="the-bai">
+            <h2 class="text-xl font-semibold leading-snug">
+              <a href={item.href} class="lien-ket-the transition-colors">{item.title}</a>
             </h2>
-            {item.meta && (
-              <p class="mt-1 text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">{item.meta}</p>
-            )}
-            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">{item.excerpt}</p>
-            <a
-              href={item.href}
-              class="mt-4 inline-flex min-h-11 items-center self-start text-sm font-semibold text-steel transition-colors hover:text-brass dark:hover:text-dark-brass"
-              aria-label={`Read more: ${item.title}`}
-            >
-              Read more →
-            </a>
+            {item.meta && <p class="mt-1 text-sm text-secondary">{item.meta}</p>}
+            <p class="mt-2.5 text-base leading-relaxed text-secondary">{item.excerpt}</p>
           </article>
         ))}
       </div>

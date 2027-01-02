@@ -5,6 +5,7 @@
 // ô nhập và hiện thông báo tạm ngưng — không để người đọc gõ rồi mất dữ liệu.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLangFromUrl, t } from '../i18n/ui';
+import MoDauTrang from '../components/MoDauTrang.astro';
 
 const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
 const tr = t(lang);
@@ -19,15 +20,15 @@ const formAction = `https://formspree.io/f/${formspreeId}`;
   title={tr.nav_contact}
   description={isVi ? 'Liên hệ với Đồng Hồ Cơ để gửi câu hỏi, góp ý về nội dung hoặc đề xuất chủ đề cho thư viện kiến thức đồng hồ cơ.' : undefined}
 >
-  <section class="mx-auto max-w-2xl px-4 py-16">
-    <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
-    <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">{tr.nav_contact}</h1>
-    <p class="mt-4 text-ink-soft dark:text-dark-text-soft">
+  <MoDauTrang>
+    <h1>{tr.nav_contact}</h1>
+    <p>
       {isVi
         ? 'Có câu hỏi, góp ý hoặc ý tưởng chủ đề? Hãy gửi cho tôi — tôi đọc tất cả.'
         : 'Got a question, feedback, or a topic idea? Send it over — I read everything.'}
     </p>
-
+  </MoDauTrang>
+  <section class="khung-trang hep py-10 sm:py-14">
     {hasEndpoint ? (
       <form
         class="mt-10 space-y-5"

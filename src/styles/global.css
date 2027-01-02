@@ -408,8 +408,7 @@ a.glossary-autolink:hover {
 }
 
 /* =============================================================================
-   GIAO DIỆN MỚI (2027) — bật theo trang qua body[data-giao-dien="moi"]
-   Trang chủ và trang mẫu iconic dùng trước; các trang khác giữ giao diện cũ.
+   GIAO DIỆN MỚI (2027) — áp cho mọi trang qua body[data-giao-dien="moi"]
    ============================================================================= */
 [data-giao-dien='moi'] :is(h1, h2, h3, h4, h5, h6, .font-serif) {
   font-family: theme('fontFamily.display');
@@ -447,4 +446,46 @@ a.glossary-autolink:hover {
 }
 [data-giao-dien='moi'] main header.dark nav a:hover {
   text-decoration: underline;
+}
+@layer components {
+  /* Khung nội dung 80rem, thẳng lề với đầu trang và chân trang */
+  .khung-trang {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-8;
+  }
+  .khung-trang > :first-child {
+    margin-top: 0;
+  }
+  /* Trang chữ: cột đọc hẹp, vẫn thẳng lề trái với tiêu đề */
+  .khung-trang.hep > * {
+    max-width: 48rem;
+  }
+  /* Thẻ bài trong danh sách: gạch trên, cả thẻ bấm được qua liên kết tiêu đề */
+  .the-bai {
+    @apply relative flex h-full flex-col border-t-2 border-line pb-2 pt-4 transition-colors;
+  }
+  .the-bai:hover,
+  .the-bai:focus-within {
+    border-color: rgb(var(--c-steel));
+  }
+  .the-bai .lien-ket-the {
+    color: rgb(var(--c-primary));
+  }
+  .the-bai .lien-ket-the::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .the-bai:hover .lien-ket-the {
+    color: rgb(var(--c-steel));
+  }
+}
+/* Liên kết trong bài viết: xanh thép, gạch chân mảnh */
+[data-giao-dien='moi'] main .prose-content a:not(.glossary-autolink, [class*='btn'], [class*='rounded']) {
+  color: rgb(var(--c-steel));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+[data-giao-dien='moi'] main .source-list a {
+  color: rgb(var(--c-steel));
 }

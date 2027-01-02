@@ -4,16 +4,17 @@
 // dẫn tới các route tiếng Anh đang tồn tại — không link chết về bài tiếng Việt
 // chưa dịch, và không tạo trải nghiệm rỗng.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import MoDauTrang from '../../components/MoDauTrang.astro';
 ---
 <BaseLayout title="Learning path" description="Three reading routes through mechanical watch knowledge — beginner, movement, and the stories that defined categories. Every step is a real, published page.">
-  <section class="mx-auto max-w-4xl px-4 py-16">
-    <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
-    <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">Learning path</h1>
-    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft dark:text-dark-text-soft">
+  <MoDauTrang>
+    <h1>Learning path</h1>
+    <p>
       Three routes through what this site teaches. Each step is a page that exists right now —
       the English edition is young, so the routes are short but every link is worth the click.
     </p>
-
+  </MoDauTrang>
+  <section class="khung-trang hep py-10 sm:py-14">
     <div class="mt-12 space-y-10">
       <!-- Route 1 -->
       <section aria-labelledby="lp-beginner">

@@ -35,6 +35,7 @@ import type { RelatedItem } from '../../components/RelatedArticles.astro';
 import RelatedEditorial from '../../components/RelatedEditorial.astro';
 import PrincipleVideo from '../PrincipleVideo.astro';
 import BalanceHairspringChapter from '../history/BalanceHairspringChapter.astro';
+import { anhBaiCoChe } from '../../data/anhCoChe';
 
 interface Props {
   slug: string;
@@ -161,6 +162,7 @@ const backHref = lang === 'vi' ? '/co-che' : '/en/mechanisms';
   relatedArticles={related}
   sources={data.sources}
   sourceNotes={data.sourceNotes}
+  moDau={{ anh: anhBaiCoChe(slug, lang) }}
 >
   {hasBalanceChapter && <BalanceHairspringChapter principleVideo={data.principle_video} />}
 
@@ -172,7 +174,7 @@ const backHref = lang === 'vi' ? '/co-che' : '/en/mechanisms';
     <PrincipleVideo
       lang={lang}
       src={data.principle_video}
-      title={lang === 'en' ? 'Swiss lever escapement — how it works' : 'Bộ thoát móc Thụy Sĩ — nguyên lý hoạt động'}
+      title={slug === 'escapement' ? 'Swiss lever escapement — how it works' : slug === 'bo-thoat' ? 'Bộ thoát móc Thụy Sĩ — nguyên lý hoạt động' : data.title}
     />
   )}
 

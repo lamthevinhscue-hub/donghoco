@@ -2322,7 +2322,7 @@
    "truy_vet": {
     "loi_doc": "output/long-tieng/loi-doc.json # tourbillon-dien-anh-v1",
     "vtt_nhan_hinh_goc": "output/long-tieng/loi-doc.json # videos[ten=tourbillon-dien-anh-v1] doan[].en",
-    "khung_giay": 8
+    "khung_giay": 21
    }
   },
   "/videos/tourbillon-nguyen-ly-vi.mp4": {
@@ -2396,7 +2396,7 @@
    "truy_vet": {
     "loi_doc": "output/long-tieng/loi-doc.json # tourbillon-dien-anh-v1",
     "vtt_nhan_hinh_goc": "output/long-tieng/loi-doc.json # videos[ten=tourbillon-dien-anh-v1] doan[].vi",
-    "khung_giay": 8
+    "khung_giay": 21
    }
   },
   "/videos/tru-cot-nguyen-ly-en.mp4": {

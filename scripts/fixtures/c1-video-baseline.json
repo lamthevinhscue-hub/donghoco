@@ -548,15 +548,15 @@
   },
   {
    "file": "tourbillon-nguyen-ly-en.mp4",
-   "bytes": 11063852,
-   "sha256": "7f9b6364bb22ef93deb370fe4e16290eb16a597fc2394d1ff00f1d4f9b6c799f",
-   "ly_do": "khong dat cong chat luong hoac bytes (TXN-20261015-27)"
+   "bytes": 12172283,
+   "sha256": "49a75ad669d83e4fc3242cd07fd55faac7222eccc4cc79f99394c0e931d53ce5",
+   "ly_do": "thay bang ban dung 3D moi, chu du an dong y 02/01/2027 (PR 49)"
   },
   {
    "file": "tourbillon-nguyen-ly-vi.mp4",
-   "bytes": 10958808,
-   "sha256": "623f2d2a53db1525476f8b097b78d5791a11eff2b6860858bd1549a57a4a5a40",
-   "ly_do": "khong dat cong chat luong hoac bytes (TXN-20261015-27)"
+   "bytes": 12048599,
+   "sha256": "e0225d9cb937e8562670da3eb81d09a89573ae0bcfd143b696723b8554b22ac7",
+   "ly_do": "thay bang ban dung 3D moi, chu du an dong y 02/01/2027 (PR 49)"
   }
  ],
  "poster": [
@@ -722,13 +722,13 @@
   },
   {
    "file": "tourbillon-nguyen-ly-en.jpg",
-   "bytes": 30709,
-   "sha256": "7ce255c4f1414616fcf14757385c31e30d5e231d91ed4e503e81658bca2de0a7"
+   "bytes": 145706,
+   "sha256": "8b5adad7e423b5b8293612ca4cf92ea9b3053e7f4d1f6cd0ea4f3c8873212e3b"
   },
   {
    "file": "tourbillon-nguyen-ly-vi.jpg",
-   "bytes": 27169,
-   "sha256": "8f0ef315e156979b09f7c0935a2854c51aa1562594fa111dcc942c200cf9c48c"
+   "bytes": 143112,
+   "sha256": "55078b2345c6e7a0a96e0257319121c6d3a4c4446fd1e8defc269f5ce2a2acc4"
   },
   {
    "file": "tru-cot-nguyen-ly-en.jpg",

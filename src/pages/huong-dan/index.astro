@@ -1,5 +1,6 @@
 ---
 // Trang danh sách: HƯỚNG DẪN THỰC HÀNH
+import { anh3d } from '../../data/anhCoChe';
 import CollectionListLayout from '../../layouts/CollectionListLayout.astro';
 import { getEntriesByLang, isEntryOf } from '../../lib/content';
 import { getLangFromUrl, t } from '../../i18n/ui';
@@ -19,6 +20,7 @@ const entries = (await getEntriesByLang('huongDan', lang)).filter(isEntryOf('huo
     ? { href: '/hieu-dung', label: tr.hieudung_entry }
     : { href: '/en/myths/', label: tr.hieudung_entry }}
   entries={entries}
+  anh={anh3d('hien-thi-ngay', lang)}
   getBadge={(e) => ('difficulty' in e.data ? e.data.difficulty : undefined)}
 >
   <p slot="intro" class="mb-8">

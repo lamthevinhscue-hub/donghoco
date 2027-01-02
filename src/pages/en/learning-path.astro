@@ -3,11 +3,12 @@
 // Bản tiếng Anh của trang hub /lo-trinh-hoc-dong-ho. Giai đoạn launch này chỉ
 // dẫn tới các route tiếng Anh đang tồn tại — không link chết về bài tiếng Việt
 // chưa dịch, và không tạo trải nghiệm rỗng.
+import { anh3d } from '../../data/anhCoChe';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MoDauTrang from '../../components/MoDauTrang.astro';
 ---
 <BaseLayout title="Learning path" description="Three reading routes through mechanical watch knowledge — beginner, movement, and the stories that defined categories. Every step is a real, published page.">
-  <MoDauTrang>
+  <MoDauTrang anh={anh3d('len-day-tu-dong', 'en')}>
     <h1>Learning path</h1>
     <p>
       Three routes through what this site teaches. Each step is a page that exists right now —

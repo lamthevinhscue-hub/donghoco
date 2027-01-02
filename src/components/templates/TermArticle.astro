@@ -8,6 +8,7 @@
 // =============================================================================
 
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { anhThuatNgu } from '../../data/anhCoChe';
 import Tourbillon from '../../components/infographics/glossary/Tourbillon.astro';
 import MinuteRepeater from '../../components/infographics/glossary/MinuteRepeater.astro';
 import PerpetualCalendar from '../../components/infographics/glossary/PerpetualCalendar.astro';
@@ -112,6 +113,7 @@ const backHref = lang === 'vi' ? '/tu-dien' : '/en/glossary';
   date={data.date}
   updated={data.updated}
   backHref={backHref}
+  moDau={{ anh: anhThuatNgu(slug, lang) }}
   meta={meta}
   relatedArticles={related}
   sources={data.sources}

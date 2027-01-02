@@ -4,6 +4,7 @@
 // With no tagged articles yet, an honest empty state is shown.
 // Route thẻ bài EN: /en/guides/<slug>/ (không dùng getCollectionRoute — nó
 // trả cố định route VI /huong-dan).
+import { anh3d } from '../../../data/anhCoChe';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MoDauTrang from '../../../components/MoDauTrang.astro';
 import Card from '../../../components/Card.astro';
@@ -17,7 +18,7 @@ const entries = (await getEntriesByLang('huongDan', 'en'))
 ---
 
 <BaseLayout title={tr.hieudung_hub_title} description={tr.hieudung_hub_description}>
-  <MoDauTrang>
+  <MoDauTrang anh={anh3d('chong-nuoc', 'en')}>
     <h1>{tr.hieudung_hub_title}</h1>
     <p>{tr.hieudung_hub_description}</p>
   </MoDauTrang>

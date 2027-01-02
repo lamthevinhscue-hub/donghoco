@@ -2,6 +2,7 @@
 // Trang tổng hợp: loạt "Hiểu đúng" (gói U1)
 // Chỉ liệt kê bài trong collection huongDan có tag `hieu-dung`.
 // Chưa có bài nào gắn thẻ → hiển thị trạng thái trống trung thực.
+import { anh3d } from '../../data/anhCoChe';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MoDauTrang from '../../components/MoDauTrang.astro';
 import Card from '../../components/Card.astro';
@@ -17,7 +18,7 @@ const route = getCollectionRoute('huongDan');
 ---
 
 <BaseLayout title={tr.hieudung_hub_title} description={tr.hieudung_hub_description}>
-  <MoDauTrang>
+  <MoDauTrang anh={anh3d('chong-nuoc', lang)}>
     <h1>{tr.hieudung_hub_title}</h1>
     <p>{tr.hieudung_hub_description}</p>
   </MoDauTrang>

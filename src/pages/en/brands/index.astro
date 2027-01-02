@@ -1,5 +1,6 @@
 ---
 // EN index — Brands: /en/brands/
+import { anh3d } from '../../../data/anhCoChe';
 import EnCollectionIndex from '../../../components/templates/EnCollectionIndex.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../../lib/content';
 
@@ -17,5 +18,6 @@ const items = entries.map((e) => ({
   description="Brand profiles from Mechanical Watch Knowledge — history, watchmaking philosophy and the calibres that matter."
   intro="Editorial profiles of the manufacturers worth knowing — how they think, what they make, and the milestones that shaped them."
   items={items}
+  anh={anh3d('bo-may', 'en')}
   footerLink={{ href: '/en/learning-path/#brand-examples', label: 'Explore watch brands by topic' }}
 />

@@ -9,6 +9,7 @@
 // không dựng UI chữ cái trong lúc này.
 // =============================================================================
 
+import { anh3d } from '../../../data/anhCoChe';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../../lib/content';
 import { GLOSSARY_CATEGORY_ORDER, getCategoryLabel } from '../../../i18n/ui';
@@ -28,7 +29,7 @@ const groups = GLOSSARY_CATEGORY_ORDER.map((category) => ({
   title="Glossary"
   description="Watchmaking terms in plain English — movement, calibre, escapement, hairspring, rotor, power reserve."
 >
-  <MoDauTrang>
+  <MoDauTrang anh={anh3d('day-toc-banh-lac', 'en')}>
     <h1>Glossary</h1>
     <p>
       The vocabulary of mechanical watchmaking, each term explained in a few paragraphs with sources — no jargon walls.

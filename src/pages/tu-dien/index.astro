@@ -7,6 +7,7 @@
 // Lọc chạy ở trình duyệt (JavaScript nhẹ), không cần tải lại trang.
 // =============================================================================
 
+import { anh3d } from '../../data/anhCoChe';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Card from '../../components/Card.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../lib/content';
@@ -57,7 +58,7 @@ const termSetSchema = {
     : 'Mechanical watch terms — from design and movement to high-end complications.'}
   articleSchema={termSetSchema}
 >
-  <MoDauTrang>
+  <MoDauTrang anh={anh3d('day-toc-banh-lac', 'vi')}>
     <h1>
       {isVi ? 'Từ điển thuật ngữ' : 'Glossary'}
     </h1>

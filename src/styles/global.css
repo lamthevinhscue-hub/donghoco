@@ -251,6 +251,9 @@
     color: theme('colors.ink-soft');
     margin: 1.5rem 0;
   }
+  .dark .prose-content blockquote {
+    color: theme('colors.dark-text-soft');
+  }
   /*
     Bảng Markdown: vùng cuộn ngang DUY NHẤT là .table-scroll-wrap (bọc tại
     build bằng rehype). Bảng bên trong wrapper không tự cuộn nữa — tránh hai

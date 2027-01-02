@@ -32,3 +32,4 @@ Máy đo nhịp nghe tiếng bộ thoát và ước tính đồng hồ đang ch�
 **Ví dụ minh họa.** Máy hiện +5 s/ngày khi mặt số ngửa và −2 s/ngày khi đặt đứng. Điều có thể ghi là hai tư thế cho kết quả khác nhau. Muốn biết đồng hồ đi nhanh hay chậm trong sinh hoạt của mình, hãy đo lại sai số thực tế khi đeo qua nhiều ngày. Tra thông số của đúng calibre trước khi đánh giá biên độ hoặc độ lệch nhịp.
 
 Để đo sai số khi đeo, xem [cách so đồng hồ với mốc giờ chuẩn](/huong-dan/do-sai-so/).
+- [So sai số theo tư thế và trạng thái cót](/huong-dan/sai-so-theo-tu-the-va-muc-cot/)

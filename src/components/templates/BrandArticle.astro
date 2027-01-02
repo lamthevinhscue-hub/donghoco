@@ -14,6 +14,7 @@ import BrandLayout from '../../layouts/BrandLayout.astro';
 import RelatedEditorial from '../../components/RelatedEditorial.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../lib/content';
 import { render } from 'astro:content';
+import { anhThuongHieu } from '../../data/anhMau3d';
 import { getTierLabel } from '../../i18n/ui';
 import { collectionHref } from '../../i18n/contentRoutes';
 import type { Lang } from '../../i18n/ui';
@@ -117,6 +118,7 @@ const sameTierBrands =
     cover_image={data.cover_image}
     backHref="/en/brands"
     moDau={{
+      anh: anhThuongHieu(slug, lang),
       thongSo: [
         { label: 'Country', value: data.country ?? '' },
         { label: 'Founded', value: data.founded ? String(data.founded) : '' },

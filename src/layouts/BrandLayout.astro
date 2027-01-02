@@ -18,6 +18,7 @@ import WatchImage from '../components/WatchImage.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import MoDauTrang from '../components/MoDauTrang.astro';
 import ThongSoChinh from '../components/ThongSoChinh.astro';
+import { anhThuongHieu } from '../data/anhMau3d';
 import SourceList from '../components/SourceList.astro';
 import { getLangFromUrl, t, localizedPath, getTierLabel, CALIBRE_DISPLAY_SLUGS, SITE_AUTHOR, SITE_PUBLISHER } from '../i18n/ui';
 import type { CollectionEntry } from 'astro:content';
@@ -96,7 +97,7 @@ const hoSo = [
 <BaseLayout title={title} description={excerpt} cover_image={heroImage} breadcrumb={breadcrumbData} articleSchema={articleSchema}>
   <!-- data-pagefind-body: chỉ lập chỉ mục tìm kiếm trong vùng bài viết này -->
   <article data-pagefind-body>
-  <MoDauTrang>
+  <MoDauTrang anh={anhThuongHieu(slug, lang)}>
     <div data-pagefind-ignore><Breadcrumb items={breadcrumbData} /></div>
     {logo && (
       <img src={logo} alt={`${title} logo`} loading="eager" class="mb-4 h-14 w-14 rounded-md bg-white object-contain p-1.5" />

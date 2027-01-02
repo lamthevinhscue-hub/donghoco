@@ -1,0 +1,97 @@
+---
+// =============================================================================
+// MỞ ĐẦU TRANG — khối nền than chì tràn màn hình, dùng chung cho mọi trang trong
+// =============================================================================
+// Slot mặc định nhận <h1> và đoạn dẫn của từng trang; kiểu chữ đặt tại đây.
+// Có ảnh thì ảnh phủ kín khối; bên dưới luôn kèm nhãn nguồn gốc ảnh.
+//   kieu "nen":  ảnh bối cảnh, lớp phủ tối từ dưới lên
+//   kieu "phai": ảnh dựng 3D có chủ thể lệch phải, lớp phủ tối từ trái sang
+// =============================================================================
+export interface AnhMoDau {
+  src: string;
+  alt: string;
+  nhan: string;
+  kieu?: 'nen' | 'phai';
+}
+interface Props {
+  anh?: AnhMoDau;
+}
+const { anh } = Astro.props;
+---
+
+<header
+  class:list={['mo-dau dark relative flex items-end overflow-hidden bg-graphite', anh ? 'min-h-[25rem] lg:min-h-[34rem]' : 'pt-2 sm:pt-8']}
+>
+  {anh && (
+    <>
+      <img
+        src={anh.src}
+        alt={anh.alt}
+        width={anh.kieu === 'phai' ? 1600 : 1200}
+        height={anh.kieu === 'phai' ? 800 : 900}
+        fetchpriority="high"
+        class:list={['absolute inset-0 h-full w-full object-cover', { 'object-[72%_50%]': anh.kieu === 'phai' }]}
+      />
+      <div class:list={['absolute inset-0', anh.kieu === 'phai' ? 'phu-phai' : 'phu-nen']}></div>
+    </>
+  )}
+  <div class="relative mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
+    <slot />
+    {anh && <p class="nhan-anh" data-pagefind-ignore>{anh.nhan}</p>}
+  </div>
+</header>
+
+<style>
+  .mo-dau :global(h1) {
+    max-width: 62rem;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.75rem);
+    line-height: 1.1;
+    text-wrap: balance;
+    color: theme('colors.dark-text');
+  }
+  .mo-dau :global(h1 .ten-phu) {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: clamp(1.2rem, 1rem + 0.7vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .mo-dau :global(p) {
+    margin-top: 1rem;
+    max-width: 60ch;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: theme('colors.dark-text');
+  }
+  .mo-dau :global(p strong) {
+    color: inherit;
+  }
+  .mo-dau :global(p a) {
+    color: theme('colors.brass-light');
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .mo-dau :global(p.nhan-anh),
+  .mo-dau :global(p.phu) {
+    font-size: 0.875rem;
+    color: theme('colors.dark-text-soft');
+  }
+  .phu-nen {
+    background: linear-gradient(to top, rgb(12 20 26 / 0.95), rgb(12 20 26 / 0.72) 55%, rgb(12 20 26 / 0.3) 92%);
+  }
+  .phu-phai {
+    background: linear-gradient(to top, rgb(18 22 26 / 0.96), rgb(18 22 26 / 0.8) 55%, rgb(18 22 26 / 0.15) 95%);
+  }
+  @media (min-width: 1024px) {
+    .mo-dau :global(.phu-phai ~ div :is(h1, p)) {
+      max-width: 36rem;
+    }
+    .mo-dau :global(.phu-phai ~ div p) {
+      max-width: 29rem;
+    }
+    .phu-phai {
+      background: linear-gradient(to right, rgb(18 22 26 / 0.94), rgb(18 22 26 / 0.86) 38%, rgb(18 22 26 / 0) 64%);
+    }
+  }
+</style>

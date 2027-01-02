@@ -16,6 +16,7 @@ import type { Lang } from '../../i18n/ui';
 import { ANATOMY_UI } from '../../data/anatomy-parts';
 import WatchExplodedView from '../WatchExplodedView.astro';
 import WatchExplodedView3D from '../WatchExplodedView3D.astro';
+import MoDauTrang from '../MoDauTrang.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props as Props;
@@ -26,19 +27,18 @@ const vi = lang === 'vi';
 const blob = JSON.stringify({ lang, ...ui });
 ---
 
-<div class="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-  <!-- ====== HERO ====== -->
-  <header class="mb-10 text-center">
-    <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">
-      {vi ? 'Giải phẫu một chiếc đồng hồ cơ' : 'The anatomy of a mechanical watch'}
-    </h1>
-    <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-soft dark:text-dark-text-soft sm:text-lg">
-      {vi
-        ? <>Bấm <strong class="text-navy dark:text-dark-text">"Tách lớp"</strong> để phân rã đồng hồ thành <strong class="text-navy dark:text-dark-text">12 bộ phận được chọn</strong> từ kính đến đáy vỏ. Chạm hoặc bấm từng bộ phận để hiểu vai trò và đọc bài chi tiết.</>
-        : <>Press <strong class="text-navy dark:text-dark-text">"Explode"</strong> to spread the watch into its <strong class="text-navy dark:text-dark-text">12 selected parts</strong>, from the crystal to the caseback. Tap any part to see its role and read the full article.</>}
-    </p>
-  </header>
+<MoDauTrang>
+  <h1>
+    {vi ? 'Giải phẫu một chiếc đồng hồ cơ' : 'The anatomy of a mechanical watch'}
+  </h1>
+  <p>
+    {vi
+      ? <>Bấm <strong>"Tách lớp"</strong> để phân rã đồng hồ thành <strong>12 bộ phận được chọn</strong> từ kính đến đáy vỏ. Chạm hoặc bấm từng bộ phận để hiểu vai trò và đọc bài chi tiết.</>
+      : <>Press <strong>"Explode"</strong> to spread the watch into its <strong>12 selected parts</strong>, from the crystal to the caseback. Tap any part to see its role and read the full article.</>}
+  </p>
+</MoDauTrang>
 
+<div class="khung-trang py-8 sm:py-12">
   <!-- ====== BỘ CHỌN CHẾ ĐỘ: SƠ ĐỒ 2D (mặc định) / MÔ HÌNH 3D (tùy chọn) ====== -->
   <div
     id="anatomy-tabs"
@@ -117,7 +117,7 @@ const blob = JSON.stringify({ lang, ...ui });
          bộ truyền / bộ thoát + bộ điều tiết / hiển thị (thay đường năng lượng đã bỏ) -->
     <div class="grid gap-6 md:grid-cols-3">
       <div class="rounded-lg border-l-4 border-brass bg-white dark:bg-dark-surface p-5">
-        <h3 class="mb-2 font-serif text-lg text-navy dark:text-dark-text">{vi ? '⚡ Dòng năng lượng' : '⚡ Power flow'}</h3>
+        <h3 class="mb-2 font-serif text-lg text-navy dark:text-dark-text">{vi ? 'Dòng năng lượng' : 'Power flow'}</h3>
         <p class="text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">
           {vi
             ? <>Rotor → thùng cót → bộ bánh răng → bộ thoát — đường đi của năng lượng cơ học trong bộ máy.</>
@@ -125,7 +125,7 @@ const blob = JSON.stringify({ lang, ...ui });
         </p>
       </div>
       <div class="rounded-lg border-l-4 border-[#3182CE] bg-white dark:bg-dark-surface p-5">
-        <h3 class="mb-2 font-serif text-lg text-navy dark:text-dark-text">{vi ? '⏱ Dòng thời gian' : '⏱ How time flows'}</h3>
+        <h3 class="mb-2 font-serif text-lg text-navy dark:text-dark-text">{vi ? 'Dòng thời gian' : 'How time flows'}</h3>
         <p class="text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">
           {vi
             ? <>Bộ thoát chặn và nhả chuyển động của bộ bánh răng theo từng nhịp, cấp năng lượng cho bánh lắc; bộ điều tiết chia thời gian thành các phần bằng nhau, và các kim hiển thị kết quả.</>
@@ -133,7 +133,7 @@ const blob = JSON.stringify({ lang, ...ui });
         </p>
       </div>
       <div class="rounded-lg border-l-4 border-[#9B2C2C] bg-white dark:bg-dark-surface p-5">
-        <h3 class="mb-2 font-serif text-lg text-navy dark:text-dark-text">{vi ? '💡 Dòng thông tin' : '💡 The information flow'}</h3>
+        <h3 class="mb-2 font-serif text-lg text-navy dark:text-dark-text">{vi ? 'Dòng thông tin' : 'The information flow'}</h3>
         <p class="text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">
           {vi
             ? <>Mặt số + kim là "giao diện người dùng" — biến chuyển động vô hình của bộ máy thành <strong>thông tin đọc được</strong>. Sub-dials mở rộng thêm chức năng (chronograph, lịch).</>
@@ -205,7 +205,7 @@ const blob = JSON.stringify({ lang, ...ui });
           {vi ? '♥ Bộ thoát' : '♥ The escapement'}
         </a>
         <a href={vi ? '/co-che/tru-cot' : '/en/mechanisms/power-reserve/'} class="rounded-full border border-cream/40 px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-cream hover:text-navy dark:text-dark-text">
-          {vi ? '⚡ Thùng cót' : '⚡ The mainspring barrel'}
+          {vi ? 'Thùng cót' : 'The mainspring barrel'}
         </a>
         <a href={vi ? '/co-che' : '/en/mechanisms/'} class="rounded-full border border-cream/40 px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-cream hover:text-navy dark:text-dark-text">
           {vi ? 'Tất cả cơ chế →' : 'All mechanisms →'}

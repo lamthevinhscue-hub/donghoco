@@ -8,7 +8,7 @@
 // =============================================================================
 
 import BaseLayout from './BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import MoDauTrang, { type AnhMoDau } from '../components/MoDauTrang.astro';
 import Card from '../components/Card.astro';
 import { getCollectionRoute, getSlug, type ContentCollectionName } from '../lib/content';
 import { getLangFromUrl, t } from '../i18n/ui';
@@ -39,6 +39,8 @@ interface Props {
   /** Trích slug mẫu iconic để hiện nút 'So sánh' trên thẻ (chỉ dùng cho /mau-iconic) */
   getCompareSlug?: (entry: CollectionEntry<ContentCollectionName>) => string | undefined;
   filters?: FilterGroup[];
+  /** Ảnh nền khối mở đầu */
+  anh?: AnhMoDau;
 }
 
 /** Dựng thuộc tính data-f-* cho từng thẻ từ bộ lọc (tránh TS annotation trong template) */
@@ -55,13 +57,16 @@ const buildFilterAttrs = (
 
 const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
 const tr = t(lang);
-const { collection, title, description, descriptionLink, entries, getMeta, getBadge, getFeatureYear, getCompareSlug, filters = [] } = Astro.props;
+const { collection, title, description, descriptionLink, entries, getMeta, getBadge, getFeatureYear, getCompareSlug, filters = [], anh } = Astro.props;
 const route = getCollectionRoute(collection);
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="mx-auto max-w-6xl px-4 py-16">
-    <SectionHeading title={title} level={1} subtitle={description} subtitleLink={descriptionLink} />
+  <MoDauTrang anh={anh}>
+    <h1>{title}</h1>
+    <p>{description}{descriptionLink && <>{' '}<a href={descriptionLink.href}>{descriptionLink.label}</a></>}</p>
+  </MoDauTrang>
+  <section class="khung-trang py-10 sm:py-14">
     <slot name="intro" />
 
     {entries.length === 0 ? (
@@ -77,10 +82,10 @@ const route = getCollectionRoute(collection);
           <div id="filter-bar" class="mb-10 space-y-4" data-count-all={tr.filter_count_all} data-count-filtered={tr.filter_count_filtered}>
             {filters.map((group) => (
               <div class="flex flex-wrap items-center gap-2" data-filter-group={group.key}>
-                <span class="mr-2 text-xs font-medium uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">{group.label}:</span>
+                <span class="mr-2 w-full text-sm font-medium text-secondary sm:w-20">{group.label}</span>
                 <button
                   type="button"
-                  class="filter-btn rounded-lg border-2 border-navy bg-navy px-3 py-2 text-xs font-medium text-cream transition-all"
+                  class="filter-btn rounded-lg border border-navy bg-navy min-h-11 px-4 text-sm font-medium text-cream transition-all"
                   data-filter-key={group.key}
                   data-filter-value="all"
                   aria-pressed="true"
@@ -90,7 +95,7 @@ const route = getCollectionRoute(collection);
                 {group.options.map((opt) => (
                   <button
                     type="button"
-                    class="filter-btn rounded-lg border-2 border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface px-3 py-2 text-xs font-medium text-ink-soft dark:text-dark-text-soft transition-all hover:border-brass"
+                    class="filter-btn rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface min-h-11 px-4 text-sm font-medium text-ink-soft dark:text-dark-text-soft transition-all hover:border-brass"
                     data-filter-key={group.key}
                     data-filter-value={opt.value}
                     aria-pressed="false"
@@ -110,7 +115,7 @@ const route = getCollectionRoute(collection);
 
         {/* ====== Danh sách thẻ ====== */}
         <h2 class="sr-only">{lang === 'vi' ? 'Danh sách bài viết' : 'Article list'}</h2>
-        <div id="card-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div id="card-grid" class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {entries.map((entry) => {
             const filterAttrs = buildFilterAttrs(filters, entry);
             return (

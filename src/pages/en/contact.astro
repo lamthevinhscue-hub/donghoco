@@ -4,6 +4,7 @@
 // Nhãn, lỗi, trạng thái gửi đều là tiếng Anh — truyền qua data-attrs cho script.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/ui';
+import MoDauTrang from '../../components/MoDauTrang.astro';
 
 const tr = t('en');
 
@@ -13,13 +14,13 @@ const formAction = `https://formspree.io/f/${formspreeId}`;
 ---
 
 <BaseLayout title="Contact" description="Questions, corrections or topic ideas for Mechanical Watch Knowledge — send them over.">
-  <section class="mx-auto max-w-2xl px-4 py-16">
-    <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
-    <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">Contact</h1>
-    <p class="mt-4 text-ink-soft dark:text-dark-text-soft">
+  <MoDauTrang>
+    <h1>Contact</h1>
+    <p>
       Got a question, feedback, or a topic idea? Send it over — I read everything.
     </p>
-
+  </MoDauTrang>
+  <section class="khung-trang hep py-10 sm:py-14">
     {hasEndpoint ? (
       <form
         class="mt-10 space-y-5"

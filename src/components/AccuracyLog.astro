@@ -24,6 +24,7 @@
 // =============================================================================
 
 import { t } from '../i18n/ui';
+import MoDauTrang from './MoDauTrang.astro';
 
 interface Props {
   lang: 'vi' | 'en';
@@ -36,11 +37,11 @@ const guideHref = lang === 'vi' ? '/huong-dan/do-sai-so' : '/en/guides/accuracy-
 const trJson = JSON.stringify(Object.fromEntries(Object.entries(tr).filter(([k]) => k.startsWith('acc_'))));
 ---
 
-<section class="acc mx-auto max-w-4xl px-4 py-16" data-accuracy-log data-lang={lang} data-tr={trJson}>
-  <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
-  <h1 class="font-serif text-4xl text-navy dark:text-dark-text sm:text-5xl">{tr.acc_h1}</h1>
-  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft dark:text-dark-text-soft">{tr.acc_intro}</p>
-
+<MoDauTrang>
+  <h1>{tr.acc_h1}</h1>
+  <p>{tr.acc_intro}</p>
+</MoDauTrang>
+<section class="acc khung-trang hep py-10 sm:py-14" data-accuracy-log data-lang={lang} data-tr={trJson}>
   <div class="mt-6 rounded-xl border border-line bg-surface-raised p-5 dark:border-dark-border dark:bg-dark-surface">
     <h2 class="font-serif text-xl text-navy dark:text-dark-text">{tr.acc_notice_local_title}</h2>
     <p class="mt-2 text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">{tr.acc_notice_local}</p>

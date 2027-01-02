@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
+import MoDauTrang from '../../components/MoDauTrang.astro';
 
 const title = 'Tra cứu theo tình huống';
 const description = 'Chọn tình huống để mở đúng phần hướng dẫn cho chiếc đồng hồ cơ của bạn.';
@@ -35,8 +35,11 @@ const items = [
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="mx-auto max-w-3xl px-4 py-16">
-    <SectionHeading title={title} level={1} subtitle={description} />
+  <MoDauTrang>
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </MoDauTrang>
+  <section class="khung-trang hep py-10 sm:py-14">
     <ul class="space-y-4">
       {items.map((item) => (
         <li class="card-bordered px-5 py-4">

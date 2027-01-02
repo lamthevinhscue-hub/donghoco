@@ -35,6 +35,7 @@
 import { getEntriesByLang, getSlug, isEntryOf } from '../../lib/content';
 import { ARTICLE_PAIRS } from '../../i18n/contentRoutes';
 import { getIconicCategoryLabel, type Lang } from '../../i18n/ui';
+import MoDauTrang from '../MoDauTrang.astro';
 
 interface Props {
   lang: Lang;
@@ -214,12 +215,13 @@ const linkBai = capBai.map((c) => (lang === 'vi' ? `/mau-iconic/${c.vi}/` : `/en
 const khoSlug = { vi: [...khoXuatBan.vi], en: [...khoXuatBan.en] };
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-12" data-compare-root>
-  <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
-  <h1 class="font-serif text-3xl text-navy dark:text-dark-text sm:text-4xl">{chuoiUi.h1}</h1>
-  <p class="mt-3 max-w-2xl text-ink-soft dark:text-dark-text-soft">
+<MoDauTrang>
+  <h1>{chuoiUi.h1}</h1>
+  <p>
     {chuoiUi.moTa} {chuoiUi.gioiHan}
   </p>
+</MoDauTrang>
+<section class="khung-trang py-10 sm:py-14" data-compare-root>
   {chuoiUi.phamViEn && (
     <p class="mt-2 max-w-2xl text-sm text-ink-soft/90 dark:text-dark-text-soft/70">{chuoiUi.phamViEn}</p>
   )}

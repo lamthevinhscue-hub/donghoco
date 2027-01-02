@@ -16,6 +16,8 @@ import BaseLayout from './BaseLayout.astro';
 import MiniTimeline from '../components/MiniTimeline.astro';
 import WatchImage from '../components/WatchImage.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import MoDauTrang from '../components/MoDauTrang.astro';
+import ThongSoChinh from '../components/ThongSoChinh.astro';
 import SourceList from '../components/SourceList.astro';
 import { getLangFromUrl, t, localizedPath, getTierLabel, CALIBRE_DISPLAY_SLUGS, SITE_AUTHOR, SITE_PUBLISHER } from '../i18n/ui';
 import type { CollectionEntry } from 'astro:content';
@@ -32,7 +34,6 @@ interface IconicModel {
 interface Props {
   title: string;
   excerpt?: string;
-  meta?: string;
   cover_image?: string;
   slug?: string; // slug thương hiệu — dùng để kiểm tra allowlist hiển thị calibre
   data: CollectionEntry<'thuongHieu'>['data']; // Toàn bộ frontmatter thương hiệu
@@ -42,7 +43,7 @@ interface Props {
 
 const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
 const tr = t(lang);
-const { title, excerpt, meta, data, slug = '', iconicModels = [], sameTierBrands = [] } = Astro.props;
+const { title, excerpt, data, slug = '', iconicModels = [], sameTierBrands = [] } = Astro.props;
 // Hero ảnh + logo: ưu tiên prop cover_image, fallback data.cover_image / data.logo
 const heroImage = Astro.props.cover_image ?? data.cover_image;
 const logo = data.logo;
@@ -82,97 +83,58 @@ const breadcrumbData = [
   { name: tr.nav_brands, path: '/thuong-hieu' },
   { name: title, path: Astro.url.pathname },
 ];
+
+// Khối 1: hồ sơ nhanh, chỉ gồm trường có dữ liệu
+const hoSo = [
+  { label: 'Quốc gia', value: data.country ?? '' },
+  { label: 'Thành lập', value: data.founded ? String(data.founded) : '' },
+  { label: 'Tập đoàn mẹ', value: data.parent_company ?? '' },
+  { label: 'Phân khúc', value: tierLabel },
+].filter((m) => m.value !== '');
 ---
 
 <BaseLayout title={title} description={excerpt} cover_image={heroImage} breadcrumb={breadcrumbData} articleSchema={articleSchema}>
   <!-- data-pagefind-body: chỉ lập chỉ mục tìm kiếm trong vùng bài viết này -->
-  <article class="mx-auto max-w-4xl px-4 py-8 sm:py-12" data-pagefind-body>
-    <Breadcrumb items={breadcrumbData} />
+  <article data-pagefind-body>
+  <MoDauTrang>
+    <div data-pagefind-ignore><Breadcrumb items={breadcrumbData} /></div>
+    {logo && (
+      <img src={logo} alt={`${title} logo`} loading="eager" class="mb-4 h-14 w-14 rounded-md bg-white object-contain p-1.5" />
+    )}
+    <h1>{title}</h1>
+    {excerpt && <p>{excerpt}</p>}
+    {isArticlePilot && datePublished && (
+      <p class="phu">Đăng ngày <time datetime={datePublished}>{displayDate(datePublished)}</time></p>
+    )}
+  </MoDauTrang>
 
-    <!-- Quay lại -->
-    <a href={localizedPath('/thuong-hieu', lang)} data-pagefind-ignore class="mb-6 inline-block text-sm text-ink-soft dark:text-dark-text-soft transition-colors hover:text-brass dark:hover:text-dark-brass">
-      {tr.back_to_list}
-    </a>
+  <!-- ====== KHỐI 1: HỒ SƠ NHANH ====== -->
+  <div data-block="quick-profile"><ThongSoChinh thongSo={hoSo} /></div>
 
-    <!-- ====== HEADER ====== -->
-    <header class="mb-10">
-      <!-- Ảnh hero (nếu có cover_image) -->
-      {heroImage && (
-        <figure class="mb-6">
-          <WatchImage src={heroImage} alt={title + ' — ảnh đại diện thương hiệu'} ratio="16/9" eager />
-        </figure>
-      )}
+  <div class="khung-trang py-10 sm:py-14">
+    {heroImage && (
+      <figure class="mb-10 max-w-4xl">
+        <WatchImage src={heroImage} alt={title + ' — ảnh đại diện thương hiệu'} ratio="16/9" eager />
+      </figure>
+    )}
 
-      <div class="flex items-center gap-4">
-        {logo && (
-          <img src={logo} alt={`${title} logo`} loading="eager" class="h-14 w-14 shrink-0 rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface object-contain p-1.5" />
-        )}
-        <div class="min-w-0">
-          <h1 class="font-serif text-4xl leading-tight text-navy dark:text-dark-text sm:text-5xl">{title}</h1>
-          {meta && (
-            <p class="mt-2 text-sm uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">{meta}</p>
-          )}
-        </div>
-      </div>
-      {excerpt && <p class="mt-4 text-lg leading-relaxed text-ink-soft dark:text-dark-text-soft">{excerpt}</p>}
-      {isArticlePilot && datePublished && (
-        <p class="mt-3 text-sm text-ink-soft dark:text-dark-text-soft">
-          Đăng ngày <time datetime={datePublished}>{displayDate(datePublished)}</time>
-        </p>
-      )}
-    </header>
-
-    <!-- ====== KHỐI 1: HỒ SƠ NHANH (Quick Profile) ====== -->
-    <section class="mb-12" data-block="quick-profile">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Quốc gia -->
-        <div class="rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface p-4">
-          <p class="text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">Quốc gia</p>
-          <p class="mt-1 font-serif text-lg text-navy dark:text-dark-text">{data.country}</p>
-        </div>
-        <!-- Năm thành lập -->
-        {data.founded && (
-          <div class="rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface p-4">
-            <p class="text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">Thành lập</p>
-            <p class="mt-1 font-serif text-lg text-navy dark:text-dark-text">{data.founded} <span class="text-sm text-ink-soft dark:text-dark-text-soft">({new Date().getFullYear() - data.founded} năm)</span></p>
-          </div>
-        )}
-        <!-- Tập đoàn mẹ -->
-        {data.parent_company && (
-          <div class="rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface p-4">
-            <p class="text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">Tập đoàn mẹ</p>
-            <p class="mt-1 font-serif text-lg text-navy dark:text-dark-text">{data.parent_company}</p>
-          </div>
-        )}
-        <!-- Phân khúc -->
-        <div class="rounded-lg border-l-4 border-brass bg-brass/5 p-4">
-          <p class="text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">Phân khúc</p>
-          <p class="mt-1 font-serif text-base font-medium text-navy dark:text-dark-text">{tierLabel}</p>
-        </div>
-        <!-- Calibre tiêu biểu — chỉ hiện khi slug thuộc allowlist (đã kiểm chứng) -->
-        {data.signature_calibres && data.signature_calibres.length > 0 && CALIBRE_DISPLAY_SLUGS.has(slug) && (
-          <div class="rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface p-4 sm:col-span-2">
-            <p class="text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">Bộ máy in-house tiêu biểu</p>
-            <div class="mt-2 flex flex-wrap gap-2">
-              {data.signature_calibres.map((c: string) => (
-                <span class="rounded bg-navy/10 px-3 py-1 font-mono text-xs font-medium text-navy dark:text-dark-text">Calibre {c}</span>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
+    <!-- Calibre tiêu biểu — chỉ hiện khi slug thuộc allowlist (đã kiểm chứng) -->
+    {data.signature_calibres && data.signature_calibres.length > 0 && CALIBRE_DISPLAY_SLUGS.has(slug) && (
+      <p class="mb-8 max-w-3xl text-base text-secondary">
+        Bộ máy in-house tiêu biểu: <strong class="font-semibold text-primary">{data.signature_calibres.map((c: string) => `Calibre ${c}`).join(', ')}</strong>
+      </p>
+    )}
 
     <!-- ====== SLOT: Nội dung Markdown gốc (giữ phần giới thiệu tổng quan) ====== -->
-    <section class="mb-12 prose-content text-ink">
+    <section class="mb-16 prose-content text-ink">
       <slot />
     </section>
 
     <!-- ====== KHỐI 2: DÒNG CHẢY LỊCH SỬ (Mini Timeline) ====== -->
     {data.lineHistory && data.lineHistory.length > 0 && (
-      <section class="mb-12" data-block="line-history">
-        <h2 class="mb-6 flex items-center gap-3 font-serif text-2xl text-navy dark:text-dark-text">
-          <span class="text-brass">⑵</span> Dòng chảy lịch sử
+      <section class="mb-16" data-block="line-history">
+        <h2 class="mb-6 text-2xl font-semibold sm:text-3xl">
+          Dòng chảy lịch sử
         </h2>
         <p class="mb-6 text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">
           Từ ngày thành lập đến hôm nay — các cột mốc định hình nên <strong>{title}</strong> của chúng ta ngày nay.
@@ -183,21 +145,21 @@ const breadcrumbData = [
 
     <!-- ====== KHỐI 3: CÁC DÒNG ĐỒNG HỒ (Collections) ====== -->
     {data.collections && data.collections.length > 0 && (
-      <section class="mb-12" data-block="collections">
-        <h2 class="mb-6 flex items-center gap-3 font-serif text-2xl text-navy dark:text-dark-text">
-          <span class="text-brass">⑶</span> Các dòng đồng hồ
+      <section class="mb-16" data-block="collections">
+        <h2 class="mb-6 text-2xl font-semibold sm:text-3xl">
+          Các dòng đồng hồ
         </h2>
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {data.collections.map((col: any) => (
-            <div class="rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface p-5 transition-shadow hover:shadow-md">
+            <div class="border-t-2 border-line pt-4">
               <div class="mb-2 flex items-baseline justify-between gap-2">
-                <h3 class="font-serif text-lg text-navy dark:text-dark-text">{col.name}</h3>
-                {col.year && <span class="shrink-0 text-xs font-medium text-brass">{col.year}</span>}
+                <h3 class="text-xl font-semibold">{col.name}</h3>
+                {col.year && <span class="shrink-0 text-base text-secondary">{col.year}</span>}
               </div>
-              <p class="text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">{col.identity}</p>
-              <p class="mt-2 text-xs italic text-ink-soft/90 dark:text-dark-text-soft/70">📍 {col.positioning}</p>
+              <p class="text-base leading-relaxed">{col.identity}</p>
+              <p class="mt-2 text-sm text-secondary">{col.positioning}</p>
               {col.iconic_ref && (
-                <p class="mt-2 text-xs font-medium text-navy dark:text-dark-text">★ Mẫu tiêu biểu: {col.iconic_ref}</p>
+                <p class="mt-2 text-sm font-medium text-navy dark:text-dark-text">Mẫu tiêu biểu: {col.iconic_ref}</p>
               )}
             </div>
           ))}
@@ -207,9 +169,9 @@ const breadcrumbData = [
 
     <!-- ====== KHỐI 4: ĐỐI CHIẾU CÙNG PHÂN KHÚC (Segment Comparison) ====== -->
     {data.segmentComparison && data.segmentComparison.length > 0 && (
-      <section class="mb-12" data-block="segment-comparison">
-        <h2 class="mb-2 flex items-center gap-3 font-serif text-2xl text-navy dark:text-dark-text">
-          <span class="text-brass">⑷</span> Đối chiếu cùng phân khúc
+      <section class="mb-16" data-block="segment-comparison">
+        <h2 class="mb-2 text-2xl font-semibold sm:text-3xl">
+          Đối chiếu cùng phân khúc
         </h2>
         <p class="mb-6 text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">
           So sánh khách quan với các thương hiệu cùng hạng — để bạn chọn đúng cho nhu cầu của mình.
@@ -255,11 +217,11 @@ const breadcrumbData = [
 
         <!-- Nhận định nhà sưu tầm -->
         {data.collectorNote && (
-          <div class="mt-6 rounded-lg border-l-4 border-brass bg-brass/5 p-5">
-            <h3 class="mb-2 flex items-center gap-2 text-sm font-bold text-navy dark:text-dark-text">
-              🎩 Góc nhìn nhà sưu tầm — chọn khi nào?
+          <div class="mt-6 rounded-lg bg-surface-tech p-6 max-w-3xl">
+            <h3 class="mb-2 flex items-center gap-2 text-lg font-semibold text-navy dark:text-dark-text">
+              Góc nhìn nhà sưu tầm — chọn khi nào?
             </h3>
-            <p class="text-sm leading-relaxed text-ink-soft dark:text-dark-text-soft">{data.collectorNote}</p>
+            <p class="text-base leading-relaxed">{data.collectorNote}</p>
           </div>
         )}
       </section>
@@ -267,33 +229,33 @@ const breadcrumbData = [
 
     <!-- ====== KHỐI 5: MẪU ICONIC LIÊN QUAN ====== -->
     {iconicModels.length > 0 && (
-      <section class="mb-12" data-block="iconic-models" data-pagefind-ignore>
-        <h2 class="mb-6 flex items-center gap-3 font-serif text-2xl text-navy dark:text-dark-text">
-          <span class="text-brass">⑸</span> Mẫu iconic của {title}
+      <section class="mb-16" data-block="iconic-models" data-pagefind-ignore>
+        <h2 class="mb-6 text-2xl font-semibold sm:text-3xl">
+          Mẫu iconic của {title}
         </h2>
         <div class="grid gap-5 sm:grid-cols-2">
           {iconicModels.map((model) => (
             <a
               href={`/mau-iconic/${model.slug}`}
-              class="group flex gap-4 rounded-lg border border-cream-dark dark:border-dark-border bg-white dark:bg-dark-surface p-4 transition-all hover:border-brass hover:shadow-md"
+              class="group flex gap-4 border-t-2 border-line pt-4 transition-colors hover:border-steel"
             >
-              <!-- Ảnh / placeholder -->
-              <div class="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-cream-dark/30">
+              <!-- Ảnh / hình thay thế -->
+              <div class="h-20 w-20 shrink-0 overflow-hidden bg-cream-dark/30">
                 {model.cover_image
                   ? <img src={model.cover_image} alt={model.title} class="h-full w-full object-cover" loading="lazy" />
                   : <WatchImage alt={model.title + ' — ảnh đại diện'} class="h-full w-full" />}
               </div>
               <!-- Nội dung -->
               <div class="min-w-0 flex-1">
-                <h3 class="font-serif text-base leading-tight text-navy dark:text-dark-text group-hover:text-brass dark:hover:text-dark-brass">
+                <h3 class="text-lg font-semibold text-navy dark:text-dark-text group-hover:text-brass dark:hover:text-dark-brass">
                   {model.title}
                 </h3>
                 {model.category && (
-                  <span class="mt-1 inline-block rounded-full bg-navy/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-navy dark:text-dark-text">
+                  <span class="mt-1 inline-block rounded-full bg-navy/10 px-2 py-0.5 text-xs font-medium text-navy dark:text-dark-text">
                     {model.category}
                   </span>
                 )}
-                <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-soft dark:text-dark-text-soft">{model.excerpt}</p>
+                <p class="mt-2 text-base leading-relaxed text-ink-soft dark:text-dark-text-soft">{model.excerpt}</p>
               </div>
             </a>
           ))}
@@ -302,8 +264,8 @@ const breadcrumbData = [
     )}
 
     {iconicModels.length === 0 && sameTierBrands.length > 0 && (
-      <section class="mb-12" data-block="same-tier-brands" data-pagefind-ignore>
-        <h2 class="mb-2 font-serif text-2xl text-navy dark:text-dark-text">
+      <section class="mb-16" data-block="same-tier-brands" data-pagefind-ignore>
+        <h2 class="mb-2 text-2xl font-semibold sm:text-3xl">
           Các hãng cùng phân hạng
         </h2>
         <p class="mb-6 text-sm text-ink-soft dark:text-dark-text-soft">
@@ -313,18 +275,18 @@ const breadcrumbData = [
           {sameTierBrands.map((brand) => (
             <a
               href={`/thuong-hieu/${brand.slug}`}
-              class="group flex h-full flex-col rounded-lg border border-cream-dark bg-white p-5 transition-all hover:border-brass hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:border-dark-brass"
+              class="the-bai group"
             >
-              <h3 class="mb-2 flex items-center gap-2 font-serif text-base text-navy transition-colors group-hover:text-brass dark:text-dark-text dark:group-hover:text-dark-brass">
+              <h3 class="mb-2 flex items-center gap-2 text-lg font-semibold text-navy transition-colors group-hover:text-brass dark:text-dark-text dark:group-hover:text-dark-brass">
                 {brand.logo && (
                   <img src={brand.logo} alt={`${brand.title} logo`} loading="lazy" class="h-5 w-5 shrink-0 object-contain" />
                 )}
                 {brand.title}
               </h3>
-              <p class="mb-2 text-xs uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">
+              <p class="mb-2 text-sm text-ink-soft/90 dark:text-dark-text-soft/70">
                 {brand.country}{brand.founded ? ` • ${brand.founded}` : ''}
               </p>
-              <p class="flex-1 text-xs leading-relaxed text-ink-soft dark:text-dark-text-soft">{brand.excerpt}</p>
+              <p class="text-base leading-relaxed text-ink-soft dark:text-dark-text-soft">{brand.excerpt}</p>
             </a>
           ))}
         </div>
@@ -332,12 +294,13 @@ const breadcrumbData = [
     )}
 
     {iconicModels.length === 0 && sameTierBrands.length === 0 && (
-      <section class="mb-12 rounded-lg border border-dashed border-cream-dark dark:border-dark-border bg-cream-dark/10 p-6 text-center text-sm text-ink-soft/90 dark:text-dark-text-soft/70" data-pagefind-ignore>
-        📝 Chưa có mẫu iconic nào của {title} trên website. Sẽ được bổ sung sau.
+      <section class="mb-16 rounded-lg border border-dashed border-cream-dark dark:border-dark-border bg-cream-dark/10 p-6 text-center text-sm text-ink-soft/90 dark:text-dark-text-soft/70" data-pagefind-ignore>
+        Chưa có mẫu iconic nào của {title} trên website. Sẽ được bổ sung sau.
       </section>
     )}
 
     <!-- ====== KHỐI NGUỒN THAM KHẢO — cuối trang thương hiệu ====== -->
     <SourceList sources={data.sources} />
+  </div>
   </article>
 </BaseLayout>

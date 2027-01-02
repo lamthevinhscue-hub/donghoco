@@ -3,6 +3,7 @@
 import CollectionListLayout from '../../layouts/CollectionListLayout.astro';
 import { getEntriesByLang, getSlug, isEntryOf } from '../../lib/content';
 import { getLangFromUrl } from '../../i18n/ui';
+import { anh3d } from '../../data/anhCoChe';
 
 const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
 const entries = (await getEntriesByLang('mauIconic', lang)).filter(isEntryOf('mauIconic'));
@@ -49,6 +50,7 @@ const sortedEntries = [...entries].sort((a, b) => collator.compare(a.data.title,
   getMeta={(e) => ('brand' in e.data ? e.data.brand : undefined)}
   getFeatureYear={(e) => ('year' in e.data && e.data.year ? String(e.data.year) : undefined)}
   getCompareSlug={(e) => getSlug(e)}
+  anh={anh3d('chronograph', lang)}
   filters={[
     {
       key: 'theloai',

@@ -29,6 +29,7 @@ import { HISTORY_CHAPTERS } from '../../data/historyChapters';
 import { englishPathFor } from '../../i18n/contentRoutes';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import MoDauTrang from '../MoDauTrang.astro';
 
 interface Props {
   lang: 'vi' | 'en';
@@ -82,9 +83,9 @@ const S = isVi ? {
   navDecades: 'Thập niên',
   mobileNavOpen: 'Mở điều hướng dòng thời gian',
   layers: [
-    { id: 'mechanism', label: '⚙️ Máy móc & cơ chế', short: 'Máy móc', color: '#2E86AB' },
-    { id: 'brand', label: '🏛 Thương hiệu & mẫu', short: 'Thương hiệu', color: '#B8893C' },
-    { id: 'culture', label: '🌍 Bối cảnh & văn hóa', short: 'Văn hóa', color: '#9B2C2C' },
+    { id: 'mechanism', label: 'Máy móc & cơ chế', short: 'Máy móc', color: '#2E86AB' },
+    { id: 'brand', label: 'Thương hiệu & mẫu', short: 'Thương hiệu', color: '#B8893C' },
+    { id: 'culture', label: 'Bối cảnh & văn hóa', short: 'Văn hóa', color: '#9B2C2C' },
   ],
   claimLabels: {
     'first-known': 'Đầu tiên được ghi nhận',
@@ -101,7 +102,7 @@ const S = isVi ? {
   noArticle: 'Chưa có bài đọc thêm cho mốc này',
   viOnly: 'Bài tiếng Việt — chưa có bản tiếng Anh',
   altSuffix: ' — minh họa cho mốc này',
-  note: '<strong class="text-brass">💡 Ghi chú của nhà sưu tầm:</strong>\n      500 năm này không phải đường thẳng — mà là chuỗi <em>phát minh → khủng hoảng → phục hưng</em>.\n      Khi đọc, hãy để ý cách các mốc <strong>văn hóa</strong> (chiến tranh, khủng hoảng quartz)\n      định hình lại toàn bộ <strong>máy móc</strong> và <strong>thương hiệu</strong>.',
+  note: '<strong class="text-brass">Ghi chú của nhà sưu tầm:</strong>\n      500 năm này không phải đường thẳng — mà là chuỗi <em>phát minh → khủng hoảng → phục hưng</em>.\n      Khi đọc, hãy để ý cách các mốc <strong>văn hóa</strong> (chiến tranh, khủng hoảng quartz)\n      định hình lại toàn bộ <strong>máy móc</strong> và <strong>thương hiệu</strong>.',
 } : {
   pageTitle: 'Five centuries of mechanical watchmaking',
   pageLead: `The flow of time from a Nuremberg pocket movement to the silicon era — how the mechanical watch travelled from the pocket to the wrist. <strong>${milestones.length} milestones</strong> that shaped the industry, told the way a collector would walk you down the corridor of history.`,
@@ -116,9 +117,9 @@ const S = isVi ? {
   navDecades: 'Decades',
   mobileNavOpen: 'Open timeline navigation',
   layers: [
-    { id: 'mechanism', label: '⚙️ Movement & mechanics', short: 'Movement', color: '#2E86AB' },
-    { id: 'brand', label: '🏛 Brands & models', short: 'Brands', color: '#B8893C' },
-    { id: 'culture', label: '🌍 Context & culture', short: 'Culture', color: '#9B2C2C' },
+    { id: 'mechanism', label: 'Movement & mechanics', short: 'Movement', color: '#2E86AB' },
+    { id: 'brand', label: 'Brands & models', short: 'Brands', color: '#B8893C' },
+    { id: 'culture', label: 'Context & culture', short: 'Culture', color: '#9B2C2C' },
   ],
   claimLabels: {
     'first-known': 'First on record',
@@ -135,7 +136,7 @@ const S = isVi ? {
   noArticle: 'No further reading for this milestone yet',
   viOnly: 'Vietnamese only — no English version yet',
   altSuffix: ' — illustration for this milestone',
-  note: '<strong class="text-brass">💡 A collector\u2019s note:</strong>\n      These five centuries are not a straight line — they are a chain of <em>invention → crisis → revival</em>.\n      As you read, watch how the <strong>cultural</strong> milestones (war, the quartz shock)\n      reshape the whole of the <strong>mechanical</strong> and <strong>brand</strong> story.',
+  note: '<strong class="text-brass">A collector\u2019s note:</strong>\n      These five centuries are not a straight line — they are a chain of <em>invention → crisis → revival</em>.\n      As you read, watch how the <strong>cultural</strong> milestones (war, the quartz shock)\n      reshape the whole of the <strong>mechanical</strong> and <strong>brand</strong> story.',
 };
 
 // Nav chương theo thập niên — giữ nguyên khuôn cũ (trường year số)
@@ -450,16 +451,15 @@ const readMoreOf = (m: Milestone): { href: string; kind: 'en' | 'vi' } => {
 const readMoreNoteOf = (m: Milestone) => (isVi ? m.readMoreNote : m.readMoreNote_en ?? m.readMoreNote) ?? null;
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-12">
-  <!-- Tiêu đề -->
-  <div class="mb-3 h-1 w-12 rounded bg-brass"></div>
-  <h1 class="timeline-heading font-serif text-3xl text-navy dark:text-dark-text sm:text-5xl">
+<MoDauTrang>
+  <h1>
     {S.pageTitle}
   </h1>
-  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft dark:text-dark-text-soft" set:html={S.pageLead} />
-
+  <p set:html={S.pageLead} />
+</MoDauTrang>
+<section class="khung-trang py-8">
   <!-- Thanh điều khiển 3 lớp -->
-  <div class="sticky top-16 z-40 mt-8 flex flex-wrap items-center gap-2 rounded-lg border border-cream-dark dark:border-dark-border bg-cream/95 p-3 backdrop-blur">
+  <div class="sticky top-16 z-40 mt-8 flex flex-wrap items-center gap-2 rounded-lg border border-cream-dark dark:border-dark-border bg-cream/95 dark:bg-dark-bg/95 p-3 backdrop-blur">
     <span class="mr-2 text-xs font-medium uppercase tracking-wider text-ink-soft/90 dark:text-dark-text-soft/70">{S.filterLabel}</span>
     <button
       type="button"
@@ -487,7 +487,7 @@ const readMoreNoteOf = (m: Milestone) => (isVi ? m.readMoreNote : m.readMoreNote
 </section>
 
 <!-- Layout chính: 6 chương + thanh điều hướng dính -->
-<div class="mx-auto max-w-6xl px-4 lg:flex lg:gap-8 lg:px-4">
+<div class="khung-trang lg:flex lg:gap-8">
   <div class="timeline-track pb-20 flex-1 lg:min-w-0" id="timeline">
     <div class="timeline-line"></div>
 
@@ -767,10 +767,13 @@ const readMoreNoteOf = (m: Milestone) => (isVi ? m.readMoreNote : m.readMoreNote
     z-index: 2;
   }
   .milestone-year {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: theme('fontFamily.display');
     font-size: 1.25rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
+  }
+  .layer-btn[aria-pressed='true'] .layer-dot {
+    background-color: currentColor !important; /* chấm cùng màu nút thì không thấy */
   }
   .timeline-heading {
     font-variant-numeric: lining-nums;
@@ -792,7 +795,8 @@ const readMoreNoteOf = (m: Milestone) => (isVi ? m.readMoreNote : m.readMoreNote
       transform: translateX(-50%);
     }
     .chuong-head {
-      padding-left: 0;
+      padding: 1rem 0;
+      background-color: rgb(var(--c-page)); /* che trục thời gian sau đề mục */
     }
     .timeline-items {
       display: grid;

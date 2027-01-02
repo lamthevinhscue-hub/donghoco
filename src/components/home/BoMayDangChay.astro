@@ -1,0 +1,99 @@
+---
+// =============================================================================
+// BỘ MÁY ĐANG CHẠY — hình mở đầu trang chủ
+// =============================================================================
+// Đoạn lặp 4,4 giây không tiếng, trích từ video nguyên lý "Chuỗi truyền động".
+// - Ảnh tĩnh (poster) hiện ngay; video chỉ phát bằng JavaScript khi người đọc
+//   không bật "giảm chuyển động" và không bật tiết kiệm dữ liệu.
+// - Luôn có nút dừng/phát (WCAG 2.2.2: chuyển động dài hơn 5 giây).
+// =============================================================================
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const isVi = lang === 'vi';
+const moTa = isVi
+  ? 'Bộ máy đồng hồ cơ đang chạy: dây cót, chuỗi bánh răng, bộ thoát, bánh lắc và dây tóc'
+  : 'A mechanical movement running: mainspring, gear train, escapement, balance and hairspring';
+const nhanDung = isVi ? 'Dừng chuyển động' : 'Pause motion';
+const nhanPhat = isVi ? 'Phát chuyển động' : 'Play motion';
+---
+
+<div class="relative" data-bo-may>
+  <video
+    class="bo-may block w-full object-cover"
+    width="1130"
+    height="474"
+    poster="/images/giao-dien/bo-may-dang-chay.jpg"
+    preload="none"
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    role="img"
+    aria-label={moTa}
+  >
+    <source src="/images/giao-dien/bo-may-dang-chay.mp4" type="video/mp4" />
+  </video>
+  <button
+    type="button"
+    hidden
+    data-nhan-dung={nhanDung}
+    data-nhan-phat={nhanPhat}
+    aria-label={nhanPhat}
+    class="absolute bottom-3 right-4 h-11 w-11 items-center justify-center rounded-full bg-graphite/80 text-white transition-colors hover:bg-graphite [&:not([hidden])]:flex"
+  >
+    <svg data-bieu-tuong="dung" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+    <svg data-bieu-tuong="phat" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+  </button>
+</div>
+
+<style>
+  .bo-may {
+    height: clamp(180px, 37vw, 540px);
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent);
+  }
+</style>
+
+<script>
+  const khoi = document.querySelector<HTMLElement>('[data-bo-may]');
+  const video = khoi?.querySelector('video');
+  const nut = khoi?.querySelector('button');
+  if (khoi && video && nut) {
+    const giamChuyenDong = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ketNoi = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let nguoiDungDung = giamChuyenDong.matches || ketNoi?.saveData === true;
+
+    const capNhat = () => {
+      const dangChay = !video.paused;
+      nut.setAttribute('aria-label', (dangChay ? nut.dataset.nhanDung : nut.dataset.nhanPhat) ?? '');
+      khoi.querySelector('[data-bieu-tuong="dung"]')?.classList.toggle('hidden', !dangChay);
+      khoi.querySelector('[data-bieu-tuong="phat"]')?.classList.toggle('hidden', dangChay);
+    };
+    // Trình duyệt có thể từ chối phát (chế độ tiết kiệm pin): giữ ảnh tĩnh và nút phát
+    const phat = () => video.play().catch(capNhat);
+
+    nut.hidden = false;
+    video.addEventListener('play', capNhat);
+    video.addEventListener('pause', capNhat);
+    nut.addEventListener('click', () => {
+      nguoiDungDung = !video.paused;
+      if (video.paused) phat();
+      else video.pause();
+    });
+    giamChuyenDong.addEventListener('change', () => {
+      if (giamChuyenDong.matches) {
+        nguoiDungDung = true;
+        video.pause();
+      }
+    });
+    // Chỉ chạy khi hình còn trong khung nhìn
+    new IntersectionObserver(([muc]) => {
+      if (!muc.isIntersecting) video.pause();
+      else if (!nguoiDungDung) phat();
+    }).observe(video);
+  }
+</script>

@@ -406,3 +406,45 @@ a.glossary-autolink:hover {
   color: theme('colors.brass');
   border-bottom-style: solid;
 }
+
+/* =============================================================================
+   GIAO DIỆN MỚI (2027) — bật theo trang qua body[data-giao-dien="moi"]
+   Trang chủ và trang mẫu iconic dùng trước; các trang khác giữ giao diện cũ.
+   ============================================================================= */
+[data-giao-dien='moi'] :is(h1, h2, h3, h4, h5, h6, .font-serif) {
+  font-family: theme('fontFamily.display');
+  letter-spacing: -0.01em;
+}
+[data-giao-dien='moi'] main :is(h1, h2, h3) {
+  color: rgb(var(--c-primary));
+}
+[data-giao-dien='moi'] footer {
+  background-color: theme('colors.graphite');
+}
+[data-trang-chu] footer {
+  margin-top: 0;
+}
+[data-trang-chu] header {
+  background-color: theme('colors.graphite');
+  border-bottom-color: transparent;
+}
+/* Đầu trang và chân trang thẳng lề với khung nội dung 80rem của giao diện mới */
+[data-giao-dien='moi'] :is(header, footer) .max-w-6xl {
+  max-width: 80rem;
+}
+@media (min-width: 640px) {
+  [data-giao-dien='moi'] :is(header, footer) .max-w-6xl {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+/* Liên kết trên nền tối cố định: màu chữ sáng, gạch chân khi rê chuột */
+[data-giao-dien='moi'] footer a.underline {
+  color: theme('colors.brass-light');
+}
+[data-giao-dien='moi'] main header.dark nav :is(a, li) {
+  color: #e6e9ec;
+}
+[data-giao-dien='moi'] main header.dark nav a:hover {
+  text-decoration: underline;
+}

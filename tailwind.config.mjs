@@ -47,6 +47,7 @@ export default {
         'cream-dark': '#CCD1CE', // = line (sáng) — dùng làm viền + nền dải mờ
         ink: '#15191D',          // = primary (sáng)
         'ink-soft': '#4F5962',   // = secondary (sáng)
+        graphite: '#23282D',     // than chì — nền khối mở đầu của giao diện mới
         navy: '#234A73',         // = steel (sáng) — nền khối đậm + tiêu đề
         'navy-light': '#3A4D63', // gradient infographic (giữ hệ cũ)
         brass: '#8A6A35',        // = alloy (sáng)
@@ -75,6 +76,7 @@ export default {
       fontFamily: {
         // Newsreader: tiêu đề/editorial; Be Vietnam Pro: nội dung + UI (hỗ trợ tiếng Việt tốt)
         serif: ['Newsreader', 'Georgia', 'serif'],
+        display: ['Archivo', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'], // tiêu đề giao diện mới
         sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },

@@ -1,0 +1,315 @@
+---
+// =============================================================================
+// TRANG CHỦ (giao diện mới 2027) — dùng chung cho / và /en/
+// =============================================================================
+//   1. Mở đầu: bộ máy đang chạy; bốn khâu bên dưới là lối vào bài cơ chế
+//   2. Ba lộ trình đọc
+//   3. Ba mẫu do biên tập chọn (danh sách slug cố định)
+//   4. Xem cơ chế chuyển động
+//   5. Sáu mốc lịch sử trải đều
+//   6. Thương hiệu theo phân hạng
+//   7. Cam kết nguồn
+// Số đếm, tên bài và đường dẫn đều lấy từ dữ liệu thật của từng ngôn ngữ.
+// =============================================================================
+import BoMayDangChay from './BoMayDangChay.astro';
+import SearchInline from '../SearchInline.astro';
+import { getEntriesByLang, getSlug, isEntryOf } from '../../lib/content';
+import { t, TIER_ORDER, getTierLabel, type Lang } from '../../i18n/ui';
+import { collectionHref, localizedHref } from '../../i18n/contentRoutes';
+import { learningPaths } from '../../data/learningPaths';
+import { anhBoiCanhMau, NHAN_ANH_AI } from '../../data/anhBoiCanhMau';
+import timelineData from '../../data/timeline.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const isVi = lang === 'vi';
+const href = (viPath: string) => localizedHref(viPath, lang) ?? viPath;
+
+const brands = (await getEntriesByLang('thuongHieu', lang)).filter(isEntryOf('thuongHieu'));
+const iconics = (await getEntriesByLang('mauIconic', lang)).filter(isEntryOf('mauIconic'));
+const mechanisms = await getEntriesByLang('coChe', lang);
+const glossary = await getEntriesByLang('tuDien', lang);
+const heroCounts = tr.hero_counts
+  .replace('{brands}', String(brands.length))
+  .replace('{iconics}', String(iconics.length))
+  .replace('{mechanisms}', String(mechanisms.length))
+  .replace('{glossary}', String(glossary.length));
+
+// ====== Bốn khâu của bộ máy, đúng thứ tự trái sang phải trên hình ======
+const khau = isVi
+  ? [
+      { path: '/co-che/tru-cot', ten: 'Dây cót', vai: 'Giữ năng lượng' },
+      { path: '/co-che/chuyen-dong-co', ten: 'Chuỗi bánh răng', vai: 'Truyền năng lượng đi' },
+      { path: '/co-che/bo-thoat', ten: 'Bộ thoát', vai: 'Chia thành từng nhịp' },
+      { path: '/co-che/day-toc-banh-lac', ten: 'Bánh lắc và dây tóc', vai: 'Giữ nhịp đều' },
+    ]
+  : [
+      { path: '/co-che/tru-cot', ten: 'Mainspring', vai: 'Stores the energy' },
+      { path: '/co-che/chuyen-dong-co', ten: 'Gear train', vai: 'Carries it onward' },
+      { path: '/co-che/bo-thoat', ten: 'Escapement', vai: 'Splits it into beats' },
+      { path: '/co-che/day-toc-banh-lac', ten: 'Balance and hairspring', vai: 'Keeps the beat even' },
+    ];
+
+// ====== Lộ trình đọc: VI lấy từ trang hub; EN trỏ tới các trang tiếng Anh đang có ======
+const loTrinh = isVi
+  ? learningPaths.map((p) => ({
+      title: p.title,
+      desc: p.audience,
+      href: `/lo-trinh-hoc-dong-ho#${p.id}`,
+      steps: p.steps.slice(0, 3).map((s) => ({ href: s.href, label: s.label })),
+    }))
+  : [
+      {
+        title: 'New to watches',
+        desc: 'For anyone choosing, or just wearing, a first mechanical watch.',
+        href: '/en/learning-path/',
+        steps: [
+          { href: '/en/guides/first-mechanical-watch/', label: 'Choose your first mechanical watch' },
+          { href: '/en/mechanisms/how-a-mechanical-watch-works/', label: 'Read how the movement works' },
+          { href: '/en/glossary/', label: 'Look up terms along the way' },
+        ],
+      },
+      {
+        title: 'Go deep into the movement',
+        desc: 'For readers who want to know why a mechanical watch runs.',
+        href: '/en/learning-path/',
+        steps: [
+          { href: '/en/mechanisms/power-reserve/', label: 'Power reserve: where energy lives' },
+          { href: '/en/mechanisms/escapement/', label: 'The escapement releases each beat' },
+          { href: '/en/glossary/hairspring/', label: 'The hairspring keeps time' },
+        ],
+      },
+      {
+        title: 'Think like a collector',
+        desc: 'For readers who know the basics and want the stories behind the models.',
+        href: '/en/learning-path/',
+        steps: [
+          { href: '/en/history/', label: 'Five centuries of watchmaking' },
+          { href: '/en/iconic-watches/rolex-submariner/', label: 'Rolex Submariner' },
+          { href: '/en/iconic-watches/omega-speedmaster/', label: 'Omega Speedmaster' },
+        ],
+      },
+    ];
+
+// ====== Ba mẫu do biên tập chọn — không tự động lấy bài mới nhất ======
+const FEATURED_SLUGS = ['omega-speedmaster', 'rolex-submariner', 'cartier-tank'] as const;
+const featured = FEATURED_SLUGS.flatMap((slug) => {
+  const entry = iconics.find((e) => getSlug(e) === slug);
+  if (!entry) {
+    console.warn(`[trang chủ ${lang}] Slug nổi bật "${slug}" không tồn tại trong mauIconic — đã bỏ khỏi danh sách.`);
+    return [];
+  }
+  return [{ entry, slug, ten: entry.data.title.split(' — ')[0], anh: anhBoiCanhMau[slug] }];
+});
+
+const coChe = [
+  { anh: 'day-toc-banh-lac', path: '/co-che/day-toc-banh-lac', vi: 'Dây tóc và bánh lắc', en: 'Balance and hairspring' },
+  { anh: 'tourbillon', path: '/co-che/tourbillon', vi: 'Tourbillon', en: 'Tourbillon' },
+  { anh: 'pha-trang', path: '/co-che/pha-trang', vi: 'Pha trăng', en: 'Moon phase' },
+  { anh: 'chronograph', path: '/co-che/chronograph', vi: 'Chronograph', en: 'Chronograph' },
+  { anh: 'gmt', path: '/co-che/gmt', vi: 'GMT', en: 'GMT' },
+  { anh: 'da-quang', path: '/co-che/da-quang', vi: 'Dạ quang', en: 'Lume' },
+];
+
+// ====== Sáu mốc trải đều theo độ dài dữ liệu (checker G2-12 tính lại công thức này) ======
+const soMoc = timelineData.length;
+const viTri = soMoc > 6
+  ? [0, 1, 2, 3, 4].map((i) => Math.floor((i * soMoc) / 5)).concat(soMoc - 1)
+  : timelineData.map((_, i) => i);
+const mocLichSu = [...new Set(viTri)].map((i) => {
+  const m = timelineData[i] as (typeof timelineData)[number] & { timeLabel_en?: string };
+  return {
+    slug: m.slug,
+    nam: isVi ? m.timeLabel : (m.timeLabel_en ?? m.timeLabel),
+    title: isVi ? m.title : m.title_en,
+  };
+});
+
+// ====== Thương hiệu theo phân hạng: bốn tên đại diện, ưu tiên featured_rank ======
+const phanHang = TIER_ORDER.map((tier) => {
+  const items = brands.filter((e) => e.data.tier === tier);
+  const daiDien = [...items]
+    .sort((a, b) =>
+      (a.data.featured_rank ?? Infinity) - (b.data.featured_rank ?? Infinity) ||
+      a.data.title.localeCompare(b.data.title, lang))
+    .slice(0, 4);
+  return {
+    label: getTierLabel(tier, lang),
+    href: `${href('/thuong-hieu')}#tier=${tier.replace(/\s+/g, '-')}`,
+    count: items.length,
+    daiDien: daiDien.map((e) => e.data.title).join(', '),
+  };
+}).filter((g) => g.count > 0);
+
+const khung = 'mx-auto max-w-7xl px-4 sm:px-8';
+const dem = 'py-14 sm:py-20';
+const tieuDe = 'text-[1.7rem] font-semibold leading-tight sm:text-4xl';
+const lienKet = 'inline-flex min-h-11 items-center font-medium text-steel underline-offset-4 hover:underline';
+---
+
+<!-- ===== 1. MỞ ĐẦU ===== -->
+<section class="dark bg-graphite text-white" aria-labelledby="trang-chu-tieu-de">
+  <div class={`${khung} relative z-10 flex flex-wrap items-end justify-between gap-x-14 gap-y-6 pb-4 pt-8 sm:pt-12`}>
+    <h1 id="trang-chu-tieu-de" class="max-w-2xl flex-[1_1_26rem] text-balance text-[2.1rem] font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
+      {tr.hero_title}
+    </h1>
+    <div class="tim-kiem w-full max-w-md flex-[0_1_28rem]">
+      <SearchInline inputId={isVi ? 'hero-search-input' : 'hero-search-input-en'} variant="hero" />
+      <p class="mt-3 text-sm text-dark-text-soft">{heroCounts}</p>
+    </div>
+  </div>
+  <BoMayDangChay lang={lang} />
+  <div class={`${khung} pb-9 pt-2`}>
+    <ol class="grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-4">
+      {khau.map((k) => (
+        <li class="border-t-2 border-dark-brass">
+          <a href={href(k.path)} class="group block min-h-11 pb-1 pt-3 text-white hover:text-dark-brass">
+            <span class="block font-display text-lg font-semibold leading-snug">{k.ten}</span>
+            <span class="block text-base text-dark-text-soft">{k.vai}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-4 text-sm text-dark-text-soft">
+      {isVi ? 'Sơ đồ nguyên lý giản lược, không theo tỷ lệ.' : 'Simplified principle diagram, not to scale.'}
+    </p>
+  </div>
+</section>
+
+<!-- ===== 2. LỘ TRÌNH ĐỌC ===== -->
+<section class={`${khung} ${dem}`} aria-labelledby="lo-trinh-tieu-de">
+  <h2 id="lo-trinh-tieu-de" class={tieuDe}>{tr.paths_title}</h2>
+  <div class="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-3">
+    {loTrinh.map((p) => (
+      <div>
+        <h3 class="text-xl font-semibold leading-snug">{p.title}</h3>
+        <p class="mt-1.5 text-secondary md:min-h-[3.4em]">{p.desc}</p>
+        <ul class="mt-3">
+          {p.steps.map((s) => (
+            <li class="border-t border-line">
+              <a href={s.href} class="flex min-h-12 items-center py-2 font-medium text-steel hover:underline">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="mt-6 flex flex-wrap gap-x-8">
+    <a href={href('/lo-trinh-hoc-dong-ho')} class={lienKet}>{isVi ? 'Xem lộ trình học đầy đủ' : 'See the full learning path'}</a>
+    <a href={href('/hieu-dung')} class={lienKet}>{tr.hieudung_entry}</a>
+  </p>
+</section>
+
+<!-- ===== 3. MẪU ĐƯỢC BIÊN TẬP CHỌN ===== -->
+<section class={`${khung} pb-14 sm:pb-20`} aria-labelledby="mau-chon-tieu-de">
+  <h2 id="mau-chon-tieu-de" class={tieuDe}>{isVi ? 'Những mẫu định hình cả thể loại' : 'Watches that defined their category'}</h2>
+  <div class="mt-7 grid gap-3 lg:grid-cols-3 lg:grid-rows-2">
+    {featured.map(({ entry, slug, ten, anh }, i) => (
+      <article class:list={['the-mau dark group relative flex overflow-hidden bg-graphite', i === 0 ? 'min-h-[26rem] lg:col-span-2 lg:row-span-2 lg:min-h-[33rem]' : 'min-h-[16rem]']}>
+        {anh && (
+          <img src={anh.src} alt={anh.alt[lang]} width="1200" height="900" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        )}
+        <div class="man-toi absolute inset-0"></div>
+        <div class="relative mt-auto p-6">
+          <p class="text-base text-dark-text-soft">{entry.data.brand}{entry.data.year ? `, ${entry.data.year}` : ''}</p>
+          <h3 class:list={['font-semibold leading-tight', i === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl']}>
+            <a href={collectionHref('mauIconic', slug, lang)} class="text-white after:absolute after:inset-0 hover:text-dark-brass">{ten}</a>
+          </h3>
+          <p class:list={['mt-2 max-w-[52ch] text-base leading-normal text-dark-text', { 'line-clamp-2': i > 0 }]}>{entry.data.excerpt}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="mt-3 text-sm text-secondary">{NHAN_ANH_AI[lang]}</p>
+</section>
+
+<!-- ===== 4. CƠ CHẾ CHUYỂN ĐỘNG ===== -->
+<section class="dark bg-[#171D23]" aria-labelledby="co-che-tieu-de">
+  <div class={`${khung} ${dem}`}>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+      <h2 id="co-che-tieu-de" class={tieuDe}>{isVi ? 'Xem cơ chế chuyển động' : 'Watch the mechanisms move'}</h2>
+      <a href={href('/co-che')} class="inline-flex min-h-11 items-center font-medium text-dark-brass underline-offset-4 hover:text-dark-brass hover:underline">
+        {isVi ? `Xem tất cả ${mechanisms.length} bài cơ chế` : `See all ${mechanisms.length} mechanisms`}
+      </a>
+    </div>
+    <ul class="mt-7 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+      {coChe.map((c) => (
+        <li>
+          <a href={href(c.path)} class="group block text-white hover:text-dark-brass">
+            <img src={`/images/giao-dien/co-che-${c.anh}.jpg`} alt="" width="560" height="560" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
+            <span class="block pt-2.5 font-medium">{isVi ? c.vi : c.en}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 5. LỊCH SỬ ===== -->
+<section class="bg-surface-tech" aria-labelledby="lich-su-tieu-de">
+  <div class={`${khung} ${dem}`}>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+      <h2 id="lich-su-tieu-de" class={tieuDe}>{isVi ? `500 năm qua ${soMoc} mốc` : 'Five centuries of mechanical watchmaking'}</h2>
+      <a href={href('/lich-su')} class={lienKet}>{isVi ? 'Mở dòng thời gian' : 'Open the history journey'}</a>
+    </div>
+    {!isVi && (
+      <p class="mt-2 max-w-3xl text-secondary">{`From a Nuremberg pocket movement to the silicon era: ${soMoc} milestones that shaped the industry, in six chapters.`}</p>
+    )}
+    <ul class="dai-moc mt-7 flex snap-x gap-4 overflow-x-auto pb-2" tabindex="0" role="group" aria-labelledby="lich-su-tieu-de">
+      {mocLichSu.map((m) => (
+        <li class="w-52 shrink-0 snap-start xl:w-auto xl:flex-1 xl:basis-0">
+          <img src={`/images/timeline/${m.slug}.jpg`} alt="" width="1200" height="900" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
+          <p class="mt-3 font-display text-2xl font-semibold leading-tight">{m.nam}</p>
+          <p class="mt-1 text-base leading-snug text-secondary">{m.title}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-5 text-sm text-secondary">{NHAN_ANH_AI[lang]}</p>
+  </div>
+</section>
+
+<!-- ===== 6. THƯƠNG HIỆU ===== -->
+<section class={`${khung} ${dem}`} aria-labelledby="thuong-hieu-tieu-de">
+  <h2 id="thuong-hieu-tieu-de" class={tieuDe}>{isVi ? `${brands.length} thương hiệu, xếp theo phân hạng` : `${brands.length} brands, grouped by tier`}</h2>
+  <ul class="mt-7 border-b border-line">
+    {phanHang.map((g) => (
+      <li class="border-t border-line">
+        <a href={g.href} class="group grid gap-x-6 gap-y-0.5 py-4 text-primary hover:text-steel md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)_auto] md:items-baseline">
+          <span class="font-display text-xl font-semibold">{g.label}</span>
+          <span class="text-secondary">{g.daiDien}</span>
+          <span class="font-semibold text-steel group-hover:underline">{isVi ? `${g.count} hãng` : `${g.count} brands`}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-4 text-sm text-secondary">{tr.brand_groups_note}</p>
+</section>
+
+<!-- ===== 7. CAM KẾT NGUỒN ===== -->
+<section class="dark bg-navy" aria-labelledby="nguon-tieu-de">
+  <div class={`${khung} grid gap-x-16 gap-y-4 py-12 sm:py-16 lg:grid-cols-[2fr_3fr] lg:items-center`}>
+    <h2 id="nguon-tieu-de" class={tieuDe}>{tr.trust_title}</h2>
+    <div>
+      <p class="leading-relaxed text-white">{tr.trust_body}</p>
+      <a href={href('/ve-chung-toi')} class="mt-2 inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 hover:text-brass-light">{tr.trust_link}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Khoảng cách đã do khung mở đầu đảm nhiệm */
+  .tim-kiem > :global([data-inline-search]) {
+    margin-top: 0;
+  }
+  /* Lớp phủ tối để chữ trắng đạt tương phản trên mọi ảnh */
+  .man-toi {
+    background: linear-gradient(to top, rgb(18 22 26 / 0.94) 0%, rgb(18 22 26 / 0.78) 50%, rgb(18 22 26 / 0) 92%);
+  }
+  .dai-moc {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-alloy)) transparent;
+  }
+</style>

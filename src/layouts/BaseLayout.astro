@@ -29,6 +29,8 @@ interface Props {
   articleSchema?: object;
   /** Ngày xuất bản (từ frontmatter `date`) — bổ sung vào WebSite schema */
   datePublished?: string;
+  /** Giao diện mới (2027): tiêu đề Archivo, chân trang than chì. Trang chủ tự bật. */
+  giaoDienMoi?: boolean;
 }
 
 const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
@@ -42,7 +44,12 @@ const {
   breadcrumb,
   articleSchema,
   datePublished,
+  giaoDienMoi = false,
 } = Astro.props;
+
+// Trang chủ hai ngôn ngữ luôn dùng giao diện mới với đầu trang nền tối.
+const laTrangChu = ['', '/en'].includes(Astro.url.pathname.replace(/\/+$/, ''));
+const dungGiaoDienMoi = giaoDienMoi || laTrangChu;
 
 // Tiêu đề đầy đủ hiển thị trên tab trình duyệt
 const fullTitle = title ? `${title} — ${tr.siteName}` : `${tr.siteName} — ${tr.siteTagline}`;
@@ -205,14 +212,15 @@ const ogImageAlt = shareImage ? `${tr.og_share_alt_prefix}${title ?? tr.siteName
          (nội dung/UI, 400-700) — stylesheet local trong public/fonts/, cùng origin. -->
     <link rel="stylesheet" href="/fonts/fonts.css" />
   </head>
-  <body class="flex min-h-screen flex-col bg-cream text-ink dark:bg-dark-bg dark:text-dark-text">
+  <body class="flex min-h-screen flex-col bg-cream text-ink dark:bg-dark-bg dark:text-dark-text" data-giao-dien={dungGiaoDienMoi ? 'moi' : undefined} data-trang-chu={laTrangChu ? '' : undefined}>
     <!-- Pagefind: bộ lọc ngôn ngữ của trang — client search lọc kết quả theo giá trị này -->
     <div data-pagefind-filter="language" class="hidden" aria-hidden="true">{lang}</div>
     <!-- Skip link — người dùng bàn phím nhảy thẳng tới nội dung chính (ẩn cho chuột/mắt) -->
     <a href="#main-content" class="skip-link">
       {tr.skip_to_content}
     </a>
-    <Header />
+    <!-- Trang chủ: bọc đầu trang trong lớp dark để dùng bảng màu tối ở cả hai chế độ -->
+    <div class:list={['contents', { dark: laTrangChu }]}><Header /></div>
     <main id="main-content" tabindex="-1" class="min-w-0 flex-1">
       <slot />
     </main>

@@ -46,12 +46,23 @@ interface Props {
   sourceNotes?: string[];
   /** Ghi đè schema JSON-LD (VD: DefinedTerm cho trang từ điển) — thay Article mặc định */
   schemaOverride?: object;
+  /**
+   * Giao diện mới (2027): khối mở đầu tràn màn hình thay cho phần tiêu đề cũ.
+   * Hiện chỉ trang mẫu iconic truyền; trang không truyền giữ nguyên bố cục.
+   */
+  moDau?: {
+    anh?: { src: string; alt: string; nhan: string };
+    thongSo: { label: string; value: string }[];
+  };
 }
 
 const lang = getLangFromUrl(new URL(Astro.url.pathname, Astro.site));
 const tr = t(lang);
 
-const { title, excerpt, date, updated, cover_image, backHref, meta, headings = [], relatedArticles = [], compareHref, sources = [], sourceNotes, schemaOverride } = Astro.props;
+const { title, excerpt, date, updated, cover_image, backHref, meta, headings = [], relatedArticles = [], compareHref, sources = [], sourceNotes, schemaOverride, moDau } = Astro.props;
+
+// Khối mở đầu mới: phần sau dấu gạch dài của tiêu đề hiển thị nhỏ hơn
+const [tenChinh, ...tenPhu] = title.split(' — ');
 
 // Breadcrumb + Article schema cho SEO
 // Ánh xạ đường dẫn danh sách → nhãn dịch (tránh hiển thị slug thô như "co che").
@@ -119,34 +130,68 @@ const formattedDate = fmtDate(dateStr);
 const formattedUpdated = updatedStr && updatedStr !== dateStr ? fmtDate(updatedStr) : null;
 ---
 
-<BaseLayout title={title} description={excerpt} cover_image={cover_image} breadcrumb={breadcrumbData} articleSchema={articleData} datePublished={dateStr}>
+<BaseLayout title={title} description={excerpt} cover_image={cover_image} breadcrumb={breadcrumbData} articleSchema={articleData} datePublished={dateStr} giaoDienMoi={Boolean(moDau)}>
   <!-- Thanh tiến độ đọc: mảnh 2px, thuần trang trí (aria-hidden), scaleX qua rAF -->
   <div id="reading-progress" aria-hidden="true" data-pagefind-ignore
        class="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-brass dark:bg-dark-brass"></div>
 
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="grid grid-cols-1 gap-10 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
+  {moDau && (
+    <div data-pagefind-body>
+      <header class:list={['dark relative flex items-end overflow-hidden bg-graphite', moDau.anh ? 'min-h-[27rem] lg:min-h-[36rem]' : 'pt-4 sm:pt-10']}>
+        {moDau.anh && (
+          <>
+            <img src={moDau.anh.src} alt={moDau.anh.alt} width="1200" height="900" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+            <div class="mo-dau-phu absolute inset-0"></div>
+          </>
+        )}
+        <div class="relative mx-auto w-full max-w-7xl px-4 py-9 sm:px-8 sm:py-11">
+          {breadcrumbData && <div data-pagefind-ignore><Breadcrumb items={breadcrumbData} /></div>}
+          <h1 class="max-w-5xl text-balance font-semibold">
+            <span class="block text-4xl leading-[1.08] sm:text-6xl">{tenChinh}</span>
+            {tenPhu.length > 0 && (
+              <><span class="sr-only"> — </span><span class="mt-2 block text-xl font-medium leading-snug sm:text-2xl">{tenPhu.join(' — ')}</span></>
+            )}
+          </h1>
+          {excerpt && <p class="mt-4 max-w-[58ch] text-lg leading-relaxed text-dark-text">{excerpt}</p>}
+          {moDau.anh && <p class="mt-4 text-sm text-dark-text-soft" data-pagefind-ignore>{moDau.anh.nhan}</p>}
+        </div>
+      </header>
+      {moDau.thongSo.length > 0 && (
+        <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-4 pt-8 sm:px-8 lg:grid-cols-4" data-pagefind-ignore>
+          {moDau.thongSo.map((m) => (
+            <div class="flex flex-col-reverse justify-end border-t-2 border-primary pt-3">
+              <dt class="text-base text-secondary">{m.label}</dt>
+              <dd class="font-display text-2xl font-semibold leading-tight sm:text-3xl">{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  )}
+
+  <div class={moDau ? 'mx-auto max-w-7xl px-4 sm:px-8' : 'mx-auto max-w-6xl px-4'}>
+    <div class:list={['grid grid-cols-1 gap-10 py-8 sm:py-12', moDau ? 'lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16' : 'lg:grid-cols-[minmax(0,1fr)_16rem]']}>
       <!-- ====== CỘT NỘI DUNG ====== -->
       <!-- data-pagefind-body: chỉ lập chỉ mục tìm kiếm trong vùng bài viết này -->
       <article class="mx-auto w-full max-w-3xl lg:mx-0" data-pagefind-body>
-        {breadcrumbData && <div data-pagefind-ignore><Breadcrumb items={breadcrumbData} /></div>}
+        {breadcrumbData && !moDau && <div data-pagefind-ignore><Breadcrumb items={breadcrumbData} /></div>}
 
-        <header class="mb-8">
-          <h1 class="font-serif text-4xl leading-tight text-navy dark:text-dark-text sm:text-5xl">{title}</h1>
+        <header class={moDau ? 'mb-6' : 'mb-8'}>
+          {!moDau && <h1 class="font-serif text-4xl leading-tight text-navy dark:text-dark-text sm:text-5xl">{title}</h1>}
 
           {(meta || formattedDate) && (
-            <p class="mt-4 text-sm uppercase tracking-wider text-ink-soft/85 dark:text-dark-text-soft/85">
-              {[meta, formattedDate && <time datetime={dateStr} class="font-mono">{formattedDate}</time>].filter(Boolean).map((m, i) => i === 0 || !meta ? m : <> • {m}</>)}
+            <p class:list={['text-sm text-ink-soft/85 dark:text-dark-text-soft/85', moDau ? '' : 'mt-4 uppercase tracking-wider']}>
+              {[meta, formattedDate && <time datetime={dateStr} class={moDau ? undefined : 'font-mono'}>{formattedDate}</time>].filter(Boolean).map((m, i) => i === 0 || !meta ? m : <> • {m}</>)}
             </p>
           )}
 
           {formattedUpdated && (
             <p class="mt-2 text-sm text-ink-soft/85 dark:text-dark-text-soft/85">
-              {lang === 'vi' ? 'Cập nhật' : 'Updated'}: <time datetime={updatedStr} class="font-mono">{formattedUpdated}</time>
+              {lang === 'vi' ? 'Cập nhật' : 'Updated'}: <time datetime={updatedStr} class={moDau ? undefined : 'font-mono'}>{formattedUpdated}</time>
             </p>
           )}
 
-          {excerpt && <p class="mt-4 text-lg leading-relaxed text-ink-soft dark:text-dark-text-soft">{excerpt}</p>}
+          {excerpt && !moDau && <p class="mt-4 text-lg leading-relaxed text-ink-soft dark:text-dark-text-soft">{excerpt}</p>}
         </header>
 
         <!-- Mục lục dạng gọn cho mobile/tablet (< 1024px) — ngay sau masthead, trước nội dung -->
@@ -162,13 +207,16 @@ const formattedUpdated = updatedStr && updatedStr !== dateStr ? fmtDate(updatedS
 
         <!-- Slot "spec" — bảng thông số kỹ thuật (dùng cho trang chi tiết mẫu iconic).
              Đặt giữa phần tóm tắt/ảnh bìa và nội dung bài. Nếu trang không truyền
-             slot này thì không hiện gì. -->
-        <slot name="spec" />
+             slot này thì không hiện gì. Giao diện mới đã nêu thông số chính ở khối
+             mở đầu nên bảng đầy đủ chuyển xuống sau nội dung. -->
+        {!moDau && <slot name="spec" />}
 
         <!-- Nội dung Markdown được chèn vào đây -->
         <div class="prose-content text-ink dark:text-dark-text">
           <slot />
         </div>
+
+        {moDau && <slot name="spec" />}
 
         <!-- Khối "Ghi chú nguồn" (N1) — ngay trước danh sách nguồn, chỉ render khi có ghi chú -->
         <SourceNotes notes={sourceNotes} />
@@ -201,7 +249,7 @@ const formattedUpdated = updatedStr && updatedStr !== dateStr ? fmtDate(updatedS
       </article>
 
       <!-- ====== RAIL PHẢI (≥ lg = 1024px): mục lục dính ====== -->
-      <aside class="hidden lg:block" aria-label={tr.toc_title}>
+      <aside class:list={['hidden lg:block', { 'lg:order-first': moDau }]} aria-label={tr.toc_title}>
         <TableOfContents headings={headings} />
       </aside>
     </div>
@@ -209,6 +257,11 @@ const formattedUpdated = updatedStr && updatedStr !== dateStr ? fmtDate(updatedS
 </BaseLayout>
 
 <style>
+  /* Lớp phủ tối để chữ trắng đạt tương phản trên ảnh mở đầu */
+  .mo-dau-phu {
+    background: linear-gradient(to top, rgb(12 20 26 / 0.95), rgb(12 20 26 / 0.72) 55%, rgb(12 20 26 / 0.3) 92%);
+  }
+
   /* Heading neo không bị header sticky che khi nhảy từ mục lục */
   :global(.prose-content :is(h2, h3)) {
     scroll-margin-top: 6rem;

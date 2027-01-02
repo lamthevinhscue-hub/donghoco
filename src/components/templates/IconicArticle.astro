@@ -18,6 +18,7 @@ import { render } from 'astro:content';
 import { t, getIconicCategoryLabel } from '../../i18n/ui';
 import { collectionHref, localizedHref } from '../../i18n/contentRoutes';
 import { anhBoiCanhMau, NHAN_ANH_AI } from '../../data/anhBoiCanhMau';
+import { anhMau3d } from '../../data/anhMau3d';
 import type { Lang } from '../../i18n/ui';
 import type { RelatedItem } from '../../components/RelatedArticles.astro';
 
@@ -79,7 +80,7 @@ const thongSoChinh = [
 ].filter((m) => m.value !== '' && m.value.length <= 22);
 
 const moDau = {
-  anh: anhMoDau && { src: anhMoDau.src, alt: anhMoDau.alt[lang], nhan: NHAN_ANH_AI[lang] },
+  anh: anhMau3d(slug, lang) ?? (anhMoDau && { src: anhMoDau.src, alt: anhMoDau.alt[lang], nhan: NHAN_ANH_AI[lang] }),
   // Chỉ có năm ra mắt thì bỏ cả hàng: năm đã nằm ở dòng thông tin bài
   thongSo: thongSoChinh.length > 1 ? thongSoChinh : [],
 };

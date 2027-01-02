@@ -37,3 +37,13 @@
   font-display: swap;
   src: url('/fonts/newsreader-opsz-wght.woff2') format('woff2');
 }
+/* Archivo variable (giao diện mới 2027): trục wght 500-700, độ rộng cố định 112;
+   nguồn github.com/google/fonts (ofl/archivo), giữ nguyên toàn bộ cmap. Chỉ trang
+   dùng giao diện mới mới tải tệp này (trình duyệt tải font khi có chữ dùng tới). */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/archivo-wdth112-wght.woff2') format('woff2');
+}

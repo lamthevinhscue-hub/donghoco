@@ -7,7 +7,7 @@
 // Nhóm kiểm:
 //   K2-1  Cấm host Google Fonts trong src/, public/, vercel.json (và dist khi có)
 //   K2-2  public/fonts/ đủ tệp kỳ vọng; woff2 đúng magic bytes; kích thước thật
-//   K2-3  fonts.css: 5 @font-face đúng family/weight, src chỉ local, font-display: swap
+//   K2-3  fonts.css: 6 @font-face đúng family/weight, src chỉ local, font-display: swap
 //   K2-4  BaseLayout không còn preconnect/link Google; có link stylesheet local
 //   K2-5  CSP Report-Only: không còn host Google, font-src 'self', không bỏ directive
 //   K2-6  (chế độ dist) dist sạch host Google; tệp font trong dist khớp hash public/
@@ -37,8 +37,9 @@ const TEP_FONT = [
   'be-vietnam-pro-600.woff2',
   'be-vietnam-pro-700.woff2',
   'newsreader-opsz-wght.woff2',
+  'archivo-wdth112-wght.woff2',
 ];
-const TEP_KHAC = ['fonts.css', 'OFL-BeVietnamPro.txt', 'OFL-Newsreader.txt'];
+const TEP_KHAC = ['fonts.css', 'OFL-BeVietnamPro.txt', 'OFL-Newsreader.txt', 'OFL-Archivo.txt'];
 
 function walk(dir) {
   const out = [];
@@ -88,7 +89,7 @@ for (const ten of [...TEP_FONT, ...TEP_KHAC]) {
 const tongFont = TEP_FONT.filter((t) => existsSync(join(thuMucFont, t))).length;
 if (tongFont === TEP_FONT.length) pass('K2-2', `Đủ ${TEP_FONT.length} tệp font + ${TEP_KHAC.length} tệp kèm trong public/fonts/ (woff2 magic OK, OFL OK)`);
 
-// ---- K2-3: fonts.css — 5 @font-face đúng thiết kế
+// ---- K2-3: fonts.css — 6 @font-face đúng thiết kế
 const cssPath = join(thuMucFont, 'fonts.css');
 if (!existsSync(cssPath)) fail('K2-3', 'Thiếu public/fonts/fonts.css');
 else {
@@ -99,15 +100,17 @@ else {
   const weightBvp = (k) => (k.match(/font-weight:\s*(\d+)/) || [])[1];
   const dungWeight = bvp.length === 4 && ['400', '500', '600', '700'].every((w) => bvp.some((k) => weightBvp(k) === w));
   const dungNr = nr.length === 1 && /font-weight:\s*500\s+700/.test(nr[0]);
+  const ar = khoi.filter((k) => /font-family:\s*'Archivo'/.test(k));
+  const dungAr = ar.length === 1 && /font-weight:\s*500\s+700/.test(ar[0]);
   const srcLocal = khoi.every((k) => {
     const src = (k.match(/src:\s*url\('([^']+)'\)/) || [])[1] ?? '';
     return src.startsWith('/fonts/') && src.endsWith('.woff2');
   });
   const swap = khoi.every((k) => /font-display:\s*swap/.test(k));
-  if (khoi.length === 5 && dungWeight && dungNr && srcLocal && swap) {
-    pass('K2-3', 'fonts.css: 5 @font-face — BVP 400/500/600/700 + Newsreader 500-700 variable; src local; font-display: swap');
+  if (khoi.length === 6 && dungWeight && dungNr && dungAr && srcLocal && swap) {
+    pass('K2-3', 'fonts.css: 6 @font-face — BVP 400/500/600/700 + Newsreader và Archivo 500-700 variable; src local; font-display: swap');
   } else {
-    fail('K2-3', `fonts.css sai: khối=${khoi.length} BVP=${bvp.length} weight_OK=${dungWeight} NR_OK=${dungNr} src_local=${srcLocal} swap=${swap}`);
+    fail('K2-3', `fonts.css sai: khối=${khoi.length} BVP=${bvp.length} weight_OK=${dungWeight} NR_OK=${dungNr} AR_OK=${dungAr} src_local=${srcLocal} swap=${swap}`);
   }
   for (const host of HOST_CAM) if (css.includes(host)) fail('K2-3', `fonts.css còn ${host}`);
 }
